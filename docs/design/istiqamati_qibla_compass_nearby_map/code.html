@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Istiqamati — Qibla Compass &amp; Nearby Map</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald': '#0F4C3A',
+        'deep-emerald-end': '#082D22',
+        'antique-gold': '#C5A059',
+        'luminous-emerald': '#2CA58D',
+        'warm-gold': '#D4B475',
+        'warm-alabaster': '#F7F5F0',
+        'deep-obsidian': '#0A100E',
+        'pine-slate': '#121D19',
+        'on-hero': '#FFFFFF',
+        'on-hero-muted': '#CBE5DC',
+        'light-background': '#F7F5F0',
+        'light-surface': '#FFFFFF',
+        'light-surface-container': '#F1EFE9',
+        'light-reading-paper': '#FAF8F2',
+        'light-primary': '#0F4C3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E2EFEA',
+        'light-on-primary-container': '#002117',
+        'light-secondary': '#C5A059',
+        'light-on-secondary': '#261900',
+        'light-on-surface': '#1A211E',
+        'light-on-surface-variant': '#606D67',
+        'light-outline': '#8B928E',
+        'light-outline-variant': '#E4E0D8',
+        'dark-background': '#0A100E',
+        'dark-surface': '#121D19',
+        'dark-surface-container': '#172520',
+        'dark-reading-paper': '#0C1310',
+        'dark-primary': '#2CA58D',
+        'dark-on-primary': '#00201A',
+        'dark-primary-container': '#0D352B',
+        'dark-on-primary-container': '#87F6DB',
+        'dark-secondary': '#D4B475',
+        'dark-on-secondary': '#261900',
+        'dark-on-surface': '#EDF2EF',
+        'dark-on-surface-variant': '#9AA8A2',
+        'dark-outline': '#717975',
+        'dark-outline-variant': '#1E2E28',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'quran': ['"Amiri Quran"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'arabic-ui-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'quran-lg': ['24px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .icon-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header & Segmented Switch -->
+    <header class="px-xl pt-lg pb-md flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Tools</h1>
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Algiers • 36.75° N</span>
+      </div>
+
+      <!-- Segmented Switch: Qibla Compass | Mosques & Halal Map -->
+      <div role="tablist" aria-label="Tools View" class="grid grid-cols-2 gap-xs p-xs rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+        <button role="tab" aria-selected="true" onclick="switchToolsTab(&#39;compass&#39;, this)" type="button" class="tools-tab py-sm px-sm rounded-sm bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Qibla Compass</span>
+        </button>
+        <button role="tab" aria-selected="false" onclick="switchToolsTab(&#39;map&#39;, this)" type="button" class="tools-tab py-sm px-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span data-design-text-token="label-lg">Mosques &amp; Halal Map</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-xl pb-24 flex flex-col gap-lg">
+
+      <!-- Primary Qibla Compass Card -->
+      <section id="compass-section" aria-label="Qibla Compass" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-xl flex flex-col items-center gap-lg">
+        <!-- Magnetic Sensor Calibration Pill -->
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+          <span class="material-symbols-outlined icon-filled text-[14px]" aria-hidden="true">sensors</span>
+          <span data-design-text-token="label-sm">Magnetic Sensor Calibrated</span>
+        </span>
+
+        <!-- Minimalist High-Precision Geometric Compass Dial -->
+        <div class="relative w-56 h-56 flex items-center justify-center">
+          <svg viewBox="0 0 220 220" class="w-full h-full" aria-label="Qibla compass pointing 105 degrees East-Southeast">
+            <!-- Outer Degree Ring -->
+            <circle cx="110" cy="110" r="100" fill="none" stroke="#E4E0D8" stroke-width="1.5"></circle>
+            <circle cx="110" cy="110" r="84" fill="none" stroke="#C5A059" stroke-opacity="0.35" stroke-width="1"></circle>
+
+            <!-- Subtle 8-Point Geometric Rosette -->
+            <rect x="65" y="65" width="90" height="90" rx="4" fill="none" stroke="#0F4C3A" stroke-opacity="0.08" stroke-width="1"></rect>
+            <rect x="65" y="65" width="90" height="90" rx="4" fill="none" stroke="#0F4C3A" stroke-opacity="0.08" stroke-width="1" transform="rotate(45 110 110)"></rect>
+
+            <!-- Cardinal Labels -->
+            <text x="110" y="23" text-anchor="middle" fill="#606D67" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">N</text>
+            <text x="198" y="114" text-anchor="middle" fill="#0F4C3A" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">E</text>
+            <text x="110" y="204" text-anchor="middle" fill="#606D67" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">S</text>
+            <text x="22" y="114" text-anchor="middle" fill="#606D67" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">W</text>
+
+            <!-- Qibla Directional Pointer rotated to 105° ESE -->
+            <g transform="rotate(105 110 110)">
+              <!-- Gold Needle -->
+              <line x1="110" y1="110" x2="110" y2="32" stroke="#0F4C3A" stroke-width="3" stroke-linecap="round"></line>
+              <polygon points="110,24 103,40 117,40" fill="#C5A059"></polygon>
+              <!-- Counterweight Tail -->
+              <line x1="110" y1="110" x2="110" y2="148" stroke="#8B928E" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"></line>
+              <!-- Kaaba Symbol at Tip -->
+              <rect x="103" y="12" width="14" height="12" rx="2" fill="#0F4C3A" stroke="#C5A059" stroke-width="1.5"></rect>
+              <line x1="104" y1="16" x2="116" y2="16" stroke="#D4B475" stroke-width="1.5"></line>
+            </g>
+
+            <!-- Center Pivot -->
+            <circle cx="110" cy="110" r="7" fill="#0F4C3A"></circle>
+            <circle cx="110" cy="110" r="3" fill="#D4B475"></circle>
+          </svg>
+        </div>
+
+        <!-- Bearing Angle & Distance to Makkah -->
+        <div class="flex flex-col items-center gap-xs text-center">
+          <span class="font-display text-display-lg text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="display-lg">105° ESE</span>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">
+            3,918 km to Makkah • Kaaba Bearing
+          </p>
+        </div>
+      </section>
+
+      <!-- Compact Secondary Card Preview: OpenStreetMap Nearby Mosques & Halal -->
+      <section id="map-section" aria-label="Nearby Mosques and Halal Map Preview" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Nearby Mosques &amp; Halal</h2>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px] text-light-primary dark:text-dark-primary" aria-hidden="true">offline_pin</span>
+            <span data-design-text-token="label-sm">Offline Cached Area</span>
+          </span>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="flex flex-wrap gap-xs">
+          <button type="button" onclick="toggleMapFilter(this)" aria-pressed="true" class="map-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container border border-light-primary dark:border-dark-primary text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">Mosques</span>
+          </button>
+          <button type="button" onclick="toggleMapFilter(this)" aria-pressed="true" class="map-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">Halal Food</span>
+          </button>
+          <button type="button" onclick="toggleMapFilter(this)" aria-pressed="false" class="map-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">Halal Shops</span>
+          </button>
+        </div>
+
+        <!-- Clean OpenStreetMap Vector Preview -->
+        <div class="relative w-full h-40 rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+          <svg viewBox="0 0 320 160" class="w-full h-full" aria-label="Local map preview of Algiers with mosque and halal food pins">
+            <!-- Map Base & Parks -->
+            <rect width="320" height="160" fill="#F1EFE9"></rect>
+            <rect x="24" y="18" width="68" height="44" rx="6" fill="#E2EFEA"></rect>
+            <rect x="210" y="92" width="84" height="50" rx="6" fill="#E2EFEA"></rect>
+
+            <!-- Clean Street Grid -->
+            <path d="M0 40 L320 55 M0 105 L320 90 M85 0 L70 160 M185 0 L205 160 M265 0 L255 160" stroke="#FFFFFF" stroke-width="4" fill="none"></path>
+            <path d="M0 72 L320 72" stroke="#FFFFFF" stroke-width="6" fill="none"></path>
+
+            <!-- User Location Dot -->
+            <circle cx="155" cy="72" r="10" fill="#0F4C3A" fill-opacity="0.16"></circle>
+            <circle cx="155" cy="72" r="4.5" fill="#0F4C3A" stroke="#FFFFFF" stroke-width="1.5"></circle>
+
+            <!-- Emerald Mosque Pins -->
+            <g transform="translate(95, 34)">
+              <circle cx="0" cy="0" r="11" fill="#0F4C3A"></circle>
+              <path d="M-4 3 L4 3 L4 -1 C4 -3 0 -5 0 -5 C0 -5 -4 -3 -4 -1 Z" fill="#FFFFFF"></path>
+            </g>
+            <g transform="translate(232, 48)">
+              <circle cx="0" cy="0" r="11" fill="#0F4C3A"></circle>
+              <path d="M-4 3 L4 3 L4 -1 C4 -3 0 -5 0 -5 C0 -5 -4 -3 -4 -1 Z" fill="#FFFFFF"></path>
+            </g>
+
+            <!-- Gold Halal Restaurant Pins -->
+            <g transform="translate(132, 114)">
+              <circle cx="0" cy="0" r="10" fill="#C5A059"></circle>
+              <circle cx="0" cy="0" r="3.5" fill="#FFFFFF"></circle>
+            </g>
+            <g transform="translate(202, 102)">
+              <circle cx="0" cy="0" r="10" fill="#C5A059"></circle>
+              <circle cx="0" cy="0" r="3.5" fill="#FFFFFF"></circle>
+            </g>
+          </svg>
+
+          <!-- Map Attribution Pill -->
+          <span class="absolute bottom-sm right-sm px-sm py-xs rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+            OpenStreetMap
+          </span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (5 Clean Tabs - Tools Active) -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant px-sm py-sm z-20">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="#home" class="flex flex-col items-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#quran" class="flex flex-col items-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Quran</span>
+          </a>
+        </li>
+        <li>
+          <a href="#routines" class="flex flex-col items-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Routines</span>
+          </a>
+        </li>
+        <li>
+          <a href="#library" class="flex flex-col items-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_stories</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Library</span>
+          </a>
+        </li>
+        <li>
+          <a href="#tools" aria-current="page" class="flex flex-col items-center gap-xs py-xs text-light-primary dark:text-dark-primary">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Tools</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    function switchToolsTab(tab, activeBtn) {
+      document.querySelectorAll('.tools-tab').forEach(function (t) {
+        t.setAttribute('aria-selected', 'false');
+        t.className = 'tools-tab py-sm px-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface';
+      });
+      activeBtn.setAttribute('aria-selected', 'true');
+      activeBtn.className = 'tools-tab py-sm px-sm rounded-sm bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary font-label text-label-lg transition-colors duration-state-change';
+
+      document.getElementById('compass-section').hidden = tab === 'map';
+    }
+
+    function toggleMapFilter(btn) {
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var next = !pressed;
+      btn.setAttribute('aria-pressed', String(next));
+      if (next) {
+        btn.className = 'map-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container border border-light-primary dark:border-dark-primary text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm';
+      } else {
+        btn.className = 'map-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+      }
+    }
+  </script>
+
+
+</body></html>

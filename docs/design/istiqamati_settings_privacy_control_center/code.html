@@ -1,0 +1,521 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Istiqamati — Settings &amp; Privacy Control Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald': '#0F4C3A',
+        'deep-emerald-end': '#082D22',
+        'antique-gold': '#C5A059',
+        'luminous-emerald': '#2CA58D',
+        'warm-gold': '#D4B475',
+        'warm-alabaster': '#F7F5F0',
+        'deep-obsidian': '#0A100E',
+        'pine-slate': '#121D19',
+        'on-hero': '#FFFFFF',
+        'on-hero-muted': '#CBE5DC',
+        'light-background': '#F7F5F0',
+        'light-surface': '#FFFFFF',
+        'light-surface-container': '#F1EFE9',
+        'light-reading-paper': '#FAF8F2',
+        'light-primary': '#0F4C3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E2EFEA',
+        'light-on-primary-container': '#002117',
+        'light-secondary': '#C5A059',
+        'light-on-secondary': '#261900',
+        'light-on-surface': '#1A211E',
+        'light-on-surface-variant': '#606D67',
+        'light-outline': '#8B928E',
+        'light-outline-variant': '#E4E0D8',
+        'dark-background': '#0A100E',
+        'dark-surface': '#121D19',
+        'dark-surface-container': '#172520',
+        'dark-reading-paper': '#0C1310',
+        'dark-primary': '#2CA58D',
+        'dark-on-primary': '#00201A',
+        'dark-primary-container': '#0D352B',
+        'dark-on-primary-container': '#87F6DB',
+        'dark-secondary': '#D4B475',
+        'dark-on-secondary': '#261900',
+        'dark-on-surface': '#EDF2EF',
+        'dark-on-surface-variant': '#9AA8A2',
+        'dark-outline': '#717975',
+        'dark-outline-variant': '#1E2E28',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'quran': ['"Amiri Quran"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'arabic-ui-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'quran-lg': ['24px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .icon-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="relative min-h-[884px] max-w-[390px] mx-auto flex flex-col bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar (Task Flow Header) -->
+    <header class="px-lg pt-lg pb-md flex items-center justify-between gap-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-background sticky top-0 z-10">
+      <div class="flex items-center gap-sm">
+        <a href="#back-home" aria-label="Back to Home Dashboard" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Settings &amp; Privacy</h1>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Local-first control center</span>
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+        <span class="material-symbols-outlined text-[14px] icon-filled" aria-hidden="true">lock</span>
+        Offline
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-lg pt-lg pb-2xl flex flex-col gap-xl">
+
+      <!-- Top Privacy Pledge Banner -->
+      <section aria-label="Privacy Pledge" class="bg-light-primary-container dark:bg-dark-primary-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-lg flex items-start gap-md">
+        <div class="w-10 h-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px] icon-filled" aria-hidden="true">verified_user</span>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-title text-title-sm text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="title-sm">100% Local &amp; Private</h2>
+          <p class="font-body text-body-sm text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="body-sm">
+            Zero ads, zero trackers, zero servers. Your prayers, routines, and notes never leave this device.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 1: Language & Script -->
+      <section class="flex flex-col gap-sm" aria-labelledby="sec-lang-script">
+        <h2 id="sec-lang-script" class="px-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Language &amp; Script</h2>
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+
+          <!-- App Language -->
+          <div class="p-lg flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">translate</span>
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">App Language</span>
+            </div>
+            <div class="grid grid-cols-3 gap-xs" role="radiogroup" aria-label="App Language">
+              <button type="button" onclick="selectChipGroup(this, &#39;lang&#39;)" data-group="lang" class="px-sm py-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-arabic text-arabic-ui-md transition-colors duration-state-change" dir="rtl" lang="ar" data-design-text-token="arabic-ui-md">العربية RTL</button>
+              <button type="button" onclick="selectChipGroup(this, &#39;lang&#39;)" data-group="lang" class="px-sm py-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Français</button>
+              <button type="button" onclick="selectChipGroup(this, &#39;lang&#39;)" data-group="lang" aria-checked="true" class="px-sm py-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">English</button>
+            </div>
+          </div>
+
+          <!-- Preferred Quran Script -->
+          <div class="p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">menu_book</span>
+                <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Preferred Quran Script</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Mushaf default</span>
+            </div>
+            <div class="grid grid-cols-2 gap-xs" role="radiogroup" aria-label="Preferred Quran Script">
+              <button type="button" onclick="selectChipGroup(this, &#39;script&#39;)" data-group="script" aria-checked="true" class="px-md py-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Warsh &#39;an Nafi&#39;</button>
+              <button type="button" onclick="selectChipGroup(this, &#39;script&#39;)" data-group="script" class="px-md py-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Hafs &#39;an Asim</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section 2: Prayer & Alarms -->
+      <section class="flex flex-col gap-sm" aria-labelledby="sec-prayer-alarms">
+        <h2 id="sec-prayer-alarms" class="px-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Prayer &amp; Alarms</h2>
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+
+          <!-- Calculation Method -->
+          <div class="p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">schedule</span>
+                <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Calculation Method</span>
+              </div>
+              <span id="calc-angles" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">18° / 17°</span>
+            </div>
+            <div class="grid grid-cols-2 gap-xs" role="radiogroup" aria-label="Calculation Method">
+              <button type="button" onclick="selectCalcMethod(this, &#39;18° / 17°&#39;)" data-group="calc" aria-checked="true" class="px-md py-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Algeria (18°)</button>
+              <button type="button" onclick="selectCalcMethod(this, &#39;18° / 17°&#39;)" data-group="calc" class="px-md py-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">MWL</button>
+              <button type="button" onclick="selectCalcMethod(this, &#39;18.5° / 90m&#39;)" data-group="calc" class="px-md py-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Umm al-Qura</button>
+              <button type="button" onclick="selectCalcMethod(this, &#39;Custom&#39;)" data-group="calc" class="px-md py-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Custom</button>
+            </div>
+          </div>
+
+          <!-- Hijri Date Adjustment -->
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">calendar_month</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Hijri Date Adjustment</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Moon sighting offset (-2 to +2)</span>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-xs bg-light-surface-container dark:bg-dark-surface-container rounded-md p-xs border border-light-outline-variant dark:border-dark-outline-variant">
+              <button type="button" onclick="adjustHijri(-1)" aria-label="Decrease Hijri offset" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+              </button>
+              <span id="hijri-offset-val" class="w-8 text-center font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-lg">0d</span>
+              <button type="button" onclick="adjustHijri(1)" aria-label="Increase Hijri offset" class="w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Android Battery Optimization -->
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">notifications_active</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Battery Optimization</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Unrestricted background alarms</span>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[14px] icon-filled" aria-hidden="true">check_circle</span>
+              Exact Adhan Ready
+            </span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section 3: Offline Data Packs Manager -->
+      <section class="flex flex-col gap-sm" aria-labelledby="sec-offline-packs">
+        <div class="px-xs flex items-center justify-between">
+          <h2 id="sec-offline-packs" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Offline Data Packs</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">142.8 MB total</span>
+        </div>
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-lg flex flex-col gap-md">
+
+          <!-- Compact Storage Bar -->
+          <div class="flex flex-col gap-sm">
+            <div class="h-2.5 w-full rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden flex gap-xs" role="img" aria-label="Storage breakdown: 48.2 MB Quran, 94.6 MB Hadith">
+              <div class="h-full bg-light-primary dark:bg-dark-primary rounded-l-full" style="width: 34%;"></div>
+              <div class="h-full bg-light-secondary dark:bg-dark-secondary rounded-r-full" style="width: 66%;"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-md">
+                <span class="inline-flex items-center gap-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+                  <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary inline-block"></span>
+                  Quran 48.2 MB
+                </span>
+                <span class="inline-flex items-center gap-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+                  <span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary inline-block"></span>
+                  Hadith 94.6 MB
+                </span>
+              </div>
+              <button type="button" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-sm">Manage</button>
+            </div>
+          </div>
+
+          <!-- Installed Packs List -->
+          <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant border-t border-light-outline-variant dark:border-dark-outline-variant pt-sm">
+            <div class="py-sm flex items-center justify-between gap-sm">
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Mushaf Warsh &amp; Translations</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">48.2 MB • AR / FR / EN</span>
+              </div>
+              <button type="button" aria-label="Delete Mushaf Warsh pack" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_outline</span>
+              </button>
+            </div>
+            <div class="pt-sm flex items-center justify-between gap-sm">
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Kutub al-Tis&#39;a (4 Installed)</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">94.6 MB • Bukhari, Muslim, Abu Dawud, Malik</span>
+              </div>
+              <button type="button" aria-label="Delete Hadith packs" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_outline</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section 4: Backup & Sync (Local-First) -->
+      <section class="flex flex-col gap-sm" aria-labelledby="sec-backup-sync">
+        <h2 id="sec-backup-sync" class="px-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Backup &amp; Sync (Local-First)</h2>
+
+        <!-- Card 1: Google Drive AppData Sync -->
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-lg flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex items-start gap-sm">
+              <div class="w-9 h-9 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_special</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Google Drive AppData Sync</span>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                  Hidden private app folder. Only Istiqamati can access its encrypted snapshot.
+                </span>
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">Last synced: Today, 09:15</span>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-sm">
+            <button type="button" onclick="showToast(&#39;Synced to private Drive AppData&#39;)" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sync</span>
+              Sync Now
+            </button>
+            <button type="button" onclick="showToast(&#39;Checking Drive AppData snapshot...&#39;)" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_download</span>
+              Restore
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Local File Backup -->
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-lg flex flex-col gap-md">
+          <div class="flex items-start gap-sm">
+            <div class="w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Local File Backup</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                Export or import your habits, bookmarks, and preferences as a portable JSON file.
+              </span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-sm">
+            <button type="button" onclick="showToast(&#39;Backup saved: istiqamati-2026-12-21.json&#39;)" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              Export JSON
+            </button>
+            <button type="button" onclick="showToast(&#39;Select a .json backup file&#39;)" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              Import JSON
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: About & Voluntary Support -->
+      <section class="flex flex-col gap-sm" aria-labelledby="sec-about-support">
+        <h2 id="sec-about-support" class="px-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">About &amp; Support</h2>
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+
+          <!-- Open Source Info -->
+          <a href="#open-source" class="p-lg flex items-center justify-between gap-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change rounded-t-lg">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">code</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Open Source &amp; Licenses</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Istiqamati v1.4.0 • GPLv3</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <!-- Voluntary Support -->
+          <button type="button" onclick="toggleSupportModal(true)" class="w-full text-left p-lg flex items-center justify-between gap-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change rounded-b-lg">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">volunteer_activism</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Support Development</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Sadaqah Jariyah • Voluntary Donation</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </button>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Toast Feedback -->
+    <div id="toast-banner" hidden class="fixed bottom-lg left-1/2 -translate-x-1/2 max-w-[358px] w-full px-lg py-md rounded-md bg-light-on-surface dark:bg-dark-on-surface text-light-surface dark:text-dark-surface font-label text-label-sm flex items-center justify-between gap-sm z-40">
+      <span id="toast-message" data-design-text-token="label-sm">Done</span>
+      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+    </div>
+
+    <!-- Support Modal Overlay -->
+    <div id="support-modal" hidden role="dialog" aria-modal="true" aria-labelledby="support-modal-title" class="fixed inset-0 z-30 flex items-end sm:items-center justify-center bg-deep-obsidian/60 p-lg">
+      <div class="w-full max-w-[358px] bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-xl flex flex-col gap-lg">
+        <div class="flex items-start justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volunteer_activism</span>
+            </div>
+            <div class="flex flex-col">
+              <h3 id="support-modal-title" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Support Istiqamati</h3>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Sadaqah Jariyah • Voluntary</span>
+            </div>
+          </div>
+          <button type="button" onclick="toggleSupportModal(false)" aria-label="Close support modal" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+          Istiqamati is free, open-source, and ad-free forever. Voluntary support helps maintain builds and offline Hadith packs.
+        </p>
+
+        <!-- Copyable Support Details -->
+        <div class="flex flex-col gap-sm">
+          <div class="p-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-sm">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Bitcoin (BTC)</span>
+              <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface truncate tabular-nums" data-design-text-token="body-sm">bc1qistiqamati9x7k2v8n4p3m5q</span>
+            </div>
+            <button type="button" onclick="copySupportDetail(&#39;bc1qistiqamati9x7k2v8n4p3m5q&#39;)" aria-label="Copy Bitcoin address" class="px-sm py-xs rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">Copy</button>
+          </div>
+
+          <div class="p-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-sm">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">USDT (TRC20)</span>
+              <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface truncate tabular-nums" data-design-text-token="body-sm">TIsTiqamati8w3n6y2k9m4v7p1q</span>
+            </div>
+            <button type="button" onclick="copySupportDetail(&#39;TIsTiqamati8w3n6y2k9m4v7p1q&#39;)" aria-label="Copy USDT address" class="px-sm py-xs rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">Copy</button>
+          </div>
+        </div>
+
+        <a href="#project-repository" class="w-full inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          github.com/istiqamati/app
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function selectChipGroup(btn, group) {
+      const buttons = document.querySelectorAll('[data-group="' + group + '"]');
+      buttons.forEach(function (el) {
+        el.setAttribute('aria-checked', 'false');
+        el.classList.remove('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary');
+        el.classList.add('bg-light-surface-container', 'dark:bg-dark-surface-container', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+      });
+      btn.setAttribute('aria-checked', 'true');
+      btn.classList.remove('bg-light-surface-container', 'dark:bg-dark-surface-container', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+      btn.classList.add('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary');
+    }
+
+    function selectCalcMethod(btn, angles) {
+      selectChipGroup(btn, 'calc');
+      var el = document.getElementById('calc-angles');
+      if (el) el.textContent = angles;
+    }
+
+    var hijriOffset = 0;
+    function adjustHijri(delta) {
+      hijriOffset = Math.max(-2, Math.min(2, hijriOffset + delta));
+      var el = document.getElementById('hijri-offset-val');
+      if (el) {
+        el.textContent = (hijriOffset > 0 ? '+' : '') + hijriOffset + 'd';
+      }
+    }
+
+    function toggleSupportModal(open) {
+      var modal = document.getElementById('support-modal');
+      if (modal) modal.hidden = !open;
+    }
+
+    var toastTimer = null;
+    function showToast(msg) {
+      var banner = document.getElementById('toast-banner');
+      var label = document.getElementById('toast-message');
+      if (!banner || !label) return;
+      label.textContent = msg;
+      banner.hidden = false;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        banner.hidden = true;
+      }, 2400);
+    }
+
+    function copySupportDetail(val) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(function () {});
+      }
+      showToast('Copied to clipboard');
+    }
+  </script>
+
+
+</body></html>

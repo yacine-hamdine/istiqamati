@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Istiqamati — Quran Reading View</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald': '#0F4C3A',
+        'deep-emerald-end': '#082D22',
+        'antique-gold': '#C5A059',
+        'luminous-emerald': '#2CA58D',
+        'warm-gold': '#D4B475',
+        'warm-alabaster': '#F7F5F0',
+        'deep-obsidian': '#0A100E',
+        'pine-slate': '#121D19',
+        'on-hero': '#FFFFFF',
+        'on-hero-muted': '#CBE5DC',
+        'light-background': '#F7F5F0',
+        'light-surface': '#FFFFFF',
+        'light-surface-container': '#F1EFE9',
+        'light-reading-paper': '#FAF8F2',
+        'light-primary': '#0F4C3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E2EFEA',
+        'light-on-primary-container': '#002117',
+        'light-secondary': '#C5A059',
+        'light-on-secondary': '#261900',
+        'light-on-surface': '#1A211E',
+        'light-on-surface-variant': '#606D67',
+        'light-outline': '#8B928E',
+        'light-outline-variant': '#E4E0D8',
+        'dark-background': '#0A100E',
+        'dark-surface': '#121D19',
+        'dark-surface-container': '#172520',
+        'dark-reading-paper': '#0C1310',
+        'dark-primary': '#2CA58D',
+        'dark-on-primary': '#00201A',
+        'dark-primary-container': '#0D352B',
+        'dark-on-primary-container': '#87F6DB',
+        'dark-secondary': '#D4B475',
+        'dark-on-secondary': '#261900',
+        'dark-on-surface': '#EDF2EF',
+        'dark-on-surface-variant': '#9AA8A2',
+        'dark-outline': '#717975',
+        'dark-outline-variant': '#1E2E28',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'quran': ['"Amiri Quran"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'arabic-ui-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'quran-lg': ['24px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .icon-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-reading-paper dark:bg-dark-reading-paper text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="relative min-h-[884px] max-w-[390px] mx-auto flex flex-col bg-light-reading-paper dark:bg-dark-reading-paper" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Minimal Collapsible Top Bar -->
+    <header class="px-lg pt-lg pb-md flex items-center justify-between gap-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-reading-paper dark:bg-dark-reading-paper sticky top-0 z-10">
+      <div class="flex items-center gap-sm">
+        <a href="#back-to-index" aria-label="Back to Surah Index" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <div class="flex items-baseline gap-sm">
+            <h1 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Al-Kahf</h1>
+            <span class="font-arabic text-arabic-ui-md text-light-primary dark:text-dark-primary" dir="rtl" lang="ar" data-design-text-token="arabic-ui-md">الكهف</span>
+          </div>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Page 293 • Makki</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-xs">
+        <!-- Script Pill Toggle -->
+        <button id="top-script-pill" type="button" onclick="toggleTopScript(this)" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm transition-colors duration-state-change">
+          <span id="top-script-label" data-design-text-token="label-sm">Warsh &#39;an Nafi&#39;</span>
+        </button>
+
+        <!-- Reading Settings Trigger -->
+        <button type="button" onclick="toggleSettingsSheet(true)" aria-label="Open reading settings" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Reading Canvas -->
+    <main class="flex-1 px-2xl pt-xl pb-2xl flex flex-col gap-xl">
+
+      <!-- Bismillah Header -->
+      <div class="py-sm text-center border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <p class="font-quran text-quran-lg text-light-primary dark:text-dark-primary" dir="rtl" lang="ar" data-design-text-token="quran-lg">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </p>
+      </div>
+
+      <!-- Verse-by-Verse List -->
+      <div class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+
+        <!-- Ayah 1 -->
+        <article class="py-lg flex flex-col gap-md">
+          <p dir="rtl" lang="ar" data-component-id="typography-quran" data-component-type="typography" data-component-variant="quran" data-design-text-token="quran-lg" class="ayah-arabic font-quran text-quran-lg text-light-on-surface dark:text-dark-on-surface text-right">
+            الْحَمْدُ لِلَّهِ الَّذِي أَنزَلَ عَلَىٰ عَبْدِهِ الْكِتَابَ وَلَمْ يَجْعَل لَّهُ عِوَجَا ۜ <span class="text-light-secondary dark:text-dark-secondary">﴿١﴾</span>
+          </p>
+          <p class="ayah-translation font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Louange à Allah qui a fait descendre sur Son serviteur le Livre, et n&#39;y a point introduit de tortuosité.
+          </p>
+          <footer class="flex items-center justify-between pt-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">18:1</span>
+            <div class="flex items-center gap-xs">
+              <button type="button" onclick="toggleAyahBookmark(this)" aria-label="Bookmark Ayah 1" aria-pressed="true" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-secondary dark:text-dark-secondary hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined icon-filled text-[18px]" aria-hidden="true">bookmark</span>
+              </button>
+              <button type="button" aria-label="Copy Ayah 1" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+              </button>
+              <button type="button" aria-label="Add note to Ayah 1" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Ayah 2 -->
+        <article class="py-lg flex flex-col gap-md">
+          <p dir="rtl" lang="ar" data-component-id="typography-quran" data-component-type="typography" data-component-variant="quran" data-design-text-token="quran-lg" class="ayah-arabic font-quran text-quran-lg text-light-on-surface dark:text-dark-on-surface text-right">
+            قَيِّمًا لِّيُنذِرَ بَأْسًا شَدِيدًا مِّن لَّدُنْهُ وَيُبَشِّرَ الْمُؤْمِنِينَ الَّذِينَ يَعْمَلُونَ الصَّالِحَاتِ أَنَّ لَهُمْ أَجْرًا حَسَنًا <span class="text-light-secondary dark:text-dark-secondary">﴿٢﴾</span>
+          </p>
+          <p class="ayah-translation font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            [Un Livre] d&#39;une parfaite droiture pour avertir d&#39;une sévère punition de Sa part et pour annoncer aux croyants qui font de bonnes œuvres qu&#39;ils auront une belle récompense.
+          </p>
+          <footer class="flex items-center justify-between pt-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">18:2</span>
+            <div class="flex items-center gap-xs">
+              <button type="button" onclick="toggleAyahBookmark(this)" aria-label="Bookmark Ayah 2" aria-pressed="false" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+              </button>
+              <button type="button" aria-label="Copy Ayah 2" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+              </button>
+              <button type="button" aria-label="Add note to Ayah 2" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+
+      </div>
+
+    </main>
+
+    <!-- Bottom Sheet Scrim -->
+    <div id="settings-scrim" onclick="toggleSettingsSheet(false)" class="fixed inset-0 max-w-[390px] mx-auto bg-deep-obsidian/35 z-20 transition-opacity duration-surface-enter"></div>
+
+    <!-- Sleek Bottom Sheet Overlay Preview: Quick Reading Settings -->
+    <aside id="settings-sheet" aria-label="Quick Reading Settings" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] rounded-t-xl bg-light-surface dark:bg-dark-surface border-t border-x border-light-outline-variant dark:border-dark-outline-variant p-xl flex flex-col gap-lg z-30">
+      <!-- Drag Handle & Header -->
+      <div class="flex flex-col gap-sm">
+        <div class="w-10 h-1 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant mx-auto" aria-hidden="true"></div>
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Quick Reading Settings</h2>
+          <button type="button" onclick="toggleSettingsSheet(false)" aria-label="Close reading settings" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Script Selector: Warsh / Hafs -->
+      <div class="flex flex-col gap-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Mushaf Script (Riwayah)</span>
+        <div class="grid grid-cols-2 gap-xs p-xs rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <button type="button" onclick="selectSheetOption(&#39;script&#39;, &#39;Warsh \&#39;an Nafi\&#39;&#39;, this)" class="script-opt py-sm px-md rounded-sm bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Warsh &#39;an Nafi&#39;</span>
+          </button>
+          <button type="button" onclick="selectSheetOption(&#39;script&#39;, &#39;Hafs&#39;, this)" class="script-opt py-sm px-md rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg">
+            <span data-design-text-token="label-lg">Hafs</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Reading Mode: Verse-by-Verse vs Mushaf Page -->
+      <div class="flex flex-col gap-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Reading Mode</span>
+        <div class="grid grid-cols-2 gap-xs p-xs rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <button type="button" onclick="selectSheetOption(&#39;mode&#39;, &#39;verse&#39;, this)" class="mode-opt py-sm px-md rounded-sm bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Verse-by-Verse</span>
+          </button>
+          <button type="button" onclick="selectSheetOption(&#39;mode&#39;, &#39;mushaf&#39;, this)" class="mode-opt py-sm px-md rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg">
+            <span data-design-text-token="label-lg">Mushaf Page</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Arabic Font Size Slider -->
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Arabic Font Size</span>
+          <span id="font-size-val" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">24px</span>
+        </div>
+        <div class="flex items-center gap-md">
+          <span class="font-arabic text-arabic-ui-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="arabic-ui-md">ع</span>
+          <input type="range" min="20" max="32" value="24" aria-label="Arabic Font Size" oninput="updateArabicSize(this.value)" class="w-full accent-light-primary dark:accent-dark-primary cursor-pointer">
+          <span class="font-arabic text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">ع</span>
+        </div>
+      </div>
+
+      <!-- Translation Language: FR / EN / None -->
+      <div class="flex flex-col gap-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Translation</span>
+        <div class="grid grid-cols-3 gap-xs p-xs rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <button type="button" onclick="selectSheetOption(&#39;lang&#39;, &#39;FR&#39;, this)" class="lang-opt py-sm px-sm rounded-sm bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">FR</span>
+          </button>
+          <button type="button" onclick="selectSheetOption(&#39;lang&#39;, &#39;EN&#39;, this)" class="lang-opt py-sm px-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg">
+            <span data-design-text-token="label-lg">EN</span>
+          </button>
+          <button type="button" onclick="selectSheetOption(&#39;lang&#39;, &#39;None&#39;, this)" class="lang-opt py-sm px-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg">
+            <span data-design-text-token="label-lg">None</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    function toggleSettingsSheet(open) {
+      document.getElementById('settings-scrim').hidden = !open;
+      document.getElementById('settings-sheet').hidden = !open;
+    }
+
+    function toggleTopScript() {
+      var label = document.getElementById('top-script-label');
+      label.textContent = label.textContent.indexOf('Warsh') !== -1 ? 'Hafs' : "Warsh 'an Nafi'";
+    }
+
+    function selectSheetOption(group, val, btn) {
+      var cls = group === 'script' ? '.script-opt' : group === 'mode' ? '.mode-opt' : '.lang-opt';
+      document.querySelectorAll(cls).forEach(function (el) {
+        el.className = cls.slice(1) + ' py-sm px-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg';
+      });
+      btn.className = cls.slice(1) + ' py-sm px-sm rounded-sm bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary font-label text-label-lg';
+
+      if (group === 'script') {
+        document.getElementById('top-script-label').textContent = val;
+      } else if (group === 'lang') {
+        var translations = document.querySelectorAll('.ayah-translation');
+        translations.forEach(function (p, i) {
+          p.hidden = val === 'None';
+          if (val === 'EN') {
+            p.textContent = i === 0
+              ? 'All praise is due to Allah, who has sent down upon His Servant the Book and has not made therein any deviance.'
+              : 'A straight [Book] to warn of severe punishment from Him and to give good tidings to the believers who do righteous deeds that they will have a good reward.';
+          } else if (val === 'FR') {
+            p.textContent = i === 0
+              ? "Louange à Allah qui a fait descendre sur Son serviteur le Livre, et n'y a point introduit de tortuosité."
+              : "[Un Livre] d'une parfaite droiture pour avertir d'une sévère punition de Sa part et pour annoncer aux croyants qui font de bonnes œuvres qu'ils auront une belle récompense.";
+          }
+        });
+      }
+    }
+
+    function updateArabicSize(px) {
+      document.getElementById('font-size-val').textContent = px + 'px';
+      document.querySelectorAll('.ayah-arabic').forEach(function (el) {
+        el.style.fontSize = px + 'px';
+      });
+    }
+
+    function toggleAyahBookmark(btn) {
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var next = !pressed;
+      btn.setAttribute('aria-pressed', String(next));
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (next) {
+        icon.classList.add('icon-filled');
+        btn.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        btn.classList.add('text-light-secondary', 'dark:text-dark-secondary');
+      } else {
+        icon.classList.remove('icon-filled');
+        btn.classList.remove('text-light-secondary', 'dark:text-dark-secondary');
+        btn.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+      }
+    }
+  </script>
+
+
+</body></html>

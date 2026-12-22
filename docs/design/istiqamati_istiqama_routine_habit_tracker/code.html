@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Istiqamati — Istiqama Routine &amp; Habit Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald': '#0F4C3A',
+        'deep-emerald-end': '#082D22',
+        'antique-gold': '#C5A059',
+        'luminous-emerald': '#2CA58D',
+        'warm-gold': '#D4B475',
+        'warm-alabaster': '#F7F5F0',
+        'deep-obsidian': '#0A100E',
+        'pine-slate': '#121D19',
+        'on-hero': '#FFFFFF',
+        'on-hero-muted': '#CBE5DC',
+        'light-background': '#F7F5F0',
+        'light-surface': '#FFFFFF',
+        'light-surface-container': '#F1EFE9',
+        'light-reading-paper': '#FAF8F2',
+        'light-primary': '#0F4C3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E2EFEA',
+        'light-on-primary-container': '#002117',
+        'light-secondary': '#C5A059',
+        'light-on-secondary': '#261900',
+        'light-on-surface': '#1A211E',
+        'light-on-surface-variant': '#606D67',
+        'light-outline': '#8B928E',
+        'light-outline-variant': '#E4E0D8',
+        'dark-background': '#0A100E',
+        'dark-surface': '#121D19',
+        'dark-surface-container': '#172520',
+        'dark-reading-paper': '#0C1310',
+        'dark-primary': '#2CA58D',
+        'dark-on-primary': '#00201A',
+        'dark-primary-container': '#0D352B',
+        'dark-on-primary-container': '#87F6DB',
+        'dark-secondary': '#D4B475',
+        'dark-on-secondary': '#261900',
+        'dark-on-surface': '#EDF2EF',
+        'dark-on-surface-variant': '#9AA8A2',
+        'dark-outline': '#717975',
+        'dark-outline-variant': '#1E2E28',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'quran': ['"Amiri Quran"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'arabic-ui-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'quran-lg': ['24px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .icon-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="relative min-h-[884px] max-w-[390px] mx-auto flex flex-col bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header: My Istiqama & Weekly Calendar Strip -->
+    <header class="px-xl pt-lg pb-md flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-sm">
+        <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">My Istiqama</h1>
+        <!-- Current Streak Badge -->
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm tabular-nums">
+          <span class="material-symbols-outlined icon-filled text-[16px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">local_fire_department</span>
+          <span data-design-text-token="label-sm">12-day rhythm</span>
+        </span>
+      </div>
+
+      <!-- Subtle Weekly Calendar Strip (Mon–Sun) -->
+      <div class="grid grid-cols-7 gap-xs p-sm rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant">
+        <!-- Mon (Today) -->
+        <div class="flex flex-col items-center gap-xs py-xs rounded-md bg-light-primary-container dark:bg-dark-primary-container">
+          <span class="font-label text-label-sm text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="label-sm">Mon</span>
+          <span class="font-title text-title-sm text-light-on-primary-container dark:text-dark-on-primary-container tabular-nums" data-design-text-token="title-sm">21</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
+        </div>
+        <div class="flex flex-col items-center gap-xs py-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Tue</span>
+          <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-sm">22</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant" aria-hidden="true"></span>
+        </div>
+        <div class="flex flex-col items-center gap-xs py-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Wed</span>
+          <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-sm">23</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant" aria-hidden="true"></span>
+        </div>
+        <div class="flex flex-col items-center gap-xs py-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Thu</span>
+          <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-sm">24</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant" aria-hidden="true"></span>
+        </div>
+        <div class="flex flex-col items-center gap-xs py-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Fri</span>
+          <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-sm">25</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant" aria-hidden="true"></span>
+        </div>
+        <div class="flex flex-col items-center gap-xs py-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Sat</span>
+          <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-sm">26</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant" aria-hidden="true"></span>
+        </div>
+        <div class="flex flex-col items-center gap-xs py-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Sun</span>
+          <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-sm">27</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant" aria-hidden="true"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-xl pb-32 flex flex-col gap-lg">
+
+      <!-- Highlighted Sunnah Banner (Contextual Gold-Accented Soft Card) -->
+      <section aria-label="Sunnah Reminder" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-secondary dark:border-dark-secondary p-lg flex items-center gap-md">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface dark:bg-dark-surface border border-light-secondary dark:border-dark-secondary text-light-secondary dark:text-dark-secondary shrink-0">
+          <span class="material-symbols-outlined icon-filled text-[20px]" aria-hidden="true">brightness_3</span>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">White Days Fasting • 13–15 Hijri</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">14 Ramadan today • Monday Sunnah Fast</span>
+        </div>
+      </section>
+
+      <!-- Category 1: Voluntary Prayers -->
+      <section aria-label="Voluntary Prayers" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Voluntary Prayers</h2>
+          <span class="cat-count font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">2/3</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+          <div class="cat-bar h-full rounded-full bg-light-primary dark:bg-dark-primary transition-all duration-surface-enter" style="width: 66.7%;"></div>
+        </div>
+        <ul class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <li>
+            <button type="button" onclick="toggleHabit(this)" aria-pressed="true" class="w-full flex items-center justify-between py-sm text-left">
+              <div class="flex items-center gap-md">
+                <span class="habit-icon material-symbols-outlined icon-filled text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Duha</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">2–4 rak&#39;at</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="toggleHabit(this)" aria-pressed="true" class="w-full flex items-center justify-between py-sm text-left">
+              <div class="flex items-center gap-md">
+                <span class="habit-icon material-symbols-outlined icon-filled text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Rawatib</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">12 rak&#39;at</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="toggleHabit(this)" aria-pressed="false" class="w-full flex items-center justify-between py-sm text-left">
+              <div class="flex items-center gap-md">
+                <span class="habit-icon material-symbols-outlined text-[22px] text-light-outline dark:text-dark-outline" aria-hidden="true">radio_button_unchecked</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Witr</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Before Fajr</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Category 2: Fasting -->
+      <section aria-label="Fasting" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Fasting</h2>
+          <span class="cat-count font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">1/2</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+          <div class="cat-bar h-full rounded-full bg-light-primary dark:bg-dark-primary transition-all duration-surface-enter" style="width: 50%;"></div>
+        </div>
+        <ul class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <li>
+            <button type="button" onclick="toggleHabit(this)" aria-pressed="true" class="w-full flex items-center justify-between py-sm text-left">
+              <div class="flex items-center gap-md">
+                <span class="habit-icon material-symbols-outlined icon-filled text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Mon / Thu Sunnah</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Monday</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="toggleHabit(this)" aria-pressed="false" class="w-full flex items-center justify-between py-sm text-left">
+              <div class="flex items-center gap-md">
+                <span class="habit-icon material-symbols-outlined text-[22px] text-light-outline dark:text-dark-outline" aria-hidden="true">radio_button_unchecked</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">White Days</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">13–15 Hijri</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Category 3: Charity & Dhikr -->
+      <section aria-label="Charity &amp; Dhikr" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Charity &amp; Dhikr</h2>
+          <span class="cat-count font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">1/2</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+          <div class="cat-bar h-full rounded-full bg-light-primary dark:bg-dark-primary transition-all duration-surface-enter" style="width: 50%;"></div>
+        </div>
+        <ul class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <li>
+            <button type="button" onclick="toggleHabit(this)" aria-pressed="true" class="w-full flex items-center justify-between py-sm text-left">
+              <div class="flex items-center gap-md">
+                <span class="habit-icon material-symbols-outlined icon-filled text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Morning / Evening Adhkar</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Sabah done</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="toggleHabit(this)" aria-pressed="false" class="w-full flex items-center justify-between py-sm text-left">
+              <div class="flex items-center gap-md">
+                <span class="habit-icon material-symbols-outlined text-[22px] text-light-outline dark:text-dark-outline" aria-hidden="true">radio_button_unchecked</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Daily Sadaqah</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Private</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Category 4: Custom Personal Habits -->
+      <section aria-label="Custom Personal Habits" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Custom Personal Habits</h2>
+          <span class="cat-count font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">1/2</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+          <div class="cat-bar h-full rounded-full bg-light-primary dark:bg-dark-primary transition-all duration-surface-enter" style="width: 50%;"></div>
+        </div>
+        <ul class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <li>
+            <button type="button" onclick="toggleHabit(this)" aria-pressed="true" class="w-full flex items-center justify-between py-sm text-left">
+              <div class="flex items-center gap-md">
+                <span class="habit-icon material-symbols-outlined icon-filled text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Istighfar 100x</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Daily</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="toggleHabit(this)" aria-pressed="false" class="w-full flex items-center justify-between py-sm text-left">
+              <div class="flex items-center gap-md">
+                <span class="habit-icon material-symbols-outlined text-[22px] text-light-outline dark:text-dark-outline" aria-hidden="true">radio_button_unchecked</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Call Parents</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Evening</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Minimalist Monthly Consistency Heatmap -->
+      <section aria-label="Monthly Consistency" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Ramadan Consistency</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Last 28 days</span>
+        </div>
+
+        <div class="grid grid-cols-7 gap-xs" aria-label="28-day consistency grid">
+          <span class="h-6 rounded-sm bg-light-primary/25 dark:bg-dark-primary/25"></span>
+          <span class="h-6 rounded-sm bg-light-primary/60 dark:bg-dark-primary/60"></span>
+          <span class="h-6 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+          <span class="h-6 rounded-sm bg-light-primary/60 dark:bg-dark-primary/60"></span>
+          <span class="h-6 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+          <span class="h-6 rounded-sm bg-light-primary/40 dark:bg-dark-primary/40"></span>
+          <span class="h-6 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+
+          <span class="h-6 rounded-sm bg-light-primary/60 dark:bg-dark-primary/60"></span>
+          <span class="h-6 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+          <span class="h-6 rounded-sm bg-light-surface-container dark:bg-dark-surface-container"></span>
+          <span class="h-6 rounded-sm bg-light-primary/60 dark:bg-dark-primary/60"></span>
+          <span class="h-6 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+          <span class="h-6 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+          <span class="h-6 rounded-sm bg-light-primary/60 dark:bg-dark-primary/60"></span>
+
+          <span class="h-6 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+          <span class="h-6 rounded-sm bg-light-primary/60 dark:bg-dark-primary/60"></span>
+          <span class="h-6 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+          <span class="h-6 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+          <span class="h-6 rounded-sm bg-light-primary/40 dark:bg-dark-primary/40"></span>
+          <span class="h-6 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+          <span class="h-6 rounded-sm bg-light-primary/60 dark:bg-dark-primary/60"></span>
+
+          <span class="h-6 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+          <span class="h-6 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+          <span class="h-6 rounded-sm bg-light-primary/60 dark:bg-dark-primary/60"></span>
+          <span class="h-6 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+          <span class="h-6 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+          <span class="h-6 rounded-sm bg-light-primary/60 dark:bg-dark-primary/60"></span>
+          <span class="h-6 rounded-sm bg-light-primary dark:bg-dark-primary ring-1 ring-light-secondary dark:ring-dark-secondary"></span>
+        </div>
+
+        <div class="flex items-center justify-end gap-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Quiet</span>
+          <span class="w-3 h-3 rounded-sm bg-light-surface-container dark:bg-dark-surface-container"></span>
+          <span class="w-3 h-3 rounded-sm bg-light-primary/40 dark:bg-dark-primary/40"></span>
+          <span class="w-3 h-3 rounded-sm bg-light-primary/70 dark:bg-dark-primary/70"></span>
+          <span class="w-3 h-3 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Steady</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating "+ Add Routine" Pill Button -->
+    <div class="fixed bottom-20 left-1/2 -translate-x-1/2 w-full max-w-[390px] px-xl flex justify-end pointer-events-none z-20">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="pointer-events-auto inline-flex items-center gap-xs px-lg py-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-opacity duration-state-change hover:opacity-90">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg">Add Routine</span>
+      </button>
+    </div>
+
+    <!-- Bottom Navigation Bar (5 Clean Tabs - Routines Active) -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant px-sm py-sm z-20">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="#home" class="flex flex-col items-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#quran" class="flex flex-col items-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Quran</span>
+          </a>
+        </li>
+        <li>
+          <a href="#routines" aria-current="page" class="flex flex-col items-center gap-xs py-xs text-light-primary dark:text-dark-primary">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Routines</span>
+          </a>
+        </li>
+        <li>
+          <a href="#library" class="flex flex-col items-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_stories</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Library</span>
+          </a>
+        </li>
+        <li>
+          <a href="#tools" class="flex flex-col items-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Tools</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    function toggleHabit(btn) {
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var next = !pressed;
+      btn.setAttribute('aria-pressed', String(next));
+      var icon = btn.querySelector('.habit-icon');
+      if (next) {
+        icon.textContent = 'check_circle';
+        icon.classList.add('icon-filled', 'text-light-primary', 'dark:text-dark-primary');
+        icon.classList.remove('text-light-outline', 'dark:text-dark-outline');
+      } else {
+        icon.textContent = 'radio_button_unchecked';
+        icon.classList.remove('icon-filled', 'text-light-primary', 'dark:text-dark-primary');
+        icon.classList.add('text-light-outline', 'dark:text-dark-outline');
+      }
+      var section = btn.closest('section');
+      var all = section.querySelectorAll('button[aria-pressed]');
+      var done = section.querySelectorAll('button[aria-pressed="true"]').length;
+      section.querySelector('.cat-count').textContent = done + '/' + all.length;
+      section.querySelector('.cat-bar').style.width = ((done / all.length) * 100).toFixed(1) + '%';
+    }
+  </script>
+
+
+</body></html>

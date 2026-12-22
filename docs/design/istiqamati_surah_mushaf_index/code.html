@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Istiqamati — Surah &amp; Mushaf Index</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald': '#0F4C3A',
+        'deep-emerald-end': '#082D22',
+        'antique-gold': '#C5A059',
+        'luminous-emerald': '#2CA58D',
+        'warm-gold': '#D4B475',
+        'warm-alabaster': '#F7F5F0',
+        'deep-obsidian': '#0A100E',
+        'pine-slate': '#121D19',
+        'on-hero': '#FFFFFF',
+        'on-hero-muted': '#CBE5DC',
+        'light-background': '#F7F5F0',
+        'light-surface': '#FFFFFF',
+        'light-surface-container': '#F1EFE9',
+        'light-reading-paper': '#FAF8F2',
+        'light-primary': '#0F4C3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E2EFEA',
+        'light-on-primary-container': '#002117',
+        'light-secondary': '#C5A059',
+        'light-on-secondary': '#261900',
+        'light-on-surface': '#1A211E',
+        'light-on-surface-variant': '#606D67',
+        'light-outline': '#8B928E',
+        'light-outline-variant': '#E4E0D8',
+        'dark-background': '#0A100E',
+        'dark-surface': '#121D19',
+        'dark-surface-container': '#172520',
+        'dark-reading-paper': '#0C1310',
+        'dark-primary': '#2CA58D',
+        'dark-on-primary': '#00201A',
+        'dark-primary-container': '#0D352B',
+        'dark-on-primary-container': '#87F6DB',
+        'dark-secondary': '#D4B475',
+        'dark-on-secondary': '#261900',
+        'dark-on-surface': '#EDF2EF',
+        'dark-on-surface-variant': '#9AA8A2',
+        'dark-outline': '#717975',
+        'dark-outline-variant': '#1E2E28',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'quran': ['"Amiri Quran"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'arabic-ui-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'quran-lg': ['24px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .icon-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header & Search Bar -->
+    <header class="px-xl pt-lg pb-md flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Quran</h1>
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">114 Surahs • Offline</span>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative flex items-center">
+        <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-md pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" aria-label="Search Surah, Ayah, or keyword" placeholder="Search Surah, Ayah, or keyword..." class="w-full pl-3xl pr-lg py-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+      </div>
+
+      <!-- Segmented Tab Bar: Surah | Juz / Hizb | Bookmarks -->
+      <div role="tablist" aria-label="Quran Index View" class="grid grid-cols-3 gap-xs p-xs rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+        <button role="tab" aria-selected="true" onclick="switchIndexTab(&#39;surah&#39;, this)" type="button" class="index-tab py-sm px-sm rounded-sm bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Surah</span>
+        </button>
+        <button role="tab" aria-selected="false" onclick="switchIndexTab(&#39;juz&#39;, this)" type="button" class="index-tab py-sm px-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span data-design-text-token="label-lg">Juz / Hizb</span>
+        </button>
+        <button role="tab" aria-selected="false" onclick="switchIndexTab(&#39;bookmarks&#39;, this)" type="button" class="index-tab py-sm px-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span data-design-text-token="label-lg">Bookmarks</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-xl pb-24 flex flex-col gap-lg">
+
+      <!-- Continue Reading Resume Banner (Deep Emerald) -->
+      <a href="#read-al-kahf" aria-label="Continue Reading Surah Al-Kahf Ayah 10" class="relative overflow-hidden rounded-lg bg-gradient-to-br from-deep-emerald to-deep-emerald-end text-on-hero p-xl flex items-center justify-between gap-md">
+        <!-- Subtle 3% Opacity Geometric Mashrabiya Pattern (Hero Header Only) -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.03]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="mashrabiya-quran" width="48" height="48" patternUnits="userSpaceOnUse">
+              <path d="M24 0L30 18L48 24L30 30L24 48L18 30L0 24L18 18Z" fill="none" stroke="#FFFFFF" stroke-width="1"></path>
+              <circle cx="24" cy="24" r="6" fill="none" stroke="#FFFFFF" stroke-width="0.8"></circle>
+              <path d="M0 0L12 12M48 0L36 12M0 48L12 36M48 48L36 36" stroke="#FFFFFF" stroke-width="0.8"></path>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#mashrabiya-quran)"></rect>
+        </svg>
+
+        <div class="relative z-10 flex flex-col gap-xs">
+          <div class="flex items-center gap-sm">
+            <span class="font-label text-label-sm text-on-hero-muted uppercase tracking-wider" data-design-text-token="label-sm">Continue Reading</span>
+            <span class="px-sm py-xs rounded-full bg-warm-gold text-light-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Warsh</span>
+          </div>
+          <div class="flex items-baseline gap-sm pt-xs">
+            <h2 class="font-headline text-title-md text-on-hero" data-design-text-token="title-md">Al-Kahf</h2>
+            <span class="font-arabic text-arabic-ui-md text-on-hero-muted" dir="rtl" lang="ar" data-design-text-token="arabic-ui-md">الكهف</span>
+          </div>
+          <p class="font-body text-body-sm text-on-hero-muted tabular-nums" data-design-text-token="body-sm">Ayah 10 • Hizb 30 • Page 294</p>
+        </div>
+
+        <span class="relative z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-on-hero/15 text-on-hero shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </span>
+      </a>
+
+      <!-- Surah List Panel -->
+      <section id="panel-surah" aria-label="Surah Directory" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-lg py-sm flex flex-col">
+        <ul class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <!-- Surah 1: Al-Fatihah -->
+          <li>
+            <a href="#surah-1" class="flex items-center justify-between gap-md py-md hover:opacity-80 transition-opacity duration-state-change">
+              <div class="flex items-center gap-md">
+                <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 40 40" class="w-10 h-10 text-light-secondary dark:text-dark-secondary" aria-hidden="true">
+                    <rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.25"></rect>
+                    <rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.25" transform="rotate(45 20 20)"></rect>
+                  </svg>
+                  <span class="absolute font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-sm">1</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Al-Fatihah</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">The Opening • 7 Ayat • Makki</span>
+                </div>
+              </div>
+              <span class="font-quran text-quran-lg text-light-primary dark:text-dark-primary" dir="rtl" lang="ar" data-design-text-token="quran-lg">الفاتحة</span>
+            </a>
+          </li>
+
+          <!-- Surah 2: Al-Baqarah -->
+          <li>
+            <a href="#surah-2" class="flex items-center justify-between gap-md py-md hover:opacity-80 transition-opacity duration-state-change">
+              <div class="flex items-center gap-md">
+                <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 40 40" class="w-10 h-10 text-light-secondary dark:text-dark-secondary" aria-hidden="true">
+                    <rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.25"></rect>
+                    <rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.25" transform="rotate(45 20 20)"></rect>
+                  </svg>
+                  <span class="absolute font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-sm">2</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Al-Baqarah</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">The Cow • 286 Ayat • Madani</span>
+                </div>
+              </div>
+              <span class="font-quran text-quran-lg text-light-primary dark:text-dark-primary" dir="rtl" lang="ar" data-design-text-token="quran-lg">البقرة</span>
+            </a>
+          </li>
+
+          <!-- Surah 18: Al-Kahf -->
+          <li>
+            <a href="#surah-18" class="flex items-center justify-between gap-md py-md hover:opacity-80 transition-opacity duration-state-change">
+              <div class="flex items-center gap-md">
+                <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 40 40" class="w-10 h-10 text-light-secondary dark:text-dark-secondary" aria-hidden="true">
+                    <rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.25"></rect>
+                    <rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.25" transform="rotate(45 20 20)"></rect>
+                  </svg>
+                  <span class="absolute font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-sm">18</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Al-Kahf</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">La Caverne • 110 Ayat • Makki</span>
+                </div>
+              </div>
+              <span class="font-quran text-quran-lg text-light-primary dark:text-dark-primary" dir="rtl" lang="ar" data-design-text-token="quran-lg">الكهف</span>
+            </a>
+          </li>
+
+          <!-- Surah 36: Ya-Sin -->
+          <li>
+            <a href="#surah-36" class="flex items-center justify-between gap-md py-md hover:opacity-80 transition-opacity duration-state-change">
+              <div class="flex items-center gap-md">
+                <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 40 40" class="w-10 h-10 text-light-secondary dark:text-dark-secondary" aria-hidden="true">
+                    <rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.25"></rect>
+                    <rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.25" transform="rotate(45 20 20)"></rect>
+                  </svg>
+                  <span class="absolute font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-sm">36</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Ya-Sin</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Ya-Sin • 83 Ayat • Makki</span>
+                </div>
+              </div>
+              <span class="font-quran text-quran-lg text-light-primary dark:text-dark-primary" dir="rtl" lang="ar" data-design-text-token="quran-lg">يس</span>
+            </a>
+          </li>
+
+          <!-- Surah 55: Ar-Rahman -->
+          <li>
+            <a href="#surah-55" class="flex items-center justify-between gap-md py-md hover:opacity-80 transition-opacity duration-state-change">
+              <div class="flex items-center gap-md">
+                <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 40 40" class="w-10 h-10 text-light-secondary dark:text-dark-secondary" aria-hidden="true">
+                    <rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.25"></rect>
+                    <rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.25" transform="rotate(45 20 20)"></rect>
+                  </svg>
+                  <span class="absolute font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-sm">55</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Ar-Rahman</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Le Tout Miséricordieux • 78 Ayat • Madani</span>
+                </div>
+              </div>
+              <span class="font-quran text-quran-lg text-light-primary dark:text-dark-primary" dir="rtl" lang="ar" data-design-text-token="quran-lg">الرحمن</span>
+            </a>
+          </li>
+
+          <!-- Surah 67: Al-Mulk -->
+          <li>
+            <a href="#surah-67" class="flex items-center justify-between gap-md py-md hover:opacity-80 transition-opacity duration-state-change">
+              <div class="flex items-center gap-md">
+                <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 40 40" class="w-10 h-10 text-light-secondary dark:text-dark-secondary" aria-hidden="true">
+                    <rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.25"></rect>
+                    <rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.25" transform="rotate(45 20 20)"></rect>
+                  </svg>
+                  <span class="absolute font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-sm">67</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Al-Mulk</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">La Royauté • 30 Ayat • Makki</span>
+                </div>
+              </div>
+              <span class="font-quran text-quran-lg text-light-primary dark:text-dark-primary" dir="rtl" lang="ar" data-design-text-token="quran-lg">الملك</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Juz / Hizb Panel (Hidden by Default) -->
+      <section id="panel-juz" hidden aria-label="Juz and Hizb Index" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col gap-sm">
+        <div class="flex items-center justify-between py-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-col gap-xs">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Juz 15 • Hizb 29–30</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Al-Isra 17:1 – Al-Kahf 18:74</span>
+          </div>
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">Page 282</span>
+        </div>
+        <div class="flex items-center justify-between py-sm">
+          <div class="flex flex-col gap-xs">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Juz 30 • Hizb 59–60</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">An-Naba 78:1 – An-Nas 114:6</span>
+          </div>
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">Page 582</span>
+        </div>
+      </section>
+
+      <!-- Bookmarks Panel (Hidden by Default) -->
+      <section id="panel-bookmarks" hidden aria-label="Saved Bookmarks" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col gap-sm">
+        <div class="flex items-center justify-between py-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-col gap-xs">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Al-Baqarah 2:152</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Saved from Verse of the Day</span>
+          </div>
+          <span class="material-symbols-outlined icon-filled text-[20px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">bookmark</span>
+        </div>
+        <div class="flex items-center justify-between py-sm">
+          <div class="flex flex-col gap-xs">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Al-Kahf 18:10</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Friday Wird • Warsh</span>
+          </div>
+          <span class="material-symbols-outlined icon-filled text-[20px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">bookmark</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (5 Clean Tabs - Quran Active) -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant px-sm py-sm z-20">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="#home" class="flex flex-col items-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#quran" aria-current="page" class="flex flex-col items-center gap-xs py-xs text-light-primary dark:text-dark-primary">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Quran</span>
+          </a>
+        </li>
+        <li>
+          <a href="#routines" class="flex flex-col items-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Routines</span>
+          </a>
+        </li>
+        <li>
+          <a href="#library" class="flex flex-col items-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_stories</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Library</span>
+          </a>
+        </li>
+        <li>
+          <a href="#tools" class="flex flex-col items-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Tools</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    function switchIndexTab(tabName, activeBtn) {
+      var tabs = document.querySelectorAll('.index-tab');
+      tabs.forEach(function (t) {
+        t.setAttribute('aria-selected', 'false');
+        t.className = 'index-tab py-sm px-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface';
+      });
+      activeBtn.setAttribute('aria-selected', 'true');
+      activeBtn.className = 'index-tab py-sm px-sm rounded-sm bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary font-label text-label-lg transition-colors duration-state-change';
+
+      document.getElementById('panel-surah').hidden = tabName !== 'surah';
+      document.getElementById('panel-juz').hidden = tabName !== 'juz';
+      document.getElementById('panel-bookmarks').hidden = tabName !== 'bookmarks';
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Istiqamati — Hijri Calendar &amp; Islamic Events</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald': '#0F4C3A',
+        'deep-emerald-end': '#082D22',
+        'antique-gold': '#C5A059',
+        'luminous-emerald': '#2CA58D',
+        'warm-gold': '#D4B475',
+        'warm-alabaster': '#F7F5F0',
+        'deep-obsidian': '#0A100E',
+        'pine-slate': '#121D19',
+        'on-hero': '#FFFFFF',
+        'on-hero-muted': '#CBE5DC',
+        'light-background': '#F7F5F0',
+        'light-surface': '#FFFFFF',
+        'light-surface-container': '#F1EFE9',
+        'light-reading-paper': '#FAF8F2',
+        'light-primary': '#0F4C3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E2EFEA',
+        'light-on-primary-container': '#002117',
+        'light-secondary': '#C5A059',
+        'light-on-secondary': '#261900',
+        'light-on-surface': '#1A211E',
+        'light-on-surface-variant': '#606D67',
+        'light-outline': '#8B928E',
+        'light-outline-variant': '#E4E0D8',
+        'dark-background': '#0A100E',
+        'dark-surface': '#121D19',
+        'dark-surface-container': '#172520',
+        'dark-reading-paper': '#0C1310',
+        'dark-primary': '#2CA58D',
+        'dark-on-primary': '#00201A',
+        'dark-primary-container': '#0D352B',
+        'dark-on-primary-container': '#87F6DB',
+        'dark-secondary': '#D4B475',
+        'dark-on-secondary': '#261900',
+        'dark-on-surface': '#EDF2EF',
+        'dark-on-surface-variant': '#9AA8A2',
+        'dark-outline': '#717975',
+        'dark-outline-variant': '#1E2E28',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'quran': ['"Amiri Quran"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'arabic-ui-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'quran-lg': ['24px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .icon-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar: Hijri Month Header -->
+    <header class="px-xl pt-lg pb-md flex items-center justify-between gap-sm">
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-baseline gap-sm">
+          <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Ramadan 1448</h1>
+          <span class="font-arabic text-arabic-ui-md text-light-primary dark:text-dark-primary" dir="rtl" lang="ar" data-design-text-token="arabic-ui-md">رمضان</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+          December 2026 – January 2027
+        </p>
+      </div>
+
+      <div class="flex items-center gap-xs">
+        <button type="button" aria-label="Previous month" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+        </button>
+        <button type="button" aria-label="Next month" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-xl pb-24 flex flex-col gap-lg">
+
+      <!-- Full-Month Dual Calendar Grid -->
+      <section aria-label="Ramadan 1448 Calendar" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col gap-md">
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 text-center pb-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">M</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">T</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">W</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">T</span>
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">F</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">S</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">S</span>
+        </div>
+
+        <!-- Calendar Days Grid (1 Ramadan = Tue 8 Dec) -->
+        <div class="grid grid-cols-7 gap-xs">
+          <!-- Empty leading Mon -->
+          <div class="h-11"></div>
+          <!-- 1–6 -->
+          <div class="h-11 rounded-md flex flex-col items-center justify-center relative">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">1</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">8</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">2</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">9</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">3</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">10</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">4</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">11</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">5</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">12</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">6</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">13</span>
+          </div>
+
+          <!-- 7–13 (13 is White Day with soft gold ring) -->
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">7</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">14</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">8</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">15</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">9</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">16</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">10</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">17</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">11</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">18</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">12</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">19</span>
+          </div>
+          <div class="h-11 rounded-md border border-light-secondary dark:border-dark-secondary bg-light-surface-container dark:bg-dark-surface-container flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">13</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">20</span>
+          </div>
+
+          <!-- 14 (TODAY + White Day), 15 (White Day), 16–20 -->
+          <div class="h-11 rounded-md bg-light-primary dark:bg-dark-primary ring-2 ring-light-secondary dark:ring-dark-secondary flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-primary dark:text-dark-on-primary tabular-nums" data-design-text-token="title-sm">14</span>
+            <span class="font-label text-label-sm text-light-on-primary dark:text-dark-on-primary tabular-nums" data-design-text-token="label-sm">21</span>
+          </div>
+          <div class="h-11 rounded-md border border-light-secondary dark:border-dark-secondary bg-light-surface-container dark:bg-dark-surface-container flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">15</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">22</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">16</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">23</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">17</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">24</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">18</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">25</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">19</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">26</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">20</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">27</span>
+          </div>
+
+          <!-- 21–27 (27 Laylat al-Qadr) -->
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">21</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">28</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">22</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">29</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">23</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">30</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">24</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">31</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">25</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">1</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">26</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">2</span>
+          </div>
+          <div class="h-11 rounded-md bg-light-primary-container dark:bg-dark-primary-container flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-primary-container dark:text-dark-on-primary-container tabular-nums" data-design-text-token="title-sm">27</span>
+            <span class="font-label text-label-sm text-light-on-primary-container dark:text-dark-on-primary-container tabular-nums" data-design-text-token="label-sm">3</span>
+          </div>
+
+          <!-- 28–30 -->
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">28</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">4</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">29</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">5</span>
+          </div>
+          <div class="h-11 rounded-md flex flex-col items-center justify-center">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-sm">30</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">6</span>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex items-center justify-between pt-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Today (14 Ramadan)</span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <span class="w-2.5 h-2.5 rounded-full border border-light-secondary dark:border-dark-secondary" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">White Days (13–15)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upcoming Islamic Celebrations & Key Dates -->
+      <section aria-label="Upcoming Islamic Celebrations &amp; Key Dates" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col gap-md">
+        <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Upcoming Islamic Celebrations &amp; Key Dates</h2>
+
+        <ul class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <li class="flex items-center justify-between gap-sm py-sm">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Ramadan</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">1 Ramadan 1448 • 8 Dec 2026</span>
+            </div>
+            <span class="px-md py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Ongoing</span>
+          </li>
+
+          <li class="flex items-center justify-between gap-sm py-sm">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Laylat al-Qadr</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">27 Ramadan 1448 • 3 Jan 2027</span>
+            </div>
+            <span class="px-md py-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">In 13 days</span>
+          </li>
+
+          <li class="flex items-center justify-between gap-sm py-sm">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Eid al-Fitr</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">1 Shawwal 1448 • 7 Jan 2027</span>
+            </div>
+            <span class="px-md py-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">In 17 days</span>
+          </li>
+
+          <li class="flex items-center justify-between gap-sm py-sm">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Day of Arafah</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">9 Dhul-Hijjah 1448 • 15 Mar 2027</span>
+            </div>
+            <span class="px-md py-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">In 84 days</span>
+          </li>
+
+          <li class="flex items-center justify-between gap-sm py-sm">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Eid al-Adha</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">10 Dhul-Hijjah 1448 • 16 Mar 2027</span>
+            </div>
+            <span class="px-md py-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">In 85 days</span>
+          </li>
+
+          <li class="flex items-center justify-between gap-sm py-sm">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Ashura</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">10 Muharram 1449 • 14 Apr 2027</span>
+            </div>
+            <span class="px-md py-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">In 114 days</span>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (5 Clean Tabs - Tools Active) -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant px-sm py-sm z-20">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="#home" class="flex flex-col items-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#quran" class="flex flex-col items-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Quran</span>
+          </a>
+        </li>
+        <li>
+          <a href="#routines" class="flex flex-col items-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Routines</span>
+          </a>
+        </li>
+        <li>
+          <a href="#library" class="flex flex-col items-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_stories</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Library</span>
+          </a>
+        </li>
+        <li>
+          <a href="#tools" aria-current="page" class="flex flex-col items-center gap-xs py-xs text-light-primary dark:text-dark-primary">
+            <span class="inline-flex items-center justify-center px-lg py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Tools</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+
+</body></html>
