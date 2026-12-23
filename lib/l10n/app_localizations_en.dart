@@ -253,4 +253,92 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsSupportDevelopment => 'Support Development';
+
+  @override
+  String get packsStorageTitle => 'Offline Storage';
+
+  @override
+  String get packsStorageEmpty => 'No offline packs installed yet';
+
+  @override
+  String get packsOfflineBanner =>
+      'Offline mode: showing built-in catalog. Connect to fetch the latest manifest.';
+
+  @override
+  String get packsRefresh => 'Refresh catalog';
+
+  @override
+  String get packsFilterAll => 'All';
+
+  @override
+  String get packsFilterQuran => 'Quran';
+
+  @override
+  String get packsFilterTranslations => 'Translations';
+
+  @override
+  String get packsFilterHadith => 'Hadith';
+
+  @override
+  String get packsInstalledBadge => 'Installed';
+
+  @override
+  String get packsUpdateAvailable => 'Update';
+
+  @override
+  String get packsDownload => 'Download';
+
+  @override
+  String get packsDownloading => 'Downloading…';
+
+  @override
+  String get packsVerifying => 'Verifying integrity…';
+
+  @override
+  String get packsExtracting => 'Extracting…';
+
+  @override
+  String get packsInstalling => 'Installing…';
+
+  @override
+  String get packsDeleteTitle => 'Remove offline pack?';
+
+  @override
+  String packsDeleteMessage(String title) {
+    return 'Delete \"$title\" from this device to free storage? You can download it again anytime.';
+  }
+
+  @override
+  String get packsDeleteConfirm => 'Remove';
+
+  @override
+  String packsDeletedMessage(String title) {
+    return 'Removed $title';
+  }
+
+  @override
+  String packsInstalledMessage(String title) {
+    return 'Installed $title';
+  }
+
+  @override
+  String get packsDownloadFailed =>
+      'Download failed. Please check your connection and retry.';
+
+  @override
+  String get packsIntegrityFailed =>
+      'Integrity check failed (SHA-256 mismatch). File was discarded.';
+
+  @override
+  String get packsNoUrlConfigured =>
+      'No download URL is configured in this manifest yet.';
+
+  @override
+  String get packsSectionQuranText => 'Quran Text (Mushaf)';
+
+  @override
+  String get packsSectionQuranTranslations => 'Quran Translations';
+
+  @override
+  String get packsSectionHadith => 'The 9 Hadith Books (Kutub al-Tis\'a)';
 }

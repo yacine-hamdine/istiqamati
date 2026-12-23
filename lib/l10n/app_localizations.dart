@@ -576,6 +576,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Support Development'**
   String get settingsSupportDevelopment;
+
+  /// No description provided for @packsStorageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline Storage'**
+  String get packsStorageTitle;
+
+  /// No description provided for @packsStorageEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No offline packs installed yet'**
+  String get packsStorageEmpty;
+
+  /// No description provided for @packsOfflineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline mode: showing built-in catalog. Connect to fetch the latest manifest.'**
+  String get packsOfflineBanner;
+
+  /// No description provided for @packsRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh catalog'**
+  String get packsRefresh;
+
+  /// No description provided for @packsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get packsFilterAll;
+
+  /// No description provided for @packsFilterQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran'**
+  String get packsFilterQuran;
+
+  /// No description provided for @packsFilterTranslations.
+  ///
+  /// In en, this message translates to:
+  /// **'Translations'**
+  String get packsFilterTranslations;
+
+  /// No description provided for @packsFilterHadith.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith'**
+  String get packsFilterHadith;
+
+  /// No description provided for @packsInstalledBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed'**
+  String get packsInstalledBadge;
+
+  /// No description provided for @packsUpdateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get packsUpdateAvailable;
+
+  /// No description provided for @packsDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get packsDownload;
+
+  /// No description provided for @packsDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get packsDownloading;
+
+  /// No description provided for @packsVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying integrity…'**
+  String get packsVerifying;
+
+  /// No description provided for @packsExtracting.
+  ///
+  /// In en, this message translates to:
+  /// **'Extracting…'**
+  String get packsExtracting;
+
+  /// No description provided for @packsInstalling.
+  ///
+  /// In en, this message translates to:
+  /// **'Installing…'**
+  String get packsInstalling;
+
+  /// No description provided for @packsDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove offline pack?'**
+  String get packsDeleteTitle;
+
+  /// No description provided for @packsDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{title}\" from this device to free storage? You can download it again anytime.'**
+  String packsDeleteMessage(String title);
+
+  /// No description provided for @packsDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get packsDeleteConfirm;
+
+  /// No description provided for @packsDeletedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {title}'**
+  String packsDeletedMessage(String title);
+
+  /// No description provided for @packsInstalledMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed {title}'**
+  String packsInstalledMessage(String title);
+
+  /// No description provided for @packsDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed. Please check your connection and retry.'**
+  String get packsDownloadFailed;
+
+  /// No description provided for @packsIntegrityFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Integrity check failed (SHA-256 mismatch). File was discarded.'**
+  String get packsIntegrityFailed;
+
+  /// No description provided for @packsNoUrlConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'No download URL is configured in this manifest yet.'**
+  String get packsNoUrlConfigured;
+
+  /// No description provided for @packsSectionQuranText.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran Text (Mushaf)'**
+  String get packsSectionQuranText;
+
+  /// No description provided for @packsSectionQuranTranslations.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran Translations'**
+  String get packsSectionQuranTranslations;
+
+  /// No description provided for @packsSectionHadith.
+  ///
+  /// In en, this message translates to:
+  /// **'The 9 Hadith Books (Kutub al-Tis\'a)'**
+  String get packsSectionHadith;
 }
 
 class _AppLocalizationsDelegate

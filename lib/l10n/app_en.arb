@@ -91,5 +91,53 @@
   "settingsBackupAndSync": "Backup & Sync",
   "settingsAboutAndSupport": "About & Support",
   "settingsOpenSourceLicenses": "Open Source & Licenses",
-  "settingsSupportDevelopment": "Support Development"
+  "settingsSupportDevelopment": "Support Development",
+
+  "packsStorageTitle": "Offline Storage",
+  "packsStorageEmpty": "No offline packs installed yet",
+  "packsOfflineBanner": "Offline mode: showing built-in catalog. Connect to fetch the latest manifest.",
+  "packsRefresh": "Refresh catalog",
+  "packsFilterAll": "All",
+  "packsFilterQuran": "Quran",
+  "packsFilterTranslations": "Translations",
+  "packsFilterHadith": "Hadith",
+  "packsInstalledBadge": "Installed",
+  "packsUpdateAvailable": "Update",
+  "packsDownload": "Download",
+  "packsDownloading": "Downloading…",
+  "packsVerifying": "Verifying integrity…",
+  "packsExtracting": "Extracting…",
+  "packsInstalling": "Installing…",
+  "packsDeleteTitle": "Remove offline pack?",
+  "packsDeleteMessage": "Delete \"{title}\" from this device to free storage? You can download it again anytime.",
+  "@packsDeleteMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "packsDeleteConfirm": "Remove",
+  "packsDeletedMessage": "Removed {title}",
+  "@packsDeletedMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "packsInstalledMessage": "Installed {title}",
+  "@packsInstalledMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "packsDownloadFailed": "Download failed. Please check your connection and retry.",
+  "packsIntegrityFailed": "Integrity check failed (SHA-256 mismatch). File was discarded.",
+  "packsNoUrlConfigured": "No download URL is configured in this manifest yet.",
+  "packsSectionQuranText": "Quran Text (Mushaf)",
+  "packsSectionQuranTranslations": "Quran Translations",
+  "packsSectionHadith": "The 9 Hadith Books (Kutub al-Tis'a)"
 }

@@ -252,4 +252,92 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsSupportDevelopment => 'دعم التطوير';
+
+  @override
+  String get packsStorageTitle => 'التخزين دون اتصال';
+
+  @override
+  String get packsStorageEmpty => 'لا توجد حزم محلية مثبتة بعد';
+
+  @override
+  String get packsOfflineBanner =>
+      'وضع دون اتصال: يتم عرض الفهرس المدمج. اتصل بالإنترنت لتحديث القائمة.';
+
+  @override
+  String get packsRefresh => 'تحديث الفهرس';
+
+  @override
+  String get packsFilterAll => 'الكل';
+
+  @override
+  String get packsFilterQuran => 'القرآن';
+
+  @override
+  String get packsFilterTranslations => 'الترجمات';
+
+  @override
+  String get packsFilterHadith => 'الحديث';
+
+  @override
+  String get packsInstalledBadge => 'مثبّت';
+
+  @override
+  String get packsUpdateAvailable => 'تحديث';
+
+  @override
+  String get packsDownload => 'تحميل';
+
+  @override
+  String get packsDownloading => 'جارٍ التحميل…';
+
+  @override
+  String get packsVerifying => 'جارٍ التحقق من السلامة…';
+
+  @override
+  String get packsExtracting => 'جارٍ فك الضغط…';
+
+  @override
+  String get packsInstalling => 'جارٍ التثبيت…';
+
+  @override
+  String get packsDeleteTitle => 'حذف الحزمة المحلية؟';
+
+  @override
+  String packsDeleteMessage(String title) {
+    return 'هل تريد حذف «$title» من هذا الجهاز لتوفير المساحة؟ يمكنك إعادة تحميلها في أي وقت.';
+  }
+
+  @override
+  String get packsDeleteConfirm => 'حذف';
+
+  @override
+  String packsDeletedMessage(String title) {
+    return 'تم حذف $title';
+  }
+
+  @override
+  String packsInstalledMessage(String title) {
+    return 'تم تثبيت $title';
+  }
+
+  @override
+  String get packsDownloadFailed =>
+      'فشل التحميل. يُرجى التحقق من الاتصال وإعادة المحاولة.';
+
+  @override
+  String get packsIntegrityFailed =>
+      'فشل التحقق من السلامة (عدم تطابق SHA-256). تم تجاهل الملف.';
+
+  @override
+  String get packsNoUrlConfigured =>
+      'لا يوجد رابط تحميل مهيأ في هذا الفهرس بعد.';
+
+  @override
+  String get packsSectionQuranText => 'نص القرآن الكريم (المصحف)';
+
+  @override
+  String get packsSectionQuranTranslations => 'ترجمات معاني القرآن';
+
+  @override
+  String get packsSectionHadith => 'الكتب التسعة في الحديث النبوي';
 }

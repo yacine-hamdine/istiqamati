@@ -10,12 +10,12 @@ import 'package:istiqamati/features/hadith/presentation/library_screen.dart';
 import 'package:istiqamati/features/home/presentation/home_screen.dart';
 import 'package:istiqamati/features/knowledge/presentation/islamic_history_screen.dart';
 import 'package:istiqamati/features/knowledge/presentation/names_of_allah_screen.dart';
+import 'package:istiqamati/features/packs/presentation/pack_manager_screen.dart';
 import 'package:istiqamati/features/qibla_map/presentation/nearby_map_screen.dart';
 import 'package:istiqamati/features/qibla_map/presentation/qibla_screen.dart';
 import 'package:istiqamati/features/qibla_map/presentation/tools_screen.dart';
 import 'package:istiqamati/features/quran/presentation/quran_screen.dart';
 import 'package:istiqamati/features/routines/presentation/routines_screen.dart';
-import 'package:istiqamati/features/settings/presentation/pack_manager_screen.dart';
 import 'package:istiqamati/features/settings/presentation/settings_screen.dart';
 import 'package:istiqamati/features/settings/presentation/support_screen.dart';
 

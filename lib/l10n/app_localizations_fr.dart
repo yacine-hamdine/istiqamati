@@ -258,4 +258,92 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsSupportDevelopment => 'Soutenir le développement';
+
+  @override
+  String get packsStorageTitle => 'Stockage hors ligne';
+
+  @override
+  String get packsStorageEmpty => 'Aucun pack hors ligne installé';
+
+  @override
+  String get packsOfflineBanner =>
+      'Mode hors ligne : catalogue intégré affiché. Connectez-vous pour récupérer le dernier manifeste.';
+
+  @override
+  String get packsRefresh => 'Actualiser le catalogue';
+
+  @override
+  String get packsFilterAll => 'Tout';
+
+  @override
+  String get packsFilterQuran => 'Coran';
+
+  @override
+  String get packsFilterTranslations => 'Traductions';
+
+  @override
+  String get packsFilterHadith => 'Hadith';
+
+  @override
+  String get packsInstalledBadge => 'Installé';
+
+  @override
+  String get packsUpdateAvailable => 'Mise à jour';
+
+  @override
+  String get packsDownload => 'Télécharger';
+
+  @override
+  String get packsDownloading => 'Téléchargement…';
+
+  @override
+  String get packsVerifying => 'Vérification d\'intégrité…';
+
+  @override
+  String get packsExtracting => 'Extraction…';
+
+  @override
+  String get packsInstalling => 'Installation…';
+
+  @override
+  String get packsDeleteTitle => 'Supprimer le pack hors ligne ?';
+
+  @override
+  String packsDeleteMessage(String title) {
+    return 'Supprimer « $title » de cet appareil pour libérer de l\'espace ? Vous pourrez le retélécharger à tout moment.';
+  }
+
+  @override
+  String get packsDeleteConfirm => 'Supprimer';
+
+  @override
+  String packsDeletedMessage(String title) {
+    return '$title supprimé';
+  }
+
+  @override
+  String packsInstalledMessage(String title) {
+    return '$title installé';
+  }
+
+  @override
+  String get packsDownloadFailed =>
+      'Échec du téléchargement. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get packsIntegrityFailed =>
+      'Échec de vérification (SHA-256 invalide). Le fichier a été supprimé.';
+
+  @override
+  String get packsNoUrlConfigured =>
+      'Aucune URL de téléchargement n\'est encore configurée dans ce manifeste.';
+
+  @override
+  String get packsSectionQuranText => 'Texte coranique (Mushaf)';
+
+  @override
+  String get packsSectionQuranTranslations => 'Traductions du Coran';
+
+  @override
+  String get packsSectionHadith => 'Les 9 recueils de Hadith (Kutub al-Tis\'a)';
 }
