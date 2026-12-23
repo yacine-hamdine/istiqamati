@@ -732,6 +732,414 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The 9 Hadith Books (Kutub al-Tis\'a)'**
   String get packsSectionHadith;
+
+  /// No description provided for @prayerMidnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight'**
+  String get prayerMidnight;
+
+  /// No description provided for @prayerLastThird.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Third'**
+  String get prayerLastThird;
+
+  /// No description provided for @prayerAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan'**
+  String get prayerAdhan;
+
+  /// No description provided for @prayerTodaysPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Prayers'**
+  String get prayerTodaysPrayers;
+
+  /// No description provided for @prayerRemainingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'remaining'**
+  String get prayerRemainingShort;
+
+  /// No description provided for @prayerMadhab.
+  ///
+  /// In en, this message translates to:
+  /// **'Asr Calculation (Madhab)'**
+  String get prayerMadhab;
+
+  /// No description provided for @madhabShafi.
+  ///
+  /// In en, this message translates to:
+  /// **'Shafi / Maliki / Hanbali'**
+  String get madhabShafi;
+
+  /// No description provided for @madhabHanafi.
+  ///
+  /// In en, this message translates to:
+  /// **'Hanafi'**
+  String get madhabHanafi;
+
+  /// No description provided for @methodAlgeria.
+  ///
+  /// In en, this message translates to:
+  /// **'Algeria (18° / 17°)'**
+  String get methodAlgeria;
+
+  /// No description provided for @methodMwl.
+  ///
+  /// In en, this message translates to:
+  /// **'MWL'**
+  String get methodMwl;
+
+  /// No description provided for @methodUmmAlQura.
+  ///
+  /// In en, this message translates to:
+  /// **'Umm al-Qura'**
+  String get methodUmmAlQura;
+
+  /// No description provided for @methodIsna.
+  ///
+  /// In en, this message translates to:
+  /// **'ISNA'**
+  String get methodIsna;
+
+  /// No description provided for @methodEgyptian.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian'**
+  String get methodEgyptian;
+
+  /// No description provided for @methodKarachi.
+  ///
+  /// In en, this message translates to:
+  /// **'Karachi'**
+  String get methodKarachi;
+
+  /// No description provided for @methodDubai.
+  ///
+  /// In en, this message translates to:
+  /// **'Dubai'**
+  String get methodDubai;
+
+  /// No description provided for @methodTurkey.
+  ///
+  /// In en, this message translates to:
+  /// **'Diyanet'**
+  String get methodTurkey;
+
+  /// No description provided for @methodCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get methodCustom;
+
+  /// No description provided for @customFajrAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fajr angle (°)'**
+  String get customFajrAngle;
+
+  /// No description provided for @customIshaAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Isha angle (°)'**
+  String get customIshaAngle;
+
+  /// No description provided for @locationSelectCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Location'**
+  String get locationSelectCity;
+
+  /// No description provided for @locationUseGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Use GPS Location'**
+  String get locationUseGps;
+
+  /// No description provided for @locationSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search city or country...'**
+  String get locationSearchHint;
+
+  /// No description provided for @locationDetecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Detecting location…'**
+  String get locationDetecting;
+
+  /// No description provided for @locationGpsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS unavailable or denied. Choose a city offline below.'**
+  String get locationGpsUnavailable;
+
+  /// No description provided for @locationOfflineCitiesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline directory • No network required'**
+  String get locationOfflineCitiesHint;
+
+  /// No description provided for @notifReliabilityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Reliability Check'**
+  String get notifReliabilityTitle;
+
+  /// No description provided for @notifReliabilitySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ensure Adhan alarms fire on time'**
+  String get notifReliabilitySubtitle;
+
+  /// No description provided for @notifStatusReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact Adhan Ready'**
+  String get notifStatusReady;
+
+  /// No description provided for @notifStatusNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Attention'**
+  String get notifStatusNeedsAttention;
+
+  /// No description provided for @notifPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications Permission'**
+  String get notifPermissionTitle;
+
+  /// No description provided for @notifPermissionDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Required to show prayer and Adhkar alerts.'**
+  String get notifPermissionDesc;
+
+  /// No description provided for @notifExactAlarmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact Alarms'**
+  String get notifExactAlarmTitle;
+
+  /// No description provided for @notifExactAlarmDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Allows Adhan to trigger at the exact minute even in Doze mode.'**
+  String get notifExactAlarmDesc;
+
+  /// No description provided for @notifBatteryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery Optimization'**
+  String get notifBatteryTitle;
+
+  /// No description provided for @notifBatteryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable restrictions so Android does not delay or silence alarms.'**
+  String get notifBatteryDesc;
+
+  /// No description provided for @notifActionGrant.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get notifActionGrant;
+
+  /// No description provided for @notifActionDisableOptimization.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrestrict'**
+  String get notifActionDisableOptimization;
+
+  /// No description provided for @notifActionOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open App Settings'**
+  String get notifActionOpenSettings;
+
+  /// No description provided for @notifRescheduleNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule 14-Day Alarms'**
+  String get notifRescheduleNow;
+
+  /// No description provided for @notifRescheduledToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled prayer reminders for the next 14 days'**
+  String get notifRescheduledToast;
+
+  /// No description provided for @notifStatusGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get notifStatusGranted;
+
+  /// No description provided for @notifStatusMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Action needed'**
+  String get notifStatusMissing;
+
+  /// No description provided for @notifReliabilityGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: On Samsung/Xiaomi/Huawei devices, also disable sleeping apps for Istiqamati.'**
+  String get notifReliabilityGuide;
+
+  /// No description provided for @calendarToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get calendarToday;
+
+  /// No description provided for @calendarWhiteDaysLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'White Days (13–15)'**
+  String get calendarWhiteDaysLegend;
+
+  /// No description provided for @calendarUpcomingEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Celebrations & Key Dates'**
+  String get calendarUpcomingEvents;
+
+  /// No description provided for @calendarOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing'**
+  String get calendarOngoing;
+
+  /// No description provided for @calendarEventToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get calendarEventToday;
+
+  /// No description provided for @calendarInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'In {count} days'**
+  String calendarInDays(int count);
+
+  /// No description provided for @calendarNoEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No events on this day'**
+  String get calendarNoEvents;
+
+  /// No description provided for @eventRamadanStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan Starts'**
+  String get eventRamadanStart;
+
+  /// No description provided for @eventLaylatAlQadr.
+  ///
+  /// In en, this message translates to:
+  /// **'Laylat al-Qadr (Odd Nights)'**
+  String get eventLaylatAlQadr;
+
+  /// No description provided for @eventEidAlFitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Fitr'**
+  String get eventEidAlFitr;
+
+  /// No description provided for @eventDhulHijjahTen.
+  ///
+  /// In en, this message translates to:
+  /// **'First 10 Days of Dhul Hijjah'**
+  String get eventDhulHijjahTen;
+
+  /// No description provided for @eventDayOfArafah.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of Arafah'**
+  String get eventDayOfArafah;
+
+  /// No description provided for @eventEidAlAdha.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Adha'**
+  String get eventEidAlAdha;
+
+  /// No description provided for @eventIslamicNewYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic New Year'**
+  String get eventIslamicNewYear;
+
+  /// No description provided for @eventAshura.
+  ///
+  /// In en, this message translates to:
+  /// **'Ashura (9th & 10th Muharram)'**
+  String get eventAshura;
+
+  /// No description provided for @eventWhiteDays.
+  ///
+  /// In en, this message translates to:
+  /// **'White Days Fasting (13–15)'**
+  String get eventWhiteDays;
+
+  /// No description provided for @homeDailyIstiqama.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Istiqama'**
+  String get homeDailyIstiqama;
+
+  /// No description provided for @homeCompletedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed}/{total} completed today'**
+  String homeCompletedToday(int completed, int total);
+
+  /// No description provided for @homeBookmarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to bookmarks'**
+  String get homeBookmarked;
+
+  /// No description provided for @homeBookmarkRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from bookmarks'**
+  String get homeBookmarkRemoved;
+
+  /// No description provided for @routineAdhkarSabah.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar Sabah'**
+  String get routineAdhkarSabah;
+
+  /// No description provided for @routineDuha.
+  ///
+  /// In en, this message translates to:
+  /// **'Duha'**
+  String get routineDuha;
+
+  /// No description provided for @routineQuranWird.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran Wird'**
+  String get routineQuranWird;
+
+  /// No description provided for @routineAdhkarMasaa.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar Masaa'**
+  String get routineAdhkarMasaa;
+
+  /// No description provided for @routineWhiteDaysFast.
+  ///
+  /// In en, this message translates to:
+  /// **'White Days Fast'**
+  String get routineWhiteDaysFast;
 }
 
 class _AppLocalizationsDelegate

@@ -139,5 +139,95 @@
   "packsNoUrlConfigured": "No download URL is configured in this manifest yet.",
   "packsSectionQuranText": "Quran Text (Mushaf)",
   "packsSectionQuranTranslations": "Quran Translations",
-  "packsSectionHadith": "The 9 Hadith Books (Kutub al-Tis'a)"
+  "packsSectionHadith": "The 9 Hadith Books (Kutub al-Tis'a)",
+
+  "prayerMidnight": "Midnight",
+  "prayerLastThird": "Last Third",
+  "prayerAdhan": "Adhan",
+  "prayerTodaysPrayers": "Today's Prayers",
+  "prayerRemainingShort": "remaining",
+  "prayerMadhab": "Asr Calculation (Madhab)",
+  "madhabShafi": "Shafi / Maliki / Hanbali",
+  "madhabHanafi": "Hanafi",
+  "methodAlgeria": "Algeria (18° / 17°)",
+  "methodMwl": "MWL",
+  "methodUmmAlQura": "Umm al-Qura",
+  "methodIsna": "ISNA",
+  "methodEgyptian": "Egyptian",
+  "methodKarachi": "Karachi",
+  "methodDubai": "Dubai",
+  "methodTurkey": "Diyanet",
+  "methodCustom": "Custom",
+  "customFajrAngle": "Fajr angle (°)",
+  "customIshaAngle": "Isha angle (°)",
+
+  "locationSelectCity": "Select Location",
+  "locationUseGps": "Use GPS Location",
+  "locationSearchHint": "Search city or country...",
+  "locationDetecting": "Detecting location…",
+  "locationGpsUnavailable": "GPS unavailable or denied. Choose a city offline below.",
+  "locationOfflineCitiesHint": "Offline directory • No network required",
+
+  "notifReliabilityTitle": "Notification Reliability Check",
+  "notifReliabilitySubtitle": "Ensure Adhan alarms fire on time",
+  "notifStatusReady": "Exact Adhan Ready",
+  "notifStatusNeedsAttention": "Needs Attention",
+  "notifPermissionTitle": "Notifications Permission",
+  "notifPermissionDesc": "Required to show prayer and Adhkar alerts.",
+  "notifExactAlarmTitle": "Exact Alarms",
+  "notifExactAlarmDesc": "Allows Adhan to trigger at the exact minute even in Doze mode.",
+  "notifBatteryTitle": "Battery Optimization",
+  "notifBatteryDesc": "Disable restrictions so Android does not delay or silence alarms.",
+  "notifActionGrant": "Allow",
+  "notifActionDisableOptimization": "Unrestrict",
+  "notifActionOpenSettings": "Open App Settings",
+  "notifRescheduleNow": "Reschedule 14-Day Alarms",
+  "notifRescheduledToast": "Scheduled prayer reminders for the next 14 days",
+  "notifStatusGranted": "Ready",
+  "notifStatusMissing": "Action needed",
+  "notifReliabilityGuide": "Tip: On Samsung/Xiaomi/Huawei devices, also disable sleeping apps for Istiqamati.",
+
+  "calendarToday": "Today",
+  "calendarWhiteDaysLegend": "White Days (13–15)",
+  "calendarUpcomingEvents": "Upcoming Celebrations & Key Dates",
+  "calendarOngoing": "Ongoing",
+  "calendarEventToday": "Today",
+  "calendarInDays": "In {count} days",
+  "@calendarInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarNoEvents": "No events on this day",
+  "eventRamadanStart": "Ramadan Starts",
+  "eventLaylatAlQadr": "Laylat al-Qadr (Odd Nights)",
+  "eventEidAlFitr": "Eid al-Fitr",
+  "eventDhulHijjahTen": "First 10 Days of Dhul Hijjah",
+  "eventDayOfArafah": "Day of Arafah",
+  "eventEidAlAdha": "Eid al-Adha",
+  "eventIslamicNewYear": "Islamic New Year",
+  "eventAshura": "Ashura (9th & 10th Muharram)",
+  "eventWhiteDays": "White Days Fasting (13–15)",
+
+  "homeDailyIstiqama": "Daily Istiqama",
+  "homeCompletedToday": "{completed}/{total} completed today",
+  "@homeCompletedToday": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeBookmarked": "Saved to bookmarks",
+  "homeBookmarkRemoved": "Removed from bookmarks",
+  "routineAdhkarSabah": "Adhkar Sabah",
+  "routineDuha": "Duha",
+  "routineQuranWird": "Quran Wird",
+  "routineAdhkarMasaa": "Adhkar Masaa",
+  "routineWhiteDaysFast": "White Days Fast"
 }

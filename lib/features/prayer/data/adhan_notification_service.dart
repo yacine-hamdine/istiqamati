@@ -1,0 +1,385 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+import 'package:timezone/timezone.dart' as tz;
+import 'package:workmanager/workmanager.dart';
+
+import 'package:istiqamati/core/database/app_database.dart';
+import 'package:istiqamati/features/prayer/data/prayer_calculator_service.dart';
+import 'package:istiqamati/features/prayer/domain/prayer_models.dart';
+import 'package:istiqamati/features/settings/data/user_settings_repository.dart';
+
+/// Top-level Workmanager entry point refreshing the rolling 14-day Adhan
+/// alarm window in the background.
+@pragma('vm:entry-point')
+void adhanWorkmanagerDispatcher() {
+  Workmanager().executeTask((taskName, inputData) async {
+    if (taskName != AdhanNotificationService.workmanagerTaskName) {
+      return true;
+    }
+
+    final db = AppDatabase();
+    try {
+      final settingsRepo = UserSettingsRepository(db);
+      final settings = await settingsRepo.getSettings();
+      final service = AdhanNotificationService(
+        calculator: const PrayerCalculatorService(),
+      );
+      await service.initialize(registerBackgroundTask: false);
+      await service.scheduleRollingWindow(settings: settings);
+      return true;
+    } catch (_) {
+      return false;
+    } finally {
+      await db.close();
+    }
+  });
+}
+
+/// Manages local exact Adhan prayer notifications, pre-prayer / Adhkar
+/// reminders, and a Workmanager periodic 24-hour rescheduler.
+class AdhanNotificationService {
+  AdhanNotificationService({
+    required this._calculator,
+    FlutterLocalNotificationsPlugin? plugin,
+  }) : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+
+  static const String workmanagerUniqueName = 'istiqamati_adhan_rescheduler';
+  static const String workmanagerTaskName = 'reschedule_prayer_alarms';
+  static const String adhanChannelId = 'istiqamati_adhan_channel';
+  static const String adhkarChannelId = 'istiqamati_adhkar_channel';
+  static const int rollingWindowDays = 14;
+
+  final PrayerCalculatorService _calculator;
+  final FlutterLocalNotificationsPlugin _plugin;
+  bool _initialized = false;
+
+  bool get _isMobilePlatform =>
+      !kIsWeb && (Platform.isAndroid || Platform.isIOS);
+
+  /// Initializes timezone data, local notifications, and periodic background
+  /// rescheduling. Safe no-op in widget tests or unsupported platforms.
+  Future<void> initialize({bool registerBackgroundTask = true}) async {
+    if (_initialized) return;
+
+    tzdata.initializeTimeZones();
+    try {
+      final tzInfo = await FlutterTimezone.getLocalTimezone();
+      tz.setLocalLocation(tz.getLocation(tzInfo.identifier));
+    } catch (_) {
+      tz.setLocalLocation(tz.UTC);
+    }
+
+    if (!_isMobilePlatform) {
+      _initialized = true;
+      return;
+    }
+
+    const androidSettings = AndroidInitializationSettings(
+      '@mipmap/ic_launcher',
+    );
+    const darwinSettings = DarwinInitializationSettings(
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
+    );
+    const initSettings = InitializationSettings(
+      android: androidSettings,
+      iOS: darwinSettings,
+    );
+
+    await _plugin.initialize(settings: initSettings);
+
+    if (registerBackgroundTask) {
+      try {
+        await Workmanager().initialize(adhanWorkmanagerDispatcher);
+        await Workmanager().registerPeriodicTask(
+          workmanagerUniqueName,
+          workmanagerTaskName,
+          frequency: const Duration(hours: 24),
+          existingWorkPolicy: ExistingPeriodicWorkPolicy.update,
+        );
+      } catch (_) {
+        // Ignore in environments where Workmanager cannot initialize.
+      }
+    }
+
+    _initialized = true;
+  }
+
+  /// Schedules a rolling 14-day window of exact prayer alarms plus optional
+  /// morning and evening Adhkar reminders.
+  Future<int> scheduleRollingWindow({
+    required UserSettingsRow settings,
+    int days = rollingWindowDays,
+  }) async {
+    if (!_isMobilePlatform) return 0;
+    if (!_initialized) {
+      await initialize(registerBackgroundTask: false);
+    }
+
+    await _plugin.cancelAllPendingNotifications();
+
+    final lat = settings.latitude ?? CityLocation.algiersDefault.latitude;
+    final lng = settings.longitude ?? CityLocation.algiersDefault.longitude;
+    final cityName = settings.cityName ?? CityLocation.algiersDefault.name;
+    final method = PrayerCalculationMethodId.fromDbValue(
+      settings.calculationMethod,
+    );
+    final madhab = PrayerMadhab.fromDbValue(settings.madhab);
+
+    final androidPlugin = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    final canExact =
+        (await androidPlugin?.canScheduleExactNotifications()) ?? false;
+    final scheduleMode = canExact
+        ? AndroidScheduleMode.exactAllowWhileIdle
+        : AndroidScheduleMode.inexactAllowWhileIdle;
+
+    final now = DateTime.now();
+    final schedule = _calculator.calculateRange(
+      startDate: now,
+      days: days,
+      latitude: lat,
+      longitude: lng,
+      methodId: method,
+      madhab: madhab,
+      cityName: cityName,
+      customFajrAngle: settings.customFajrAngle,
+      customIshaAngle: settings.customIshaAngle,
+    );
+
+    const adhanDetails = NotificationDetails(
+      android: AndroidNotificationDetails(
+        adhanChannelId,
+        'Prayer Times (Adhan)',
+        channelDescription: 'Exact daily prayer time notifications',
+        importance: Importance.max,
+        priority: Priority.high,
+        category: AndroidNotificationCategory.alarm,
+      ),
+      iOS: DarwinNotificationDetails(
+        presentAlert: true,
+        presentSound: true,
+      ),
+    );
+
+    const adhkarDetails = NotificationDetails(
+      android: AndroidNotificationDetails(
+        adhkarChannelId,
+        'Daily Adhkar Reminders',
+        channelDescription: 'Morning and evening remembrance reminders',
+        importance: Importance.defaultImportance,
+        priority: Priority.defaultPriority,
+      ),
+      iOS: DarwinNotificationDetails(
+        presentAlert: true,
+        presentSound: true,
+      ),
+    );
+
+    var scheduledCount = 0;
+
+    for (var dayIndex = 0; dayIndex < schedule.length; dayIndex++) {
+      final day = schedule[dayIndex];
+      final prayerEntries = <(int, PrayerType, bool)>[
+        (0, PrayerType.fajr, settings.fajrReminder),
+        (1, PrayerType.dhuhr, settings.dhuhrReminder),
+        (2, PrayerType.asr, settings.asrReminder),
+        (3, PrayerType.maghrib, settings.maghribReminder),
+        (4, PrayerType.isha, settings.ishaReminder),
+      ];
+
+      for (final (slot, prayer, enabled) in prayerEntries) {
+        if (!enabled) continue;
+        final fireAt = day.timeFor(prayer);
+        if (!fireAt.isAfter(now)) continue;
+
+        final id = 1000 + dayIndex * 10 + slot;
+        final (title, body) = _localizedPrayerCopy(
+          settings.locale,
+          prayer,
+          cityName,
+        );
+        await _plugin.zonedSchedule(
+          id: id,
+          title: title,
+          body: body,
+          scheduledDate: tz.TZDateTime.from(fireAt, tz.local),
+          notificationDetails: adhanDetails,
+          androidScheduleMode: scheduleMode,
+          payload: 'prayer:${prayer.key}',
+        );
+        scheduledCount++;
+      }
+
+      if (settings.adhkarMorningReminder) {
+        final morningAt = day.fajr.add(const Duration(minutes: 15));
+        if (morningAt.isAfter(now)) {
+          await _plugin.zonedSchedule(
+            id: 1000 + dayIndex * 10 + 5,
+            title: _adhkarTitle(settings.locale, morning: true),
+            body: _adhkarBody(settings.locale, morning: true),
+            scheduledDate: tz.TZDateTime.from(morningAt, tz.local),
+            notificationDetails: adhkarDetails,
+            androidScheduleMode: scheduleMode,
+            payload: 'adhkar:morning',
+          );
+          scheduledCount++;
+        }
+      }
+
+      if (settings.adhkarEveningReminder) {
+        final eveningAt = day.asr.add(const Duration(minutes: 15));
+        if (eveningAt.isAfter(now)) {
+          await _plugin.zonedSchedule(
+            id: 1000 + dayIndex * 10 + 6,
+            title: _adhkarTitle(settings.locale, morning: false),
+            body: _adhkarBody(settings.locale, morning: false),
+            scheduledDate: tz.TZDateTime.from(eveningAt, tz.local),
+            notificationDetails: adhkarDetails,
+            androidScheduleMode: scheduleMode,
+            payload: 'adhkar:evening',
+          );
+          scheduledCount++;
+        }
+      }
+    }
+
+    return scheduledCount;
+  }
+
+  /// Checks notification, exact alarm, and battery optimization status.
+  Future<NotificationReliabilityStatus> checkReliability() async {
+    if (kIsWeb || !Platform.isAndroid) {
+      final iosEnabled =
+          !kIsWeb &&
+          Platform.isIOS &&
+          (await Permission.notification.isGranted);
+      return NotificationReliabilityStatus(
+        notificationsEnabled: kIsWeb || !Platform.isIOS ? true : iosEnabled,
+        exactAlarmsAllowed: true,
+        batteryOptimizationIgnored: true,
+        isPlatformSupported: !kIsWeb && Platform.isIOS,
+      );
+    }
+
+    final androidPlugin = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    final notifEnabled =
+        (await androidPlugin?.areNotificationsEnabled()) ??
+        await Permission.notification.isGranted;
+    final exactAllowed =
+        (await androidPlugin?.canScheduleExactNotifications()) ??
+        await Permission.scheduleExactAlarm.isGranted;
+    final batteryIgnored = await Permission.ignoreBatteryOptimizations.isGranted;
+
+    return NotificationReliabilityStatus(
+      notificationsEnabled: notifEnabled,
+      exactAlarmsAllowed: exactAllowed,
+      batteryOptimizationIgnored: batteryIgnored,
+      isPlatformSupported: true,
+    );
+  }
+
+  Future<bool> requestNotificationPermission() async {
+    if (kIsWeb) return true;
+    if (Platform.isAndroid) {
+      final androidPlugin = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      return (await androidPlugin?.requestNotificationsPermission()) ?? false;
+    }
+    if (Platform.isIOS) {
+      final iosPlugin = _plugin
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >();
+      return (await iosPlugin?.requestPermissions(
+            alert: true,
+            sound: true,
+          )) ??
+          false;
+    }
+    return true;
+  }
+
+  Future<bool> requestExactAlarmsPermission() async {
+    if (kIsWeb || !Platform.isAndroid) return true;
+    final androidPlugin = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    return (await androidPlugin?.requestExactAlarmsPermission()) ?? false;
+  }
+
+  Future<bool> requestIgnoreBatteryOptimizations() async {
+    if (kIsWeb || !Platform.isAndroid) return true;
+    final status = await Permission.ignoreBatteryOptimizations.request();
+    return status.isGranted;
+  }
+
+  Future<bool> openSystemAppSettings() => openAppSettings();
+
+  (String, String) _localizedPrayerCopy(
+    String locale,
+    PrayerType prayer,
+    String city,
+  ) {
+    final name = switch (locale) {
+      'ar' => prayer.arabicName,
+      'fr' => switch (prayer) {
+        PrayerType.fajr => 'Fajr',
+        PrayerType.sunrise => 'Chourouk',
+        PrayerType.dhuhr => 'Dhuhr',
+        PrayerType.asr => 'Asr',
+        PrayerType.maghrib => 'Maghrib',
+        PrayerType.isha => 'Isha',
+      },
+      _ => switch (prayer) {
+        PrayerType.fajr => 'Fajr',
+        PrayerType.sunrise => 'Sunrise',
+        PrayerType.dhuhr => 'Dhuhr',
+        PrayerType.asr => 'Asr',
+        PrayerType.maghrib => 'Maghrib',
+        PrayerType.isha => 'Isha',
+      },
+    };
+    return switch (locale) {
+      'ar' => ('حان وقت صلاة $name', city),
+      'fr' => ("C'est l'heure de $name", city),
+      _ => ('Time for $name', city),
+    };
+  }
+
+  String _adhkarTitle(String locale, {required bool morning}) {
+    return switch (locale) {
+      'ar' => morning ? 'أذكار الصباح' : 'أذكار المساء',
+      'fr' => morning ? 'Adhkar du matin' : 'Adhkar du soir',
+      _ => morning ? 'Morning Adhkar' : 'Evening Adhkar',
+    };
+  }
+
+  String _adhkarBody(String locale, {required bool morning}) {
+    return switch (locale) {
+      'ar' => morning ? 'ابدأ يومك بذكر الله' : 'اختم نهارك بذكر الله',
+      'fr' =>
+        morning
+            ? "Commencez votre journée par le rappel d'Allah"
+            : "Terminez votre après-midi par le rappel d'Allah",
+      _ =>
+        morning
+            ? 'Begin your morning with the remembrance of Allah'
+            : 'End your afternoon with the remembrance of Allah',
+    };
+  }
+}

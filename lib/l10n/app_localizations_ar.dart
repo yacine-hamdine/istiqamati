@@ -340,4 +340,217 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get packsSectionHadith => 'الكتب التسعة في الحديث النبوي';
+
+  @override
+  String get prayerMidnight => 'منتصف الليل';
+
+  @override
+  String get prayerLastThird => 'الثلث الأخير';
+
+  @override
+  String get prayerAdhan => 'الأذان';
+
+  @override
+  String get prayerTodaysPrayers => 'صلوات اليوم';
+
+  @override
+  String get prayerRemainingShort => 'متبقي';
+
+  @override
+  String get prayerMadhab => 'حساب العصر (المذهب)';
+
+  @override
+  String get madhabShafi => 'الشافعي / المالكي / الحنبلي';
+
+  @override
+  String get madhabHanafi => 'الحنفي';
+
+  @override
+  String get methodAlgeria => 'الجزائر (18° / 17°)';
+
+  @override
+  String get methodMwl => 'رابطة العالم الإسلامي';
+
+  @override
+  String get methodUmmAlQura => 'أم القرى';
+
+  @override
+  String get methodIsna => 'ISNA';
+
+  @override
+  String get methodEgyptian => 'المصرية';
+
+  @override
+  String get methodKarachi => 'كراتشي';
+
+  @override
+  String get methodDubai => 'دبي';
+
+  @override
+  String get methodTurkey => 'ديانت';
+
+  @override
+  String get methodCustom => 'مخصص';
+
+  @override
+  String get customFajrAngle => 'زاوية الفجر (°)';
+
+  @override
+  String get customIshaAngle => 'زاوية العشاء (°)';
+
+  @override
+  String get locationSelectCity => 'اختر المدينة';
+
+  @override
+  String get locationUseGps => 'استخدام موقع GPS';
+
+  @override
+  String get locationSearchHint => 'ابحث عن مدينة أو بلد...';
+
+  @override
+  String get locationDetecting => 'جارٍ تحديد الموقع…';
+
+  @override
+  String get locationGpsUnavailable =>
+      'تعذّر الوصول إلى GPS. اختر مدينة دون اتصال من القائمة.';
+
+  @override
+  String get locationOfflineCitiesHint => 'دليل محلي • لا يحتاج إلى إنترنت';
+
+  @override
+  String get notifReliabilityTitle => 'فحص موثوقية التنبيهات';
+
+  @override
+  String get notifReliabilitySubtitle => 'ضمان عمل أذان الصلاة في وقته بدقة';
+
+  @override
+  String get notifStatusReady => 'الأذان الدقيق جاهز';
+
+  @override
+  String get notifStatusNeedsAttention => 'يتطلب إجراء';
+
+  @override
+  String get notifPermissionTitle => 'إذن الإشعارات';
+
+  @override
+  String get notifPermissionDesc => 'مطلوب لعرض تنبيهات الصلاة والأذكار.';
+
+  @override
+  String get notifExactAlarmTitle => 'التنبيهات الدقيقة';
+
+  @override
+  String get notifExactAlarmDesc =>
+      'يتيح للأذان الرنين في الدقيقة المحددة حتى في وضع السكون.';
+
+  @override
+  String get notifBatteryTitle => 'تحسين البطارية';
+
+  @override
+  String get notifBatteryDesc =>
+      'عطّل قيود البطارية حتى لا يؤخر النظام التنبيهات أو يوقفها.';
+
+  @override
+  String get notifActionGrant => 'سماح';
+
+  @override
+  String get notifActionDisableOptimization => 'إلغاء التقييد';
+
+  @override
+  String get notifActionOpenSettings => 'فتح إعدادات التطبيق';
+
+  @override
+  String get notifRescheduleNow => 'إعادة جدولة 14 يوماً';
+
+  @override
+  String get notifRescheduledToast =>
+      'تمت جدولة تنبيهات الصلاة لـ 14 يوماً قادمة';
+
+  @override
+  String get notifStatusGranted => 'جاهز';
+
+  @override
+  String get notifStatusMissing => 'مطلوب تفعيله';
+
+  @override
+  String get notifReliabilityGuide =>
+      'نصيحة: على أجهزة سامسونج وشاومي وهواوي، عطّل وضع السكون لتطبيق استقامتي.';
+
+  @override
+  String get calendarToday => 'اليوم';
+
+  @override
+  String get calendarWhiteDaysLegend => 'الأيام البيض (13–15)';
+
+  @override
+  String get calendarUpcomingEvents => 'المناسبات والأيام المباركة القادمة';
+
+  @override
+  String get calendarOngoing => 'جارية الآن';
+
+  @override
+  String get calendarEventToday => 'اليوم';
+
+  @override
+  String calendarInDays(int count) {
+    return 'بعد $count يوم';
+  }
+
+  @override
+  String get calendarNoEvents => 'لا توجد مناسبات في هذا اليوم';
+
+  @override
+  String get eventRamadanStart => 'بداية رمضان';
+
+  @override
+  String get eventLaylatAlQadr => 'ليلة القدر (الليالي الوترية)';
+
+  @override
+  String get eventEidAlFitr => 'عيد الفطر';
+
+  @override
+  String get eventDhulHijjahTen => 'العشر الأوائل من ذي الحجة';
+
+  @override
+  String get eventDayOfArafah => 'يوم عرفة';
+
+  @override
+  String get eventEidAlAdha => 'عيد الأضحى';
+
+  @override
+  String get eventIslamicNewYear => 'رأس السنة الهجرية';
+
+  @override
+  String get eventAshura => 'عاشوراء (9 و10 محرم)';
+
+  @override
+  String get eventWhiteDays => 'صيام الأيام البيض (13–15)';
+
+  @override
+  String get homeDailyIstiqama => 'الاستقامة اليومية';
+
+  @override
+  String homeCompletedToday(int completed, int total) {
+    return '$completed/$total مكتمل اليوم';
+  }
+
+  @override
+  String get homeBookmarked => 'تم الحفظ في المفضلة';
+
+  @override
+  String get homeBookmarkRemoved => 'تمت الإزالة من المفضلة';
+
+  @override
+  String get routineAdhkarSabah => 'أذكار الصباح';
+
+  @override
+  String get routineDuha => 'الضحى';
+
+  @override
+  String get routineQuranWird => 'ورد القرآن';
+
+  @override
+  String get routineAdhkarMasaa => 'أذكار المساء';
+
+  @override
+  String get routineWhiteDaysFast => 'صيام الأيام البيض';
 }

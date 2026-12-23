@@ -3,12 +3,80 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:istiqamati/core/database/app_database.dart';
 import 'package:istiqamati/core/providers/app_preferences_provider.dart';
 import 'package:istiqamati/core/theme/app_theme.dart';
+import 'package:istiqamati/features/home/presentation/home_dashboard_providers.dart';
 import 'package:istiqamati/features/home/presentation/home_screen.dart';
+import 'package:istiqamati/features/prayer/domain/prayer_models.dart';
+import 'package:istiqamati/features/prayer/presentation/prayer_providers.dart';
+import 'package:istiqamati/features/settings/presentation/user_settings_provider.dart';
 import 'package:istiqamati/main.dart';
 
+class _FakeHomeIstiqamaController extends HomeIstiqamaController {
+  @override
+  Stream<HomeIstiqamaSummary> build() {
+    return Stream<HomeIstiqamaSummary>.value(
+      const HomeIstiqamaSummary(
+        items: <HomeRoutineChipItem>[
+          HomeRoutineChipItem(
+            routineId: 1,
+            key: 'adhkar_sabah',
+            title: 'Adhkar Sabah',
+            targetCount: 1,
+            completedCount: 1,
+          ),
+          HomeRoutineChipItem(
+            routineId: 2,
+            key: 'duha',
+            title: 'Duha',
+            targetCount: 1,
+            completedCount: 0,
+          ),
+        ],
+        completedCount: 1,
+        totalCount: 2,
+      ),
+    );
+  }
+}
+
 void main() {
+  final defaultSettings = UserSettingsRow(
+    id: 1,
+    calculationMethod: 'algeria',
+    madhab: 'shafi',
+    customFajrAngle: null,
+    customIshaAngle: null,
+    hijriOffset: 0,
+    preferredQuranScript: 'warsh',
+    translationLang: 'en',
+    latitude: 36.7538,
+    longitude: 3.0588,
+    cityName: 'Algiers',
+    themeMode: 'light',
+    locale: 'en',
+    fajrReminder: true,
+    dhuhrReminder: true,
+    asrReminder: true,
+    maghribReminder: true,
+    ishaReminder: true,
+    adhkarMorningReminder: false,
+    adhkarEveningReminder: false,
+    fastingReminder: false,
+    updatedAt: DateTime(2026, 12, 23),
+  );
+
+  final fixedCountdown = NextPrayerSnapshot(
+    previousPrayer: PrayerType.asr,
+    previousPrayerTime: DateTime(2026, 12, 23, 15, 20),
+    nextPrayer: PrayerType.maghrib,
+    nextPrayerTime: DateTime(2026, 12, 23, 17, 45),
+    remaining: const Duration(hours: 1, minutes: 30),
+    elapsedFraction: 0.38,
+    isTomorrowFajr: false,
+  );
+
   Future<SharedPreferences> pumpIstiqamati(
     WidgetTester tester, {
     Map<String, Object> initialPrefs = const <String, Object>{},
@@ -20,6 +88,26 @@ void main() {
       ProviderScope(
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
+          userSettingsProvider.overrideWith(
+            (ref) => Stream<UserSettingsRow>.value(defaultSettings),
+          ),
+          nextPrayerCountdownProvider.overrideWith(
+            (ref) => Stream<NextPrayerSnapshot>.value(fixedCountdown),
+          ),
+          homeIstiqamaControllerProvider.overrideWith(
+            _FakeHomeIstiqamaController.new,
+          ),
+          isReflectionBookmarkedProvider.overrideWith(
+            (ref, refKey) => Stream<bool>.value(false),
+          ),
+          notificationReliabilityProvider.overrideWith(
+            (ref) async => const NotificationReliabilityStatus(
+              notificationsEnabled: true,
+              exactAlarmsAllowed: true,
+              batteryOptimizationIgnored: true,
+              isPlatformSupported: false,
+            ),
+          ),
         ],
         child: const IstiqamatiApp(),
       ),

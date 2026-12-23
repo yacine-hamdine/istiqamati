@@ -341,4 +341,219 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get packsSectionHadith => 'The 9 Hadith Books (Kutub al-Tis\'a)';
+
+  @override
+  String get prayerMidnight => 'Midnight';
+
+  @override
+  String get prayerLastThird => 'Last Third';
+
+  @override
+  String get prayerAdhan => 'Adhan';
+
+  @override
+  String get prayerTodaysPrayers => 'Today\'s Prayers';
+
+  @override
+  String get prayerRemainingShort => 'remaining';
+
+  @override
+  String get prayerMadhab => 'Asr Calculation (Madhab)';
+
+  @override
+  String get madhabShafi => 'Shafi / Maliki / Hanbali';
+
+  @override
+  String get madhabHanafi => 'Hanafi';
+
+  @override
+  String get methodAlgeria => 'Algeria (18° / 17°)';
+
+  @override
+  String get methodMwl => 'MWL';
+
+  @override
+  String get methodUmmAlQura => 'Umm al-Qura';
+
+  @override
+  String get methodIsna => 'ISNA';
+
+  @override
+  String get methodEgyptian => 'Egyptian';
+
+  @override
+  String get methodKarachi => 'Karachi';
+
+  @override
+  String get methodDubai => 'Dubai';
+
+  @override
+  String get methodTurkey => 'Diyanet';
+
+  @override
+  String get methodCustom => 'Custom';
+
+  @override
+  String get customFajrAngle => 'Fajr angle (°)';
+
+  @override
+  String get customIshaAngle => 'Isha angle (°)';
+
+  @override
+  String get locationSelectCity => 'Select Location';
+
+  @override
+  String get locationUseGps => 'Use GPS Location';
+
+  @override
+  String get locationSearchHint => 'Search city or country...';
+
+  @override
+  String get locationDetecting => 'Detecting location…';
+
+  @override
+  String get locationGpsUnavailable =>
+      'GPS unavailable or denied. Choose a city offline below.';
+
+  @override
+  String get locationOfflineCitiesHint =>
+      'Offline directory • No network required';
+
+  @override
+  String get notifReliabilityTitle => 'Notification Reliability Check';
+
+  @override
+  String get notifReliabilitySubtitle => 'Ensure Adhan alarms fire on time';
+
+  @override
+  String get notifStatusReady => 'Exact Adhan Ready';
+
+  @override
+  String get notifStatusNeedsAttention => 'Needs Attention';
+
+  @override
+  String get notifPermissionTitle => 'Notifications Permission';
+
+  @override
+  String get notifPermissionDesc =>
+      'Required to show prayer and Adhkar alerts.';
+
+  @override
+  String get notifExactAlarmTitle => 'Exact Alarms';
+
+  @override
+  String get notifExactAlarmDesc =>
+      'Allows Adhan to trigger at the exact minute even in Doze mode.';
+
+  @override
+  String get notifBatteryTitle => 'Battery Optimization';
+
+  @override
+  String get notifBatteryDesc =>
+      'Disable restrictions so Android does not delay or silence alarms.';
+
+  @override
+  String get notifActionGrant => 'Allow';
+
+  @override
+  String get notifActionDisableOptimization => 'Unrestrict';
+
+  @override
+  String get notifActionOpenSettings => 'Open App Settings';
+
+  @override
+  String get notifRescheduleNow => 'Reschedule 14-Day Alarms';
+
+  @override
+  String get notifRescheduledToast =>
+      'Scheduled prayer reminders for the next 14 days';
+
+  @override
+  String get notifStatusGranted => 'Ready';
+
+  @override
+  String get notifStatusMissing => 'Action needed';
+
+  @override
+  String get notifReliabilityGuide =>
+      'Tip: On Samsung/Xiaomi/Huawei devices, also disable sleeping apps for Istiqamati.';
+
+  @override
+  String get calendarToday => 'Today';
+
+  @override
+  String get calendarWhiteDaysLegend => 'White Days (13–15)';
+
+  @override
+  String get calendarUpcomingEvents => 'Upcoming Celebrations & Key Dates';
+
+  @override
+  String get calendarOngoing => 'Ongoing';
+
+  @override
+  String get calendarEventToday => 'Today';
+
+  @override
+  String calendarInDays(int count) {
+    return 'In $count days';
+  }
+
+  @override
+  String get calendarNoEvents => 'No events on this day';
+
+  @override
+  String get eventRamadanStart => 'Ramadan Starts';
+
+  @override
+  String get eventLaylatAlQadr => 'Laylat al-Qadr (Odd Nights)';
+
+  @override
+  String get eventEidAlFitr => 'Eid al-Fitr';
+
+  @override
+  String get eventDhulHijjahTen => 'First 10 Days of Dhul Hijjah';
+
+  @override
+  String get eventDayOfArafah => 'Day of Arafah';
+
+  @override
+  String get eventEidAlAdha => 'Eid al-Adha';
+
+  @override
+  String get eventIslamicNewYear => 'Islamic New Year';
+
+  @override
+  String get eventAshura => 'Ashura (9th & 10th Muharram)';
+
+  @override
+  String get eventWhiteDays => 'White Days Fasting (13–15)';
+
+  @override
+  String get homeDailyIstiqama => 'Daily Istiqama';
+
+  @override
+  String homeCompletedToday(int completed, int total) {
+    return '$completed/$total completed today';
+  }
+
+  @override
+  String get homeBookmarked => 'Saved to bookmarks';
+
+  @override
+  String get homeBookmarkRemoved => 'Removed from bookmarks';
+
+  @override
+  String get routineAdhkarSabah => 'Adhkar Sabah';
+
+  @override
+  String get routineDuha => 'Duha';
+
+  @override
+  String get routineQuranWird => 'Quran Wird';
+
+  @override
+  String get routineAdhkarMasaa => 'Adhkar Masaa';
+
+  @override
+  String get routineWhiteDaysFast => 'White Days Fast';
 }

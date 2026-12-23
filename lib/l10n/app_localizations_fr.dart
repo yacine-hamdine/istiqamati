@@ -346,4 +346,219 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get packsSectionHadith => 'Les 9 recueils de Hadith (Kutub al-Tis\'a)';
+
+  @override
+  String get prayerMidnight => 'Minuit';
+
+  @override
+  String get prayerLastThird => 'Dernier tiers';
+
+  @override
+  String get prayerAdhan => 'Adhan';
+
+  @override
+  String get prayerTodaysPrayers => 'Prières du jour';
+
+  @override
+  String get prayerRemainingShort => 'restant';
+
+  @override
+  String get prayerMadhab => 'Calcul de l\'Asr (Madhab)';
+
+  @override
+  String get madhabShafi => 'Chafiite / Malikite / Hanbalite';
+
+  @override
+  String get madhabHanafi => 'Hanafite';
+
+  @override
+  String get methodAlgeria => 'Algérie (18° / 17°)';
+
+  @override
+  String get methodMwl => 'MWL';
+
+  @override
+  String get methodUmmAlQura => 'Umm al-Qura';
+
+  @override
+  String get methodIsna => 'ISNA';
+
+  @override
+  String get methodEgyptian => 'Égyptienne';
+
+  @override
+  String get methodKarachi => 'Karachi';
+
+  @override
+  String get methodDubai => 'Dubaï';
+
+  @override
+  String get methodTurkey => 'Diyanet';
+
+  @override
+  String get methodCustom => 'Personnalisée';
+
+  @override
+  String get customFajrAngle => 'Angle Fajr (°)';
+
+  @override
+  String get customIshaAngle => 'Angle Isha (°)';
+
+  @override
+  String get locationSelectCity => 'Choisir la ville';
+
+  @override
+  String get locationUseGps => 'Utiliser le GPS';
+
+  @override
+  String get locationSearchHint => 'Rechercher une ville ou un pays...';
+
+  @override
+  String get locationDetecting => 'Détection de la position…';
+
+  @override
+  String get locationGpsUnavailable =>
+      'GPS indisponible ou refusé. Sélectionnez une ville hors ligne ci-dessous.';
+
+  @override
+  String get locationOfflineCitiesHint => 'Annuaire hors ligne • Sans réseau';
+
+  @override
+  String get notifReliabilityTitle => 'Fiabilité des notifications';
+
+  @override
+  String get notifReliabilitySubtitle =>
+      'Assurer le déclenchement exact de l\'Adhan';
+
+  @override
+  String get notifStatusReady => 'Adhan exact prêt';
+
+  @override
+  String get notifStatusNeedsAttention => 'Action requise';
+
+  @override
+  String get notifPermissionTitle => 'Autorisation de notifications';
+
+  @override
+  String get notifPermissionDesc =>
+      'Nécessaire pour afficher les rappels de prière et d\'Adhkar.';
+
+  @override
+  String get notifExactAlarmTitle => 'Alarmes exactes';
+
+  @override
+  String get notifExactAlarmDesc =>
+      'Permet de déclencher l\'Adhan à la minute exacte même en veille.';
+
+  @override
+  String get notifBatteryTitle => 'Optimisation batterie';
+
+  @override
+  String get notifBatteryDesc =>
+      'Désactivez les restrictions pour éviter tout retard des alarmes.';
+
+  @override
+  String get notifActionGrant => 'Autoriser';
+
+  @override
+  String get notifActionDisableOptimization => 'Désactiver';
+
+  @override
+  String get notifActionOpenSettings => 'Paramètres de l\'app';
+
+  @override
+  String get notifRescheduleNow => 'Reprogrammer 14 jours';
+
+  @override
+  String get notifRescheduledToast =>
+      'Rappels de prière programmés pour les 14 prochains jours';
+
+  @override
+  String get notifStatusGranted => 'Prêt';
+
+  @override
+  String get notifStatusMissing => 'À activer';
+
+  @override
+  String get notifReliabilityGuide =>
+      'Astuce : sur Samsung, Xiaomi ou Huawei, désactivez aussi la mise en veille d\'Istiqamati.';
+
+  @override
+  String get calendarToday => 'Aujourd\'hui';
+
+  @override
+  String get calendarWhiteDaysLegend => 'Jours blancs (13–15)';
+
+  @override
+  String get calendarUpcomingEvents => 'Événements et dates clés à venir';
+
+  @override
+  String get calendarOngoing => 'En cours';
+
+  @override
+  String get calendarEventToday => 'Aujourd\'hui';
+
+  @override
+  String calendarInDays(int count) {
+    return 'Dans $count jours';
+  }
+
+  @override
+  String get calendarNoEvents => 'Aucun événement ce jour';
+
+  @override
+  String get eventRamadanStart => 'Début du Ramadan';
+
+  @override
+  String get eventLaylatAlQadr => 'Laylat al-Qadr (Nuits impaires)';
+
+  @override
+  String get eventEidAlFitr => 'Aïd el-Fitr';
+
+  @override
+  String get eventDhulHijjahTen => '10 premiers jours de Dhoul Hijja';
+
+  @override
+  String get eventDayOfArafah => 'Jour d\'Arafat';
+
+  @override
+  String get eventEidAlAdha => 'Aïd el-Adha';
+
+  @override
+  String get eventIslamicNewYear => 'Nouvel An hégirien';
+
+  @override
+  String get eventAshura => 'Achoura (9 et 10 Mouharram)';
+
+  @override
+  String get eventWhiteDays => 'Jeûne des jours blancs (13–15)';
+
+  @override
+  String get homeDailyIstiqama => 'Istiqama quotidienne';
+
+  @override
+  String homeCompletedToday(int completed, int total) {
+    return '$completed/$total accomplis aujourd\'hui';
+  }
+
+  @override
+  String get homeBookmarked => 'Enregistré dans les favoris';
+
+  @override
+  String get homeBookmarkRemoved => 'Retiré des favoris';
+
+  @override
+  String get routineAdhkarSabah => 'Adhkar du matin';
+
+  @override
+  String get routineDuha => 'Duha';
+
+  @override
+  String get routineQuranWird => 'Wird du Coran';
+
+  @override
+  String get routineAdhkarMasaa => 'Adhkar du soir';
+
+  @override
+  String get routineWhiteDaysFast => 'Jeûne jours blancs';
 }
