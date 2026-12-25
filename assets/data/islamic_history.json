@@ -1,0 +1,350 @@
+{
+  "eras": [
+    {
+      "id": "prophetic_seerah",
+      "order": 1,
+      "hijri_span": "53 BH – 11 AH",
+      "gregorian_span": "570 – 632 CE",
+      "title_en": "The Prophetic Seerah",
+      "title_fr": "La Sîra prophétique",
+      "title_ar": "السيرة النبوية",
+      "summary_en": "The life and mission of Prophet Muhammad (peace and blessings be upon him), from his birth in Makkah and the first revelation in Cave Hira to the establishment of the Madinan community and the Farewell Pilgrimage.",
+      "summary_fr": "La vie et la mission du Prophète Muhammad (paix et salut sur lui), de sa naissance à La Mecque et la première révélation dans la grotte de Hira jusqu'à l'établissement de la communauté médinoise et le Pèlerinage d'adieu.",
+      "summary_ar": "حياة النبي محمد صلى الله عليه وسلم ورسالته الخاتمة، منذ مولده في مكة المكرمة وبداية الوحي في غار حراء حتى تأسيس مجتمع المدينة المنورة وحجة الوداع.",
+      "milestones": [
+        {
+          "year": "570 CE",
+          "title_en": "Birth in Makkah",
+          "title_fr": "Naissance à La Mecque",
+          "title_ar": "المولد في عام الفيل",
+          "detail_en": "Born in the Year of the Elephant into Banu Hashim, raised with honesty and known as Al-Amin (the Trustworthy).",
+          "detail_fr": "Né l'année de l'Éléphant au sein des Banou Hachim, reconnu très tôt pour sa droiture et surnommé Al-Amîn (le Digne de confiance).",
+          "detail_ar": "وُلد صلى الله عليه وسلم في مكة عام الفيل، وعُرف بين قومه بالصادق الأمين."
+        },
+        {
+          "year": "610 CE",
+          "title_en": "First Revelation",
+          "title_fr": "Première révélation",
+          "title_ar": "بداية الوحي في حراء",
+          "detail_en": "Angel Jibril revealed the opening verses of Surah Al-Alaq: 'Read in the name of your Lord who created.'",
+          "detail_fr": "L'ange Gabriel révèle les premiers versets de la sourate Al-Alaq : « Lis, au nom de ton Seigneur qui a créé. »",
+          "detail_ar": "نزل جبريل عليه السلام بأولى آيات سورة العلق: «اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ»."
+        },
+        {
+          "year": "622 CE / 1 AH",
+          "title_en": "The Hijrah to Madinah",
+          "title_fr": "L'Hégire vers Médine",
+          "title_ar": "الهجرة إلى المدينة المنورة",
+          "detail_en": "Marks the start of the Islamic lunar calendar and the founding of the Constitution of Madinah.",
+          "detail_fr": "Marque le début du calendrier hégirien et l'adoption de la Charte de Médine unissant la communauté.",
+          "detail_ar": "بداية التأريخ الهجري وتأسيس الدولة والمؤاخاة ووثيقة المدينة المنورة."
+        },
+        {
+          "year": "632 CE / 10 AH",
+          "title_en": "Farewell Pilgrimage",
+          "title_fr": "Pèlerinage d'adieu",
+          "title_ar": "حجة الوداع",
+          "detail_en": "The Prophet delivered his timeless sermon on human dignity, justice, and adherence to the Quran and Sunnah.",
+          "detail_fr": "Le Prophète prononce son sermon universel sur la dignité humaine, la justice et l'attachement au Coran et à la Sunna.",
+          "detail_ar": "ألقى صلى الله عليه وسلم خطبة الوداع الخالدة مؤكداً على العدل وكرامة الإنسان."
+        }
+      ]
+    },
+    {
+      "id": "rashidun",
+      "order": 2,
+      "hijri_span": "11 – 40 AH",
+      "gregorian_span": "632 – 661 CE",
+      "title_en": "Rightly Guided Caliphs",
+      "title_fr": "Les Califes bien-guidés",
+      "title_ar": "الخلافة الراشدة",
+      "summary_en": "The era of Abu Bakr, Umar ibn al-Khattab, Uthman ibn Affan, and Ali ibn Abi Talib — marked by consultation (Shura), institutional justice, and the preservation and standardized compilation of the Quran.",
+      "summary_fr": "L'époque d'Abou Bakr, Omar ibn al-Khattab, Othmân ibn Affân et Ali ibn Abi Talib — marquée par la consultation (Choura), la justice institutionnelle et la compilation préservée du Coran.",
+      "summary_ar": "عهد أبي بكر وعمر وعثمان وعلي رضي الله عنهم، وقد تميز بالشورى والعدل المؤسسي وجمع القرآن الكريم وتوحيد المصحف الشريف.",
+      "milestones": [
+        {
+          "year": "11–13 AH",
+          "title_en": "First Compilation of the Quran",
+          "title_fr": "Première compilation du Coran",
+          "title_ar": "الجمع الأول للقرآن",
+          "detail_en": "Under Abu Bakr as-Siddiq, Zayd ibn Thabit compiled the scattered written verses into one verified Mushaf.",
+          "detail_fr": "Sous Abou Bakr as-Siddîq, Zayd ibn Thabit réunit l'ensemble des versets vérifiés dans un manuscrit unique.",
+          "detail_ar": "في عهد أبي بكر الصديق كُلّف زيد بن ثابت بجمع القرآن في صحف موثقة."
+        },
+        {
+          "year": "17 AH",
+          "title_en": "Hijri Calendar & Public Treasury",
+          "title_fr": "Calendrier hégirien et Trésor public",
+          "title_ar": "اعتماد التاريخ الهجري والدواوين",
+          "detail_en": "Umar ibn al-Khattab established the Hijri calendar officially and organized Bayt al-Mal for social welfare.",
+          "detail_fr": "Omar ibn al-Khattab officialise le calendrier hégirien et structure le Bayt al-Mâl pour la solidarité sociale.",
+          "detail_ar": "اعتمد عمر بن الخطاب التاريخ الهجري ونظم بيت المال والدواوين لرعاية المجتمع."
+        },
+        {
+          "year": "25–30 AH",
+          "title_en": "Uthmanic Standardization",
+          "title_fr": "Codification othmanienne",
+          "title_ar": "نسخ المصاحف العثمانية",
+          "detail_en": "Uthman ibn Affan commissioned master copies of the Quran and dispatched them with qualified teachers across the Islamic lands.",
+          "detail_fr": "Othmân ibn Affân fait établir des copies de référence du Mushaf et les envoie avec des récitateurs certifiés.",
+          "detail_ar": "أمر عثمان بن عفان بنسخ مصاحف إمام وإرسالها إلى الأمصار مع القراء المتقنين."
+        }
+      ]
+    },
+    {
+      "id": "umayyad",
+      "order": 3,
+      "hijri_span": "41 – 132 AH",
+      "gregorian_span": "661 – 750 CE",
+      "title_en": "The Umayyad Era",
+      "title_fr": "L'époque omeyyade",
+      "title_ar": "الدولة الأموية",
+      "summary_en": "Centered in Damascus, this era unified administrative systems, minted the first distinctively Islamic coinage, built architectural masterpieces such as the Dome of the Rock and the Great Mosque of Damascus, and extended Islam from the Maghreb to Transoxiana.",
+      "summary_fr": "Centrée à Damas, cette période unifie l'administration, frappe la première monnaie islamique, érige des chefs-d'œuvre comme le Dôme du Rocher et la Grande Mosquée de Damas, et s'étend du Maghreb à la Transoxiane.",
+      "summary_ar": "اتخذت دمشق عاصمة لها، وشهدت توحيد الدواوين وتعريبها وسك أول عملة إسلامية، وبناء قبة الصخرة والجامع الأموي، واتساع الفتوحات شرقاً وغرباً.",
+      "milestones": [
+        {
+          "year": "670 CE / 50 AH",
+          "title_en": "Founding of Kairouan",
+          "title_fr": "Fondation de Kairouan",
+          "title_ar": "تأسيس مدينة القيروان",
+          "detail_en": "Uqba ibn Nafi founded Kairouan, which became the spiritual and scholarly beacon of North Africa.",
+          "detail_fr": "Oqba ibn Nafi fonde Kairouan, futur phare spirituel et intellectuel de l'Afrique du Nord.",
+          "detail_ar": "أسس عقبة بن نافع القيروان لتصبح منارة علمية وروحية في بلاد المغرب."
+        },
+        {
+          "year": "691 CE / 72 AH",
+          "title_en": "Dome of the Rock",
+          "title_fr": "Le Dôme du Rocher",
+          "title_ar": "بناء قبة الصخرة",
+          "detail_en": "Completed in Jerusalem under Abd al-Malik ibn Marwan, exemplifying early Islamic geometry and epigraphy.",
+          "detail_fr": "Achevé à Jérusalem sous Abd al-Malik ibn Marwan, chef-d'œuvre de géométrie et de calligraphie.",
+          "detail_ar": "أُنجز بناؤها في القدس الشريف نموذجاً مبكراً للعمارة والزخرفة الإسلامية."
+        },
+        {
+          "year": "717–720 CE",
+          "title_en": "Reforms of Umar ibn Abd al-Aziz",
+          "title_fr": "Réformes d'Omar ibn Abd al-Aziz",
+          "title_ar": "إصلاحات عمر بن عبد العزيز",
+          "detail_en": "Remembered for restoring social justice and commissioning the first official compilation of Prophetic Hadith.",
+          "detail_fr": "Connu pour sa justice exemplaire et le premier recueil officiel de hadiths prophétiques.",
+          "detail_ar": "أعاد ترسيخ العدل الاجتماعي وأمر بالتدوين الرسمي الأول للحديث النبوي الشريف."
+        }
+      ]
+    },
+    {
+      "id": "abbasid",
+      "order": 4,
+      "hijri_span": "132 – 656 AH",
+      "gregorian_span": "750 – 1258 CE",
+      "title_en": "The Abbasid Caliphate",
+      "title_fr": "Le Califat abbasside",
+      "title_ar": "العصر العباسي",
+      "summary_en": "With Baghdad at its heart, the Abbasid era saw the flourishing of classical jurisprudence (the four Sunni schools), the compilation of the Kutub al-Tis'a hadith collections, and the famed House of Wisdom (Bayt al-Hikma).",
+      "summary_fr": "Avec Bagdad pour cœur, l'ère abbasside voit l'épanouissement de la jurisprudence classique (les quatre écoles), la compilation des recueils majeurs de hadith (Kutub al-Tis'a) et l'essor de la Maison de la Sagesse.",
+      "summary_ar": "في بغداد ازدهر الفقه الإسلامي وتدوين المذاهب الأربعة، وجُمعت الكتب التسعة في الحديث النبوي، وتأسس بيت الحكمة مركزاً عالمياً للعلم والترجمة.",
+      "milestones": [
+        {
+          "year": "762 CE / 145 AH",
+          "title_en": "Founding of Baghdad",
+          "title_fr": "Fondation de Bagdad",
+          "title_ar": "تأسيس بغداد",
+          "detail_en": "Caliph al-Mansur established the Round City as a cosmopolitan center of learning and trade.",
+          "detail_fr": "Le calife al-Mansour fonde la Ville Ronde, carrefour cosmopolite du savoir et du commerce.",
+          "detail_ar": "أسس الخليفة المنصور مدينة السلام بغداد لتكون حاضرة علم وحضارة."
+        },
+        {
+          "year": "9th c. CE",
+          "title_en": "Golden Age of Hadith Compilation",
+          "title_fr": "Âge d'or de la compilation du Hadith",
+          "title_ar": "عصر تدوين السنة والصحاح",
+          "detail_en": "Imams Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasa'i, and Ibn Majah preserved authenticated chains of narration.",
+          "detail_fr": "Les imams Boukhari, Muslim, Abou Dawoud, Tirmidhi, Nasa'i et Ibn Majah codifient les chaînes de transmission authentifiées.",
+          "detail_ar": "صنّف البخاري ومسلم وأصحاب السنن دواوينهم الموثقة بأسانيدها المتصلة."
+        },
+        {
+          "year": "830 CE",
+          "title_en": "Bayt al-Hikma (House of Wisdom)",
+          "title_fr": "Bayt al-Hikma (Maison de la Sagesse)",
+          "title_ar": "ازدهار بيت الحكمة",
+          "detail_en": "Scholars translated, critiqued, and expanded Greek, Persian, and Indian works in astronomy, medicine, and algebra.",
+          "detail_fr": "Les savants traduisent, critiquent et enrichissent les savoirs anciens en astronomie, médecine et algèbre.",
+          "detail_ar": "ترجم العلماء وطوروا علوم الفلك والطب والرياضيات والفلسفة."
+        }
+      ]
+    },
+    {
+      "id": "al_andalus",
+      "order": 5,
+      "hijri_span": "92 – 897 AH",
+      "gregorian_span": "711 – 1492 CE",
+      "title_en": "Al-Andalus",
+      "title_fr": "Al-Andalus",
+      "title_ar": "الأندلس",
+      "summary_en": "Across Iberia, Cordoba, Seville, and Granada cultivated libraries, hospitals, poetic arts, gardens, and cross-cultural scholarship that transmitted invaluable knowledge to Europe.",
+      "summary_fr": "À Cordoue, Séville et Grenade s'épanouissent bibliothèques, hôpitaux, arts poétiques, jardins et savoirs partagés qui ont transmis des connaissances décisives à l'Europe.",
+      "summary_ar": "في قرطبة وإشبيلية وغرناطة ازدهرت المكتبات والمدارس والفنون والعمارة الإسلامية، وأسهمت الأندلس بدور جسري في نهضة أوروبا العلمية.",
+      "milestones": [
+        {
+          "year": "785 CE",
+          "title_en": "Great Mosque of Cordoba",
+          "title_fr": "Grande Mosquée de Cordoue",
+          "title_ar": "جامع قرطبة الكبير",
+          "detail_en": "Famed for its serene forest of double-tiered arches and spiritual ambiance.",
+          "detail_fr": "Célèbre pour sa forêt d'arcs bicolores et son atmosphère de recueillement.",
+          "detail_ar": "أيقونة العمارة الأندلسية بعقودها المزدوجة وهندستها البديعة."
+        },
+        {
+          "year": "10th c. CE",
+          "title_en": "Cordoba's Libraries & Medicine",
+          "title_fr": "Bibliothèques et médecine à Cordoue",
+          "title_ar": "نهضة قرطبة العلمية والطبية",
+          "detail_en": "Over 400,000 volumes were cataloged while pioneer surgeon Al-Zahrawi wrote Kitab al-Tasrif.",
+          "detail_fr": "Plus de 400 000 ouvrages recensés tandis que le chirurgien Al-Zahrawi rédige son encyclopédie médicale.",
+          "detail_ar": "ضمت مكتبات قرطبة مئات الآلاف من المجلدات وألف الزهراوي كتابه الرائد في الجراحة."
+        },
+        {
+          "year": "13th–14th c. CE",
+          "title_en": "Alhambra of Granada",
+          "title_fr": "L'Alhambra de Grenade",
+          "title_ar": "قصر الحمراء بغرناطة",
+          "detail_en": "A poetic synthesis of calligraphy, water engineering, stucco lacework, and sacred geometry.",
+          "detail_fr": "Une synthèse poétique de calligraphie, d'hydraulique, de stucs ciselés et de géométrie sacrée.",
+          "detail_ar": "تحفة معمارية تمزج بين الخط العربي وهندسة المياه والزخرفة الهندسية."
+        }
+      ]
+    },
+    {
+      "id": "golden_age_science",
+      "order": 6,
+      "hijri_span": "2nd – 8th c. AH",
+      "gregorian_span": "8th – 14th c. CE",
+      "title_en": "Golden Age of Science",
+      "title_fr": "Âge d'or des sciences",
+      "title_ar": "العصر الذهبي للعلوم",
+      "summary_en": "Muslim scholars pioneered empirical method, algebra, optics, surgery, cartography, and astronomy — treating the study of creation as a deeply reflective act of stewardship.",
+      "summary_fr": "Les savants musulmans innovent en méthode expérimentale, algèbre, optique, chirurgie, cartographie et astronomie — concevant l'étude de la création comme un acte de méditation.",
+      "summary_ar": "أرسى علماء المسلمين قواعد المنهج التجريبي والجبر والبصريات والجراحة والفلك، معتبرين طلب العلم وتدبر الكون عبادةً ومسؤولية حضارية.",
+      "milestones": [
+        {
+          "year": "820 CE",
+          "title_en": "Al-Khwarizmi & Algebra",
+          "title_fr": "Al-Khwarizmi et l'algèbre",
+          "title_ar": "الخوارزمي وعلم الجبر",
+          "detail_en": "Authored Al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabala, giving rise to both 'algebra' and 'algorithm'.",
+          "detail_fr": "Auteur du traité fondateur qui donna naissance aux mots « algèbre » et « algorithme ».",
+          "detail_ar": "أسس علم الجبر والمقابلة، وإليه يُنسب مصطلح الخوارزميات."
+        },
+        {
+          "year": "1021 CE",
+          "title_en": "Ibn al-Haytham's Book of Optics",
+          "title_fr": "Le Traité d'optique d'Ibn al-Haytham",
+          "title_ar": "كتاب المناظر لابن الهيثم",
+          "detail_en": "Revolutionized understanding of light, vision, and controlled experimental verification.",
+          "detail_fr": "Révolutionne la compréhension de la lumière, de la vision et de la méthode expérimentale.",
+          "detail_ar": "صحح نظريات الإبصار ورسخ التجربة العلمية المنضبطة."
+        },
+        {
+          "year": "1025 CE",
+          "title_en": "Ibn Sina's Canon of Medicine",
+          "title_fr": "Le Canon de la médecine d'Avicenne",
+          "title_ar": "القانون في الطب لابن سينا",
+          "detail_en": "Served as the standard medical encyclopedia across the Islamic world and Europe for centuries.",
+          "detail_fr": "Référence médicale incontournable dans le monde musulman et en Europe pendant des siècles.",
+          "detail_ar": "بقي المرجع الطبي الأول في الشرق والغرب لقرون طويلة."
+        }
+      ]
+    },
+    {
+      "id": "ottoman",
+      "order": 7,
+      "hijri_span": "699 – 1340 AH",
+      "gregorian_span": "1299 – 1922 CE",
+      "title_en": "The Ottoman Era",
+      "title_fr": "L'époque ottomane",
+      "title_ar": "الدولة العثمانية",
+      "summary_en": "Spanning three continents for over six centuries, the Ottoman Empire fostered enduring calligraphic traditions, magnificent domed architecture by Mimar Sinan, endowments (awqaf), and civic welfare institutions.",
+      "summary_fr": "Présent sur trois continents pendant plus de six siècles, l'Empire ottoman perpétue la calligraphie classique, l'architecture monumentale de Mimar Sinan, les fondations pieuses (waqf) et les institutions de solidarité.",
+      "summary_ar": "امتدت لستة قرون عبر ثلاث قارات، وازدهرت فيها فنون الخط العربي والعمارة العثمانية بقيادة معمار سنان ونظام الأوقاف الخيرية والرعاية الاجتماعية.",
+      "milestones": [
+        {
+          "year": "1453 CE",
+          "title_en": "Constantinople (Istanbul)",
+          "title_fr": "Constantinople (Istanbul)",
+          "title_ar": "فتح القسطنطينية (إسطنبول)",
+          "detail_en": "Sultan Mehmed II established Istanbul as a vibrant hub of scholars, artisans, and civic endowments.",
+          "detail_fr": "Le sultan Mehmed II fait d'Istanbul un grand centre savant, artistique et caritatif.",
+          "detail_ar": "حوّلها السلطان محمد الفاتح إلى حاضرة للعلم والفنون والأوقاف."
+        },
+        {
+          "year": "1550–1575 CE",
+          "title_en": "Architecture of Mimar Sinan",
+          "title_fr": "L'œuvre de Mimar Sinan",
+          "title_ar": "روائع معمار سنان",
+          "detail_en": "Built the Suleymaniye and Selimiye complexes combining acoustic mastery, natural light, and social services.",
+          "detail_fr": "Érige les complexes de Süleymaniye et Selimiye mêlant acoustique, lumière naturelle et services sociaux.",
+          "detail_ar": "شيّد جامعي السليمانية والسليمية بدقة هندسية وإضاءة وصوتيات فريدة."
+        },
+        {
+          "year": "16th–19th c. CE",
+          "title_en": "Calligraphy & Waqf Culture",
+          "title_fr": "Calligraphie et culture du Waqf",
+          "title_ar": "ثقافة الوقف وفنون الخط",
+          "detail_en": "Public kitchens, hospitals, schools, and fountains were sustained sustainably through charitable endowments.",
+          "detail_fr": "Écoles, hôpitaux, fontaines et cuisines solidaires étaient financés durablement par le waqf.",
+          "detail_ar": "موّلت الأوقاف المدارس والمستشفيات والسبل ودور الإطعام باستدامة لافتة."
+        }
+      ]
+    },
+    {
+      "id": "maghreb_heritage",
+      "order": 8,
+      "hijri_span": "1st c. AH – Present",
+      "gregorian_span": "7th c. CE – Present",
+      "title_en": "Maghreb Heritage",
+      "title_fr": "Héritage du Maghreb",
+      "title_ar": "تراث المغرب الإسلامي",
+      "summary_en": "From Kairouan and Fez to Tlemcen, Bejaia, and Algiers, the Maghreb nurtured the Maliki school of jurisprudence, the Warsh 'an Nafi' Quranic recitation, and world-changing universities and historians.",
+      "summary_fr": "De Kairouan et Fès à Tlemcen, Béjaïa et Alger, le Maghreb a façonné l'école malikite, la lecture coranique de Warsh 'an Nafi', des universités historiques et de grands penseurs.",
+      "summary_ar": "من القيروان وفاس إلى تلمسان وبجاية والجزائر، حفظ المغرب الإسلامي المذهب المالكي ورواية ورش عن نافع، وأخرج أعلاماً وجامعات خالدة في تاريخ الحضارة.",
+      "milestones": [
+        {
+          "year": "859 CE / 245 AH",
+          "title_en": "University of Al-Qarawiyyin",
+          "title_fr": "Université d'Al-Qarawiyyin",
+          "title_ar": "جامعة القرويين بفاس",
+          "detail_en": "Founded by Fatima al-Fihri in Fez — recognized as the world's oldest continuously operating university.",
+          "detail_fr": "Fondée par Fatima al-Fihri à Fès, reconnue comme la plus ancienne université toujours en activité au monde.",
+          "detail_ar": "أسستها فاطمة الفهرية، وتُعد أقدم جامعة عاملة بلا انقطاع في العالم."
+        },
+        {
+          "year": "11th–14th c. CE",
+          "title_en": "Bejaia & Tlemcen Scholarship",
+          "title_fr": "Rayonnement de Béjaïa et Tlemcen",
+          "title_ar": "إشعاع بجاية وتلمسان",
+          "detail_en": "Bejaia helped introduce Hindu-Arabic numerals to Europe (Fibonacci studied there), while Tlemcen shone in jurisprudence and Sufism.",
+          "detail_fr": "Béjaïa contribua à transmettre les chiffres arabes à l'Europe (Fibonacci y étudia), et Tlemcen brilla en jurisprudence et spiritualité.",
+          "detail_ar": "كانت بجاية جسراً لنقل الأرقام إلى أوروبا، وازدهرت تلمسان بالفقه والتزكية والعمارة."
+        },
+        {
+          "year": "1377 CE / 779 AH",
+          "title_en": "Ibn Khaldun's Muqaddimah",
+          "title_fr": "La Muqaddima d'Ibn Khaldoun",
+          "title_ar": "مقدمة ابن خلدون",
+          "detail_en": "Written in Qal'at Bani Salama (Algeria), laying the foundations of sociology, historiography, and economics.",
+          "detail_fr": "Rédigée à Qal'at Bani Salama (Algérie), elle fonde la sociologie, la philosophie de l'histoire et l'économie.",
+          "detail_ar": "كتبها في قلعة ابن سلامة بالجزائر، مؤسساً لعلم العمران البشري والتاريخ والاجتماع."
+        },
+        {
+          "year": "Ongoing",
+          "title_en": "Warsh 'an Nafi' & Maliki Tradition",
+          "title_fr": "Tradition Warsh et école malikite",
+          "title_ar": "رواية ورش والمذهب المالكي",
+          "detail_en": "Preserved across generations through Zawiyas and Quranic schools from Algeria to West Africa.",
+          "detail_fr": "Transmises de génération en génération par les écoles coraniques et zaouïas du Maghreb à l'Afrique de l'Ouest.",
+          "detail_ar": "حفظتها الكتاتيب والزوايا عبر الأجيال من الجزائر والمغرب الكبير إلى غرب إفريقيا."
+        }
+      ]
+    }
+  ]
+}

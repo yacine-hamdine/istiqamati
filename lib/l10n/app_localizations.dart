@@ -1140,6 +1140,630 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'White Days Fast'**
   String get routineWhiteDaysFast;
+
+  /// No description provided for @quranSurahsOfflineCount.
+  ///
+  /// In en, this message translates to:
+  /// **'114 Surahs • Offline'**
+  String get quranSurahsOfflineCount;
+
+  /// No description provided for @quranSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Surah, Ayah, or keyword...'**
+  String get quranSearchHint;
+
+  /// No description provided for @quranTabSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah'**
+  String get quranTabSurah;
+
+  /// No description provided for @quranTabJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz / Hizb'**
+  String get quranTabJuz;
+
+  /// No description provided for @quranTabBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get quranTabBookmarks;
+
+  /// No description provided for @quranContinueReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue Reading'**
+  String get quranContinueReading;
+
+  /// No description provided for @quranAyahCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Ayat'**
+  String quranAyahCount(int count);
+
+  /// No description provided for @quranMakki.
+  ///
+  /// In en, this message translates to:
+  /// **'Makki'**
+  String get quranMakki;
+
+  /// No description provided for @quranMadani.
+  ///
+  /// In en, this message translates to:
+  /// **'Madani'**
+  String get quranMadani;
+
+  /// No description provided for @quranJuzLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz {juz}'**
+  String quranJuzLabel(int juz);
+
+  /// No description provided for @quranHizbRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Hizb {start}–{end}'**
+  String quranHizbRange(int start, int end);
+
+  /// No description provided for @quranPageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page}'**
+  String quranPageLabel(int page);
+
+  /// No description provided for @quranNoBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'No Quran bookmarks yet'**
+  String get quranNoBookmarks;
+
+  /// No description provided for @quranNoBookmarksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bookmark icon next to any ayah to save it here.'**
+  String get quranNoBookmarksHint;
+
+  /// No description provided for @quranSearchSurahsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Surahs'**
+  String get quranSearchSurahsSection;
+
+  /// No description provided for @quranSearchAyahsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayahs & Translations'**
+  String get quranSearchAyahsSection;
+
+  /// No description provided for @quranSearchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching surahs or ayahs found.'**
+  String get quranSearchNoResults;
+
+  /// No description provided for @quranStarterIncludedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Starter included (Al-Fatiha & Juz Amma)'**
+  String get quranStarterIncludedBadge;
+
+  /// No description provided for @quranReadingSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Reading Settings'**
+  String get quranReadingSettings;
+
+  /// No description provided for @quranMushafScript.
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf Script (Riwayah)'**
+  String get quranMushafScript;
+
+  /// No description provided for @quranReadingMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading Mode'**
+  String get quranReadingMode;
+
+  /// No description provided for @quranModeVerseByVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse-by-Verse'**
+  String get quranModeVerseByVerse;
+
+  /// No description provided for @quranModeMushaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf Page'**
+  String get quranModeMushaf;
+
+  /// No description provided for @quranArabicFontSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic Font Size'**
+  String get quranArabicFontSize;
+
+  /// No description provided for @quranTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get quranTranslation;
+
+  /// No description provided for @quranTranslationNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get quranTranslationNone;
+
+  /// No description provided for @quranTranslationFr.
+  ///
+  /// In en, this message translates to:
+  /// **'FR'**
+  String get quranTranslationFr;
+
+  /// No description provided for @quranTranslationEn.
+  ///
+  /// In en, this message translates to:
+  /// **'EN'**
+  String get quranTranslationEn;
+
+  /// No description provided for @quranTranslationBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get quranTranslationBoth;
+
+  /// No description provided for @quranKeepScreenAwake.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Screen Awake'**
+  String get quranKeepScreenAwake;
+
+  /// No description provided for @quranKeepScreenAwakeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Prevent screen from dimming while reading'**
+  String get quranKeepScreenAwakeHint;
+
+  /// No description provided for @quranJumpToAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump to Ayah'**
+  String get quranJumpToAyah;
+
+  /// No description provided for @quranPreviousSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous Surah'**
+  String get quranPreviousSurah;
+
+  /// No description provided for @quranNextSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Surah'**
+  String get quranNextSurah;
+
+  /// No description provided for @quranCopiedAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah copied'**
+  String get quranCopiedAyah;
+
+  /// No description provided for @quranAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get quranAddNote;
+
+  /// No description provided for @quranEditNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit note'**
+  String get quranEditNote;
+
+  /// No description provided for @quranNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reflection or note...'**
+  String get quranNoteHint;
+
+  /// No description provided for @quranNoteSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Note saved'**
+  String get quranNoteSaved;
+
+  /// No description provided for @quranPackRequiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download Full Mushaf Pack'**
+  String get quranPackRequiredTitle;
+
+  /// No description provided for @quranPackRequiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Al-Fatiha and Juz Amma are built in. Download the full {script} pack from Offline Data Packs to read all 114 surahs offline.'**
+  String quranPackRequiredBody(String script);
+
+  /// No description provided for @quranOpenPackManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Pack Manager'**
+  String get quranOpenPackManager;
+
+  /// No description provided for @quranSwitchScriptDownloadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Full {script} pack not downloaded yet. Starter chapters are available offline.'**
+  String quranSwitchScriptDownloadHint(String script);
+
+  /// No description provided for @quranTranslationPackMissingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the full translation pack in Offline Data Packs for Surahs 2–77.'**
+  String get quranTranslationPackMissingHint;
+
+  /// No description provided for @libraryOfflineArchiveBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline Archive'**
+  String get libraryOfflineArchiveBadge;
+
+  /// No description provided for @librarySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Hadith, Adhkar, or 99 Names...'**
+  String get librarySearchHint;
+
+  /// No description provided for @libraryQuickCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Categories'**
+  String get libraryQuickCategories;
+
+  /// No description provided for @libraryHadithCollectionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The 9 Hadith Books'**
+  String get libraryHadithCollectionsTitle;
+
+  /// No description provided for @libraryHadithCollectionsArabicSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'الكتب التسعة'**
+  String get libraryHadithCollectionsArabicSubtitle;
+
+  /// No description provided for @libraryDownloadedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get libraryDownloadedStatus;
+
+  /// No description provided for @libraryDownloadWithSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Download • {size}'**
+  String libraryDownloadWithSize(String size);
+
+  /// No description provided for @librarySearchResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Results'**
+  String get librarySearchResultsTitle;
+
+  /// No description provided for @librarySearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching Hadith, Adhkar, or Names found.'**
+  String get librarySearchEmpty;
+
+  /// No description provided for @librarySearchHadithSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith'**
+  String get librarySearchHadithSection;
+
+  /// No description provided for @librarySearchAdhkarSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar'**
+  String get librarySearchAdhkarSection;
+
+  /// No description provided for @librarySearchNamesSection.
+  ///
+  /// In en, this message translates to:
+  /// **'99 Names of Allah'**
+  String get librarySearchNamesSection;
+
+  /// No description provided for @libraryOpenPackManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack Manager'**
+  String get libraryOpenPackManager;
+
+  /// No description provided for @libraryAdhkarCountBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sets'**
+  String libraryAdhkarCountBadge(int count);
+
+  /// No description provided for @libraryNamesCountBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'99'**
+  String get libraryNamesCountBadge;
+
+  /// No description provided for @libraryHistoryErasBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} eras'**
+  String libraryHistoryErasBadge(int count);
+
+  /// No description provided for @libraryBookmarksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get libraryBookmarksTitle;
+
+  /// No description provided for @hadithChaptersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} chapters'**
+  String hadithChaptersCount(int count);
+
+  /// No description provided for @hadithItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} hadiths'**
+  String hadithItemsCount(int count);
+
+  /// No description provided for @hadithSearchChaptersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search chapters...'**
+  String get hadithSearchChaptersHint;
+
+  /// No description provided for @hadithPackNotInstalledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection not downloaded'**
+  String get hadithPackNotInstalledTitle;
+
+  /// No description provided for @hadithPackNotInstalledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Download this book from Offline Data Packs to read and search all chapters offline with zero network usage.'**
+  String get hadithPackNotInstalledBody;
+
+  /// No description provided for @hadithDownloadPackAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Download from Pack Manager'**
+  String get hadithDownloadPackAction;
+
+  /// No description provided for @hadithLanguageArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'AR'**
+  String get hadithLanguageArabic;
+
+  /// No description provided for @hadithLanguageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'EN'**
+  String get hadithLanguageEnglish;
+
+  /// No description provided for @hadithLanguageFrench.
+  ///
+  /// In en, this message translates to:
+  /// **'FR'**
+  String get hadithLanguageFrench;
+
+  /// No description provided for @hadithVerifiedFrenchUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic / English text — verified French translation not available'**
+  String get hadithVerifiedFrenchUnavailable;
+
+  /// No description provided for @hadithNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'#{number}'**
+  String hadithNumberLabel(String number);
+
+  /// No description provided for @hadithCopiedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith copied with citation'**
+  String get hadithCopiedSnackbar;
+
+  /// No description provided for @hadithBookmarkedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith bookmarked'**
+  String get hadithBookmarkedSnackbar;
+
+  /// No description provided for @hadithBookmarkRemovedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith bookmark removed'**
+  String get hadithBookmarkRemovedSnackbar;
+
+  /// No description provided for @hadithChapterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number}'**
+  String hadithChapterLabel(String number);
+
+  /// No description provided for @hadithAllChapters.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters'**
+  String get hadithAllChapters;
+
+  /// No description provided for @hadithNoHadithsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No hadiths found in this chapter.'**
+  String get hadithNoHadithsFound;
+
+  /// No description provided for @hadithTranslationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get hadithTranslationLabel;
+
+  /// No description provided for @adhkarProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed}/{total}'**
+  String adhkarProgressLabel(int completed, int total);
+
+  /// No description provided for @adhkarResetCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get adhkarResetCategory;
+
+  /// No description provided for @adhkarResetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset counters for this category?'**
+  String get adhkarResetConfirm;
+
+  /// No description provided for @adhkarTapToCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to count'**
+  String get adhkarTapToCount;
+
+  /// No description provided for @adhkarCompletedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get adhkarCompletedBadge;
+
+  /// No description provided for @adhkarRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Reminders'**
+  String get adhkarRemindersTitle;
+
+  /// No description provided for @adhkarMorningReminderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning Adhkar'**
+  String get adhkarMorningReminderLabel;
+
+  /// No description provided for @adhkarEveningReminderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening Adhkar'**
+  String get adhkarEveningReminderLabel;
+
+  /// No description provided for @adhkarReminderUpdatedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder updated'**
+  String get adhkarReminderUpdatedSnackbar;
+
+  /// No description provided for @adhkarSourceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get adhkarSourceLabel;
+
+  /// No description provided for @adhkarTransliterationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transliteration'**
+  String get adhkarTransliterationLabel;
+
+  /// No description provided for @adhkarCategoryComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'All adhkar completed today'**
+  String get adhkarCategoryComplete;
+
+  /// No description provided for @namesSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name, number, or meaning...'**
+  String get namesSearchHint;
+
+  /// No description provided for @namesBrowseMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse'**
+  String get namesBrowseMode;
+
+  /// No description provided for @namesFlashcardMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Flashcards'**
+  String get namesFlashcardMode;
+
+  /// No description provided for @namesTapToReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap card to reveal'**
+  String get namesTapToReveal;
+
+  /// No description provided for @namesPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get namesPrevious;
+
+  /// No description provided for @namesNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get namesNext;
+
+  /// No description provided for @namesShuffle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle'**
+  String get namesShuffle;
+
+  /// No description provided for @namesReflectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection'**
+  String get namesReflectionLabel;
+
+  /// No description provided for @namesProgressCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {total}'**
+  String namesProgressCounter(int current, int total);
+
+  /// No description provided for @historyTimelineSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Eight foundational eras from Seerah to Maghreb scholarship'**
+  String get historyTimelineSubtitle;
+
+  /// No description provided for @historyKeyMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'Key Milestones'**
+  String get historyKeyMilestones;
+
+  /// No description provided for @historyExpandEra.
+  ///
+  /// In en, this message translates to:
+  /// **'Show milestones'**
+  String get historyExpandEra;
+
+  /// No description provided for @historyCollapseEra.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide milestones'**
+  String get historyCollapseEra;
 }
 
 class _AppLocalizationsDelegate

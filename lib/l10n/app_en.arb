@@ -229,5 +229,230 @@
   "routineDuha": "Duha",
   "routineQuranWird": "Quran Wird",
   "routineAdhkarMasaa": "Adhkar Masaa",
-  "routineWhiteDaysFast": "White Days Fast"
+  "routineWhiteDaysFast": "White Days Fast",
+
+  "quranSurahsOfflineCount": "114 Surahs • Offline",
+  "quranSearchHint": "Search Surah, Ayah, or keyword...",
+  "quranTabSurah": "Surah",
+  "quranTabJuz": "Juz / Hizb",
+  "quranTabBookmarks": "Bookmarks",
+  "quranContinueReading": "Continue Reading",
+  "quranAyahCount": "{count} Ayat",
+  "@quranAyahCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quranMakki": "Makki",
+  "quranMadani": "Madani",
+  "quranJuzLabel": "Juz {juz}",
+  "@quranJuzLabel": {
+    "placeholders": {
+      "juz": {
+        "type": "int"
+      }
+    }
+  },
+  "quranHizbRange": "Hizb {start}–{end}",
+  "@quranHizbRange": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+  "quranPageLabel": "Page {page}",
+  "@quranPageLabel": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "quranNoBookmarks": "No Quran bookmarks yet",
+  "quranNoBookmarksHint": "Tap the bookmark icon next to any ayah to save it here.",
+  "quranSearchSurahsSection": "Surahs",
+  "quranSearchAyahsSection": "Ayahs & Translations",
+  "quranSearchNoResults": "No matching surahs or ayahs found.",
+  "quranStarterIncludedBadge": "Starter included (Al-Fatiha & Juz Amma)",
+
+  "quranReadingSettings": "Quick Reading Settings",
+  "quranMushafScript": "Mushaf Script (Riwayah)",
+  "quranReadingMode": "Reading Mode",
+  "quranModeVerseByVerse": "Verse-by-Verse",
+  "quranModeMushaf": "Mushaf Page",
+  "quranArabicFontSize": "Arabic Font Size",
+  "quranTranslation": "Translation",
+  "quranTranslationNone": "None",
+  "quranTranslationFr": "FR",
+  "quranTranslationEn": "EN",
+  "quranTranslationBoth": "Both",
+  "quranKeepScreenAwake": "Keep Screen Awake",
+  "quranKeepScreenAwakeHint": "Prevent screen from dimming while reading",
+  "quranJumpToAyah": "Jump to Ayah",
+  "quranPreviousSurah": "Previous Surah",
+  "quranNextSurah": "Next Surah",
+  "quranCopiedAyah": "Ayah copied",
+  "quranAddNote": "Add note",
+  "quranEditNote": "Edit note",
+  "quranNoteHint": "Write a reflection or note...",
+  "quranNoteSaved": "Note saved",
+  "quranPackRequiredTitle": "Download Full Mushaf Pack",
+  "quranPackRequiredBody": "Al-Fatiha and Juz Amma are built in. Download the full {script} pack from Offline Data Packs to read all 114 surahs offline.",
+  "@quranPackRequiredBody": {
+    "placeholders": {
+      "script": {
+        "type": "String"
+      }
+    }
+  },
+  "quranOpenPackManager": "Open Pack Manager",
+  "quranSwitchScriptDownloadHint": "Full {script} pack not downloaded yet. Starter chapters are available offline.",
+  "@quranSwitchScriptDownloadHint": {
+    "placeholders": {
+      "script": {
+        "type": "String"
+      }
+    }
+  },
+  "quranTranslationPackMissingHint": "Download the full translation pack in Offline Data Packs for Surahs 2–77.",
+
+  "libraryOfflineArchiveBadge": "Offline Archive",
+  "librarySearchHint": "Search Hadith, Adhkar, or 99 Names...",
+  "libraryQuickCategories": "Quick Categories",
+  "libraryHadithCollectionsTitle": "The 9 Hadith Books",
+  "libraryHadithCollectionsArabicSubtitle": "الكتب التسعة",
+  "libraryDownloadedStatus": "Downloaded",
+  "libraryDownloadWithSize": "Download • {size}",
+  "@libraryDownloadWithSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "librarySearchResultsTitle": "Search Results",
+  "librarySearchEmpty": "No matching Hadith, Adhkar, or Names found.",
+  "librarySearchHadithSection": "Hadith",
+  "librarySearchAdhkarSection": "Adhkar",
+  "librarySearchNamesSection": "99 Names of Allah",
+  "libraryOpenPackManager": "Pack Manager",
+  "libraryAdhkarCountBadge": "{count} sets",
+  "@libraryAdhkarCountBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryNamesCountBadge": "99",
+  "libraryHistoryErasBadge": "{count} eras",
+  "@libraryHistoryErasBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryBookmarksTitle": "Bookmarks",
+
+  "hadithChaptersCount": "{count} chapters",
+  "@hadithChaptersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hadithItemsCount": "{count} hadiths",
+  "@hadithItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hadithSearchChaptersHint": "Search chapters...",
+  "hadithPackNotInstalledTitle": "Collection not downloaded",
+  "hadithPackNotInstalledBody": "Download this book from Offline Data Packs to read and search all chapters offline with zero network usage.",
+  "hadithDownloadPackAction": "Download from Pack Manager",
+  "hadithLanguageArabic": "AR",
+  "hadithLanguageEnglish": "EN",
+  "hadithLanguageFrench": "FR",
+  "hadithVerifiedFrenchUnavailable": "Arabic / English text — verified French translation not available",
+  "hadithNumberLabel": "#{number}",
+  "@hadithNumberLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "hadithCopiedSnackbar": "Hadith copied with citation",
+  "hadithBookmarkedSnackbar": "Hadith bookmarked",
+  "hadithBookmarkRemovedSnackbar": "Hadith bookmark removed",
+  "hadithChapterLabel": "Chapter {number}",
+  "@hadithChapterLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "hadithAllChapters": "Chapters",
+  "hadithNoHadithsFound": "No hadiths found in this chapter.",
+  "hadithTranslationLabel": "Translation",
+
+  "adhkarProgressLabel": "{completed}/{total}",
+  "@adhkarProgressLabel": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "adhkarResetCategory": "Reset",
+  "adhkarResetConfirm": "Reset counters for this category?",
+  "adhkarTapToCount": "Tap to count",
+  "adhkarCompletedBadge": "Completed",
+  "adhkarRemindersTitle": "Daily Reminders",
+  "adhkarMorningReminderLabel": "Morning Adhkar",
+  "adhkarEveningReminderLabel": "Evening Adhkar",
+  "adhkarReminderUpdatedSnackbar": "Reminder updated",
+  "adhkarSourceLabel": "Source",
+  "adhkarTransliterationLabel": "Transliteration",
+  "adhkarCategoryComplete": "All adhkar completed today",
+
+  "namesSearchHint": "Search by name, number, or meaning...",
+  "namesBrowseMode": "Browse",
+  "namesFlashcardMode": "Flashcards",
+  "namesTapToReveal": "Tap card to reveal",
+  "namesPrevious": "Previous",
+  "namesNext": "Next",
+  "namesShuffle": "Shuffle",
+  "namesReflectionLabel": "Reflection",
+  "namesProgressCounter": "{current} / {total}",
+  "@namesProgressCounter": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+
+  "historyTimelineSubtitle": "Eight foundational eras from Seerah to Maghreb scholarship",
+  "historyKeyMilestones": "Key Milestones",
+  "historyExpandEra": "Show milestones",
+  "historyCollapseEra": "Hide milestones"
 }

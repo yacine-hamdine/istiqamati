@@ -556,4 +556,354 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routineWhiteDaysFast => 'White Days Fast';
+
+  @override
+  String get quranSurahsOfflineCount => '114 Surahs • Offline';
+
+  @override
+  String get quranSearchHint => 'Search Surah, Ayah, or keyword...';
+
+  @override
+  String get quranTabSurah => 'Surah';
+
+  @override
+  String get quranTabJuz => 'Juz / Hizb';
+
+  @override
+  String get quranTabBookmarks => 'Bookmarks';
+
+  @override
+  String get quranContinueReading => 'Continue Reading';
+
+  @override
+  String quranAyahCount(int count) {
+    return '$count Ayat';
+  }
+
+  @override
+  String get quranMakki => 'Makki';
+
+  @override
+  String get quranMadani => 'Madani';
+
+  @override
+  String quranJuzLabel(int juz) {
+    return 'Juz $juz';
+  }
+
+  @override
+  String quranHizbRange(int start, int end) {
+    return 'Hizb $start–$end';
+  }
+
+  @override
+  String quranPageLabel(int page) {
+    return 'Page $page';
+  }
+
+  @override
+  String get quranNoBookmarks => 'No Quran bookmarks yet';
+
+  @override
+  String get quranNoBookmarksHint =>
+      'Tap the bookmark icon next to any ayah to save it here.';
+
+  @override
+  String get quranSearchSurahsSection => 'Surahs';
+
+  @override
+  String get quranSearchAyahsSection => 'Ayahs & Translations';
+
+  @override
+  String get quranSearchNoResults => 'No matching surahs or ayahs found.';
+
+  @override
+  String get quranStarterIncludedBadge =>
+      'Starter included (Al-Fatiha & Juz Amma)';
+
+  @override
+  String get quranReadingSettings => 'Quick Reading Settings';
+
+  @override
+  String get quranMushafScript => 'Mushaf Script (Riwayah)';
+
+  @override
+  String get quranReadingMode => 'Reading Mode';
+
+  @override
+  String get quranModeVerseByVerse => 'Verse-by-Verse';
+
+  @override
+  String get quranModeMushaf => 'Mushaf Page';
+
+  @override
+  String get quranArabicFontSize => 'Arabic Font Size';
+
+  @override
+  String get quranTranslation => 'Translation';
+
+  @override
+  String get quranTranslationNone => 'None';
+
+  @override
+  String get quranTranslationFr => 'FR';
+
+  @override
+  String get quranTranslationEn => 'EN';
+
+  @override
+  String get quranTranslationBoth => 'Both';
+
+  @override
+  String get quranKeepScreenAwake => 'Keep Screen Awake';
+
+  @override
+  String get quranKeepScreenAwakeHint =>
+      'Prevent screen from dimming while reading';
+
+  @override
+  String get quranJumpToAyah => 'Jump to Ayah';
+
+  @override
+  String get quranPreviousSurah => 'Previous Surah';
+
+  @override
+  String get quranNextSurah => 'Next Surah';
+
+  @override
+  String get quranCopiedAyah => 'Ayah copied';
+
+  @override
+  String get quranAddNote => 'Add note';
+
+  @override
+  String get quranEditNote => 'Edit note';
+
+  @override
+  String get quranNoteHint => 'Write a reflection or note...';
+
+  @override
+  String get quranNoteSaved => 'Note saved';
+
+  @override
+  String get quranPackRequiredTitle => 'Download Full Mushaf Pack';
+
+  @override
+  String quranPackRequiredBody(String script) {
+    return 'Al-Fatiha and Juz Amma are built in. Download the full $script pack from Offline Data Packs to read all 114 surahs offline.';
+  }
+
+  @override
+  String get quranOpenPackManager => 'Open Pack Manager';
+
+  @override
+  String quranSwitchScriptDownloadHint(String script) {
+    return 'Full $script pack not downloaded yet. Starter chapters are available offline.';
+  }
+
+  @override
+  String get quranTranslationPackMissingHint =>
+      'Download the full translation pack in Offline Data Packs for Surahs 2–77.';
+
+  @override
+  String get libraryOfflineArchiveBadge => 'Offline Archive';
+
+  @override
+  String get librarySearchHint => 'Search Hadith, Adhkar, or 99 Names...';
+
+  @override
+  String get libraryQuickCategories => 'Quick Categories';
+
+  @override
+  String get libraryHadithCollectionsTitle => 'The 9 Hadith Books';
+
+  @override
+  String get libraryHadithCollectionsArabicSubtitle => 'الكتب التسعة';
+
+  @override
+  String get libraryDownloadedStatus => 'Downloaded';
+
+  @override
+  String libraryDownloadWithSize(String size) {
+    return 'Download • $size';
+  }
+
+  @override
+  String get librarySearchResultsTitle => 'Search Results';
+
+  @override
+  String get librarySearchEmpty =>
+      'No matching Hadith, Adhkar, or Names found.';
+
+  @override
+  String get librarySearchHadithSection => 'Hadith';
+
+  @override
+  String get librarySearchAdhkarSection => 'Adhkar';
+
+  @override
+  String get librarySearchNamesSection => '99 Names of Allah';
+
+  @override
+  String get libraryOpenPackManager => 'Pack Manager';
+
+  @override
+  String libraryAdhkarCountBadge(int count) {
+    return '$count sets';
+  }
+
+  @override
+  String get libraryNamesCountBadge => '99';
+
+  @override
+  String libraryHistoryErasBadge(int count) {
+    return '$count eras';
+  }
+
+  @override
+  String get libraryBookmarksTitle => 'Bookmarks';
+
+  @override
+  String hadithChaptersCount(int count) {
+    return '$count chapters';
+  }
+
+  @override
+  String hadithItemsCount(int count) {
+    return '$count hadiths';
+  }
+
+  @override
+  String get hadithSearchChaptersHint => 'Search chapters...';
+
+  @override
+  String get hadithPackNotInstalledTitle => 'Collection not downloaded';
+
+  @override
+  String get hadithPackNotInstalledBody =>
+      'Download this book from Offline Data Packs to read and search all chapters offline with zero network usage.';
+
+  @override
+  String get hadithDownloadPackAction => 'Download from Pack Manager';
+
+  @override
+  String get hadithLanguageArabic => 'AR';
+
+  @override
+  String get hadithLanguageEnglish => 'EN';
+
+  @override
+  String get hadithLanguageFrench => 'FR';
+
+  @override
+  String get hadithVerifiedFrenchUnavailable =>
+      'Arabic / English text — verified French translation not available';
+
+  @override
+  String hadithNumberLabel(String number) {
+    return '#$number';
+  }
+
+  @override
+  String get hadithCopiedSnackbar => 'Hadith copied with citation';
+
+  @override
+  String get hadithBookmarkedSnackbar => 'Hadith bookmarked';
+
+  @override
+  String get hadithBookmarkRemovedSnackbar => 'Hadith bookmark removed';
+
+  @override
+  String hadithChapterLabel(String number) {
+    return 'Chapter $number';
+  }
+
+  @override
+  String get hadithAllChapters => 'Chapters';
+
+  @override
+  String get hadithNoHadithsFound => 'No hadiths found in this chapter.';
+
+  @override
+  String get hadithTranslationLabel => 'Translation';
+
+  @override
+  String adhkarProgressLabel(int completed, int total) {
+    return '$completed/$total';
+  }
+
+  @override
+  String get adhkarResetCategory => 'Reset';
+
+  @override
+  String get adhkarResetConfirm => 'Reset counters for this category?';
+
+  @override
+  String get adhkarTapToCount => 'Tap to count';
+
+  @override
+  String get adhkarCompletedBadge => 'Completed';
+
+  @override
+  String get adhkarRemindersTitle => 'Daily Reminders';
+
+  @override
+  String get adhkarMorningReminderLabel => 'Morning Adhkar';
+
+  @override
+  String get adhkarEveningReminderLabel => 'Evening Adhkar';
+
+  @override
+  String get adhkarReminderUpdatedSnackbar => 'Reminder updated';
+
+  @override
+  String get adhkarSourceLabel => 'Source';
+
+  @override
+  String get adhkarTransliterationLabel => 'Transliteration';
+
+  @override
+  String get adhkarCategoryComplete => 'All adhkar completed today';
+
+  @override
+  String get namesSearchHint => 'Search by name, number, or meaning...';
+
+  @override
+  String get namesBrowseMode => 'Browse';
+
+  @override
+  String get namesFlashcardMode => 'Flashcards';
+
+  @override
+  String get namesTapToReveal => 'Tap card to reveal';
+
+  @override
+  String get namesPrevious => 'Previous';
+
+  @override
+  String get namesNext => 'Next';
+
+  @override
+  String get namesShuffle => 'Shuffle';
+
+  @override
+  String get namesReflectionLabel => 'Reflection';
+
+  @override
+  String namesProgressCounter(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get historyTimelineSubtitle =>
+      'Eight foundational eras from Seerah to Maghreb scholarship';
+
+  @override
+  String get historyKeyMilestones => 'Key Milestones';
+
+  @override
+  String get historyExpandEra => 'Show milestones';
+
+  @override
+  String get historyCollapseEra => 'Hide milestones';
 }

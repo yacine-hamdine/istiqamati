@@ -111,6 +111,27 @@ class HadithSearchResult {
   }
 }
 
+/// Summary row for a single chapter inside an installed Hadith SQLite pack.
+class HadithChapterSummary {
+  const HadithChapterSummary({
+    required this.chapterNumber,
+    required this.chapterTitle,
+    required this.hadithCount,
+  });
+
+  final String chapterNumber;
+  final String chapterTitle;
+  final int hadithCount;
+
+  factory HadithChapterSummary.fromRow(Map<String, Object?> row) {
+    return HadithChapterSummary(
+      chapterNumber: (row['chapter_number'] ?? '').toString(),
+      chapterTitle: (row['chapter_title'] ?? '').toString(),
+      hadithCount: (row['hadith_count'] as num?)?.toInt() ?? 0,
+    );
+  }
+}
+
 /// Top-level isolate setup configuring an external pack connection strictly
 /// read-only. Must remain top-level so it can be sent to Drift's background
 /// isolate.
@@ -333,6 +354,80 @@ class PackSqliteReader {
       <Object?>[chapterNumber, limit, offset],
     );
     return rows.map(HadithSearchResult.fromRow).toList(growable: false);
+  }
+
+  /// Returns the distinct chapters present in an installed Hadith SQLite pack,
+  /// ordered numerically when `chapter_number` is numeric.
+  Future<List<HadithChapterSummary>> getHadithChapters(
+    String packFilePath,
+  ) async {
+    final executor = await openPack(packFilePath);
+    final rows = await executor.runSelect(
+      '''
+      SELECT
+        chapter_number,
+        MAX(chapter_title) AS chapter_title,
+        COUNT(*) AS hadith_count
+      FROM hadiths
+      GROUP BY chapter_number
+      ORDER BY CAST(chapter_number AS INTEGER), chapter_number;
+      ''',
+      const <Object?>[],
+    );
+    return rows.map(HadithChapterSummary.fromRow).toList(growable: false);
+  }
+
+  /// Fetches Hadiths matching the provided `hadith_number` values in safe
+  /// batches, keyed by `hadith_number`, so Arabic texts can be paired with
+  /// verified EN/FR packs.
+  Future<Map<String, HadithSearchResult>> getHadithsByNumbers(
+    String packFilePath,
+    List<String> hadithNumbers,
+  ) async {
+    if (hadithNumbers.isEmpty) {
+      return const <String, HadithSearchResult>{};
+    }
+    final uniqueNumbers = hadithNumbers
+        .where((n) => n.isNotEmpty)
+        .toSet()
+        .toList(growable: false);
+    if (uniqueNumbers.isEmpty) {
+      return const <String, HadithSearchResult>{};
+    }
+
+    final executor = await openPack(packFilePath);
+    final result = <String, HadithSearchResult>{};
+    const chunkSize = 200;
+
+    for (var i = 0; i < uniqueNumbers.length; i += chunkSize) {
+      final end = (i + chunkSize < uniqueNumbers.length)
+          ? i + chunkSize
+          : uniqueNumbers.length;
+      final chunk = uniqueNumbers.sublist(i, end);
+      final placeholders = List<String>.filled(chunk.length, '?').join(', ');
+      final rows = await executor.runSelect(
+        '''
+        SELECT
+          id,
+          book_key,
+          hadith_number,
+          chapter_number,
+          chapter_title,
+          text,
+          grade
+        FROM hadiths
+        WHERE hadith_number IN ($placeholders);
+        ''',
+        chunk.cast<Object?>(),
+      );
+      for (final row in rows) {
+        final item = HadithSearchResult.fromRow(row);
+        if (item.hadithNumber.isNotEmpty) {
+          result.putIfAbsent(item.hadithNumber, () => item);
+        }
+      }
+    }
+    return result;
   }
 
   /// Closes a cached pack connection (must be called before replacing or

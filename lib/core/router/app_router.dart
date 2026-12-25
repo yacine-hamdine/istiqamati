@@ -6,14 +6,17 @@ import 'package:istiqamati/core/router/app_navigation_shell.dart';
 import 'package:istiqamati/features/adhkar/presentation/adhkar_screen.dart';
 import 'package:istiqamati/features/backup/presentation/backup_screen.dart';
 import 'package:istiqamati/features/calendar/presentation/calendar_screen.dart';
-import 'package:istiqamati/features/hadith/presentation/library_screen.dart';
+import 'package:istiqamati/features/hadith/presentation/hadith_book_screen.dart';
+import 'package:istiqamati/features/hadith/presentation/hadith_chapter_screen.dart';
 import 'package:istiqamati/features/home/presentation/home_screen.dart';
 import 'package:istiqamati/features/knowledge/presentation/islamic_history_screen.dart';
 import 'package:istiqamati/features/knowledge/presentation/names_of_allah_screen.dart';
+import 'package:istiqamati/features/library/presentation/library_screen.dart';
 import 'package:istiqamati/features/packs/presentation/pack_manager_screen.dart';
 import 'package:istiqamati/features/qibla_map/presentation/nearby_map_screen.dart';
 import 'package:istiqamati/features/qibla_map/presentation/qibla_screen.dart';
 import 'package:istiqamati/features/qibla_map/presentation/tools_screen.dart';
+import 'package:istiqamati/features/quran/presentation/quran_reader_screen.dart';
 import 'package:istiqamati/features/quran/presentation/quran_screen.dart';
 import 'package:istiqamati/features/routines/presentation/routines_screen.dart';
 import 'package:istiqamati/features/settings/presentation/settings_screen.dart';
@@ -28,12 +31,41 @@ abstract final class AppRoutes {
   static const String support = '/home/settings/support';
 
   static const String quran = '/quran';
+  static const String quranReader = '/quran/read/:surah';
+
+  static String quranReaderPath(
+    int surah, {
+    int? ayah,
+    String? script,
+  }) {
+    final params = <String, String>{};
+    if (ayah != null) params['ayah'] = '$ayah';
+    if (script != null) params['script'] = script;
+    final query = params.isEmpty
+        ? ''
+        : '?${params.entries.map((e) => '${e.key}=${Uri.encodeQueryComponent(e.value)}').join('&')}';
+    return '/quran/read/$surah$query';
+  }
   static const String routines = '/routines';
 
   static const String library = '/library';
   static const String adhkar = '/library/adhkar';
   static const String namesOfAllah = '/library/names';
   static const String history = '/library/history';
+
+  static String hadithBook(String bookKey) => '/library/hadith/$bookKey';
+
+  static String hadithChapter(
+    String bookKey,
+    String chapterNumber, {
+    String? title,
+  }) {
+    final encodedChapter = Uri.encodeComponent(chapterNumber);
+    if (title != null && title.trim().isNotEmpty) {
+      return '/library/hadith/$bookKey/chapter/$encodedChapter?title=${Uri.encodeQueryComponent(title)}';
+    }
+    return '/library/hadith/$bookKey/chapter/$encodedChapter';
+  }
 
   static const String tools = '/tools';
   static const String qibla = '/tools/qibla';
@@ -107,13 +139,33 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
             ],
           ),
 
-          // Tab 1: Quran
+          // Tab 1: Quran + full-screen Reader route
           StatefulShellBranch(
             navigatorKey: quranNavigatorKey,
             routes: <RouteBase>[
               GoRoute(
                 path: AppRoutes.quran,
                 builder: (context, state) => const QuranScreen(),
+                routes: <RouteBase>[
+                  GoRoute(
+                    path: 'read/:surah',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) {
+                      final surah =
+                          int.tryParse(state.pathParameters['surah'] ?? '1') ??
+                          1;
+                      final ayah = int.tryParse(
+                        state.uri.queryParameters['ayah'] ?? '',
+                      );
+                      final script = state.uri.queryParameters['script'];
+                      return QuranReaderScreen(
+                        surahNumber: surah.clamp(1, 114),
+                        initialAyah: ayah,
+                        initialScript: script,
+                      );
+                    },
+                  ),
+                ],
               ),
             ],
           ),
@@ -139,7 +191,9 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
                 routes: <RouteBase>[
                   GoRoute(
                     path: 'adhkar',
-                    builder: (context, state) => const AdhkarScreen(),
+                    builder: (context, state) => AdhkarScreen(
+                      initialCategoryId: state.uri.queryParameters['category'],
+                    ),
                   ),
                   GoRoute(
                     path: 'names',
@@ -148,6 +202,24 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'history',
                     builder: (context, state) => const IslamicHistoryScreen(),
+                  ),
+                  GoRoute(
+                    path: 'hadith/:bookKey',
+                    builder: (context, state) => HadithBookScreen(
+                      bookKey: state.pathParameters['bookKey'] ?? '',
+                    ),
+                    routes: <RouteBase>[
+                      GoRoute(
+                        path: 'chapter/:chapterNumber',
+                        builder: (context, state) => HadithChapterScreen(
+                          bookKey: state.pathParameters['bookKey'] ?? '',
+                          chapterNumber: Uri.decodeComponent(
+                            state.pathParameters['chapterNumber'] ?? '1',
+                          ),
+                          chapterTitle: state.uri.queryParameters['title'],
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

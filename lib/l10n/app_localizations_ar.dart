@@ -553,4 +553,352 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get routineWhiteDaysFast => 'صيام الأيام البيض';
+
+  @override
+  String get quranSurahsOfflineCount => '١١٤ سورة • دون اتصال';
+
+  @override
+  String get quranSearchHint => 'ابحث عن سورة أو آية أو كلمة...';
+
+  @override
+  String get quranTabSurah => 'السور';
+
+  @override
+  String get quranTabJuz => 'الأجزاء / الأحزاب';
+
+  @override
+  String get quranTabBookmarks => 'المحفوظات';
+
+  @override
+  String get quranContinueReading => 'متابعة القراءة';
+
+  @override
+  String quranAyahCount(int count) {
+    return '$count آية';
+  }
+
+  @override
+  String get quranMakki => 'مكية';
+
+  @override
+  String get quranMadani => 'مدنية';
+
+  @override
+  String quranJuzLabel(int juz) {
+    return 'الجزء $juz';
+  }
+
+  @override
+  String quranHizbRange(int start, int end) {
+    return 'الحزب $start–$end';
+  }
+
+  @override
+  String quranPageLabel(int page) {
+    return 'صفحة $page';
+  }
+
+  @override
+  String get quranNoBookmarks => 'لا توجد آيات محفوظة بعد';
+
+  @override
+  String get quranNoBookmarksHint =>
+      'اضغط على أيقونة الحفظ بجانب أي آية لإضافتها هنا.';
+
+  @override
+  String get quranSearchSurahsSection => 'السور';
+
+  @override
+  String get quranSearchAyahsSection => 'الآيات والترجمات';
+
+  @override
+  String get quranSearchNoResults => 'لم يتم العثور على سور أو آيات مطابقة.';
+
+  @override
+  String get quranStarterIncludedBadge => 'مدمج (الفاتحة وجزء عمّ)';
+
+  @override
+  String get quranReadingSettings => 'إعدادات القراءة السريعة';
+
+  @override
+  String get quranMushafScript => 'رواية المصحف';
+
+  @override
+  String get quranReadingMode => 'وضع القراءة';
+
+  @override
+  String get quranModeVerseByVerse => 'آية بآية';
+
+  @override
+  String get quranModeMushaf => 'صفحة المصحف';
+
+  @override
+  String get quranArabicFontSize => 'حجم الخط العربي';
+
+  @override
+  String get quranTranslation => 'الترجمة';
+
+  @override
+  String get quranTranslationNone => 'بدون';
+
+  @override
+  String get quranTranslationFr => 'FR';
+
+  @override
+  String get quranTranslationEn => 'EN';
+
+  @override
+  String get quranTranslationBoth => 'كلاهما';
+
+  @override
+  String get quranKeepScreenAwake => 'إبقاء الشاشة مضاءة';
+
+  @override
+  String get quranKeepScreenAwakeHint => 'منع انطفاء الشاشة أثناء القراءة';
+
+  @override
+  String get quranJumpToAyah => 'الانتقال إلى آية';
+
+  @override
+  String get quranPreviousSurah => 'السورة السابقة';
+
+  @override
+  String get quranNextSurah => 'السورة التالية';
+
+  @override
+  String get quranCopiedAyah => 'تم نسخ الآية';
+
+  @override
+  String get quranAddNote => 'إضافة ملاحظة';
+
+  @override
+  String get quranEditNote => 'تعديل الملاحظة';
+
+  @override
+  String get quranNoteHint => 'اكتب تدبراً أو ملاحظة...';
+
+  @override
+  String get quranNoteSaved => 'تم حفظ الملاحظة';
+
+  @override
+  String get quranPackRequiredTitle => 'تحميل المصحف الكامل';
+
+  @override
+  String quranPackRequiredBody(String script) {
+    return 'سورة الفاتحة وجزء عمّ متاحان مسبقاً. حمّل حزمة $script الكاملة لقراءة جميع السور الـ 114 دون اتصال.';
+  }
+
+  @override
+  String get quranOpenPackManager => 'فتح إدارة الحزم';
+
+  @override
+  String quranSwitchScriptDownloadHint(String script) {
+    return 'لم يتم تحميل حزمة $script الكاملة بعد. السور المدمجة متاحة دون اتصال.';
+  }
+
+  @override
+  String get quranTranslationPackMissingHint =>
+      'حمّل حزمة الترجمة الكاملة من إدارة الحزم للسور من 2 إلى 77.';
+
+  @override
+  String get libraryOfflineArchiveBadge => 'أرشيف محلي';
+
+  @override
+  String get librarySearchHint => 'ابحث في الحديث والأذكار والأسماء الحسنى...';
+
+  @override
+  String get libraryQuickCategories => 'أقسام سريعة';
+
+  @override
+  String get libraryHadithCollectionsTitle => 'الكتب التسعة في الحديث';
+
+  @override
+  String get libraryHadithCollectionsArabicSubtitle => 'الكتب التسعة';
+
+  @override
+  String get libraryDownloadedStatus => 'مثبّت';
+
+  @override
+  String libraryDownloadWithSize(String size) {
+    return 'تحميل • $size';
+  }
+
+  @override
+  String get librarySearchResultsTitle => 'نتائج البحث';
+
+  @override
+  String get librarySearchEmpty =>
+      'لم يتم العثور على أحاديث أو أذكار أو أسماء مطابقة.';
+
+  @override
+  String get librarySearchHadithSection => 'الحديث النبوي';
+
+  @override
+  String get librarySearchAdhkarSection => 'الأذكار';
+
+  @override
+  String get librarySearchNamesSection => 'أسماء الله الحسنى';
+
+  @override
+  String get libraryOpenPackManager => 'إدارة الحزم';
+
+  @override
+  String libraryAdhkarCountBadge(int count) {
+    return '$count أقسام';
+  }
+
+  @override
+  String get libraryNamesCountBadge => '99';
+
+  @override
+  String libraryHistoryErasBadge(int count) {
+    return '$count حقب';
+  }
+
+  @override
+  String get libraryBookmarksTitle => 'المحفوظات';
+
+  @override
+  String hadithChaptersCount(int count) {
+    return '$count كتاباً';
+  }
+
+  @override
+  String hadithItemsCount(int count) {
+    return '$count حديثاً';
+  }
+
+  @override
+  String get hadithSearchChaptersHint => 'ابحث في الكتب والأبواب...';
+
+  @override
+  String get hadithPackNotInstalledTitle => 'الكتاب غير محمّل بعد';
+
+  @override
+  String get hadithPackNotInstalledBody =>
+      'حمّل هذا الكتاب من إدارة الحزم المحلية لقراءة جميع الأبواب والبحث فيها دون إنترنت.';
+
+  @override
+  String get hadithDownloadPackAction => 'التحميل من إدارة الحزم';
+
+  @override
+  String get hadithLanguageArabic => 'عربي';
+
+  @override
+  String get hadithLanguageEnglish => 'EN';
+
+  @override
+  String get hadithLanguageFrench => 'FR';
+
+  @override
+  String get hadithVerifiedFrenchUnavailable =>
+      'النص بالعربية / الإنجليزية — لا تتوفر ترجمة فرنسية موثّقة';
+
+  @override
+  String hadithNumberLabel(String number) {
+    return 'رقم $number';
+  }
+
+  @override
+  String get hadithCopiedSnackbar => 'تم نسخ الحديث مع المصدر';
+
+  @override
+  String get hadithBookmarkedSnackbar => 'تم حفظ الحديث في المفضلة';
+
+  @override
+  String get hadithBookmarkRemovedSnackbar => 'تمت إزالة الحديث من المفضلة';
+
+  @override
+  String hadithChapterLabel(String number) {
+    return 'الباب $number';
+  }
+
+  @override
+  String get hadithAllChapters => 'الأبواب';
+
+  @override
+  String get hadithNoHadithsFound => 'لا توجد أحاديث في هذا الباب.';
+
+  @override
+  String get hadithTranslationLabel => 'الترجمة';
+
+  @override
+  String adhkarProgressLabel(int completed, int total) {
+    return '$completed/$total';
+  }
+
+  @override
+  String get adhkarResetCategory => 'إعادة';
+
+  @override
+  String get adhkarResetConfirm => 'هل تريد تصفير عدادات هذا القسم؟';
+
+  @override
+  String get adhkarTapToCount => 'اضغط للتسبيح';
+
+  @override
+  String get adhkarCompletedBadge => 'مكتمل';
+
+  @override
+  String get adhkarRemindersTitle => 'التنبيهات اليومية';
+
+  @override
+  String get adhkarMorningReminderLabel => 'أذكار الصباح';
+
+  @override
+  String get adhkarEveningReminderLabel => 'أذكار المساء';
+
+  @override
+  String get adhkarReminderUpdatedSnackbar => 'تم تحديث التنبيه';
+
+  @override
+  String get adhkarSourceLabel => 'المصدر';
+
+  @override
+  String get adhkarTransliterationLabel => 'النطق الصوتي';
+
+  @override
+  String get adhkarCategoryComplete => 'تم إتمام جميع أذكار هذا القسم اليوم';
+
+  @override
+  String get namesSearchHint => 'ابحث بالاسم أو الرقم أو المعنى...';
+
+  @override
+  String get namesBrowseMode => 'تصفح';
+
+  @override
+  String get namesFlashcardMode => 'بطاقات';
+
+  @override
+  String get namesTapToReveal => 'اضغط لإظهار المعنى';
+
+  @override
+  String get namesPrevious => 'السابق';
+
+  @override
+  String get namesNext => 'التالي';
+
+  @override
+  String get namesShuffle => 'ترتيب عشوائي';
+
+  @override
+  String get namesReflectionLabel => 'تأمل ومعنى';
+
+  @override
+  String namesProgressCounter(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get historyTimelineSubtitle =>
+      'ثماني حقب تأسيسية من السيرة النبوية إلى تراث المغرب الإسلامي';
+
+  @override
+  String get historyKeyMilestones => 'أبرز المحطات';
+
+  @override
+  String get historyExpandEra => 'عرض المحطات';
+
+  @override
+  String get historyCollapseEra => 'إخفاء المحطات';
 }

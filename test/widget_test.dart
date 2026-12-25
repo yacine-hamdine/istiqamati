@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:istiqamati/core/database/app_database.dart';
 import 'package:istiqamati/core/providers/app_preferences_provider.dart';
 import 'package:istiqamati/core/theme/app_theme.dart';
+import 'package:istiqamati/features/hadith/presentation/hadith_providers.dart';
 import 'package:istiqamati/features/home/presentation/home_dashboard_providers.dart';
 import 'package:istiqamati/features/home/presentation/home_screen.dart';
 import 'package:istiqamati/features/prayer/domain/prayer_models.dart';
@@ -96,6 +97,11 @@ void main() {
           ),
           homeIstiqamaControllerProvider.overrideWith(
             _FakeHomeIstiqamaController.new,
+          ),
+          installedHadithPacksProvider.overrideWith(
+            (ref) => Stream<List<InstalledPackRow>>.value(
+              const <InstalledPackRow>[],
+            ),
           ),
           isReflectionBookmarkedProvider.overrideWith(
             (ref, refKey) => Stream<bool>.value(false),

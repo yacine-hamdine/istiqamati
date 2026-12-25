@@ -1,0 +1,496 @@
+{
+  "categories": [
+    {
+      "id": "morning",
+      "title_en": "Morning Adhkar",
+      "title_fr": "Adhkar du matin",
+      "title_ar": "أذكار الصباح",
+      "subtitle_en": "Between Fajr and sunrise",
+      "subtitle_fr": "Entre le Fajr et le lever du soleil",
+      "subtitle_ar": "ما بين الفجر وطلوع الشمس",
+      "icon": "wb_sunny_outlined",
+      "items": [
+        {
+          "id": "morning_1",
+          "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+          "transliteration": "Allahu la ilaha illa Huwal-Hayyul-Qayyum. La ta'khudhuhu sinatun wa la nawm. Lahu ma fis-samawati wa ma fil-ard. Man dhal-ladhi yashfa'u 'indahu illa bi-idhnih. Ya'lamu ma bayna aydihim wa ma khalfahum wa la yuhituna bi-shay'in min 'ilmihi illa bi-ma sha'. Wasi'a kursiyyuhus-samawati wal-ard, wa la ya'uduhu hifdhuhuma, wa Huwal-'Aliyyul-'Adhim.",
+          "translation_en": "Allah — there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.",
+          "translation_fr": "Allah ! Point de divinité à part Lui, le Vivant, Celui qui subsiste par Lui-même. Ni somnolence ni sommeil ne Le saisissent. À Lui appartient tout ce qui est dans les cieux et sur la terre. Qui peut intercéder auprès de Lui sans Sa permission ? Il connaît leur passé et leur futur. Et de Sa science, ils n'embrassent que ce qu'Il veut. Son Kursi déborde les cieux et la terre, dont la garde ne Lui coûte aucune peine. Et Il est le Très Haut, le Très Grand.",
+          "count": 1,
+          "source_en": "Quran 2:255 (Al-Hakim)",
+          "source_fr": "Coran 2:255 (Al-Hakim)",
+          "source_ar": "سورة البقرة ٢٥٥ (الحاكم)"
+        },
+        {
+          "id": "morning_2",
+          "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+          "transliteration": "Bismillahir-Rahmanir-Rahim. Qul Huwallahu Ahad. Allahus-Samad. Lam yalid wa lam yulad. Wa lam yakun lahu kufuwan ahad.",
+          "translation_en": "Say: He is Allah, the One. Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.",
+          "translation_fr": "Dis : Il est Allah, Unique. Allah, Le Seul à être imploré pour ce que nous désirons. Il n'a jamais engendré, n'a pas été engendré non plus. Et nul n'est égal à Lui.",
+          "count": 3,
+          "source_en": "Surah Al-Ikhlas (Abu Dawud, Tirmidhi)",
+          "source_fr": "Sourate Al-Ikhlas (Abou Dawoud, Tirmidhi)",
+          "source_ar": "سورة الإخلاص (أبو داود والترمذي)"
+        },
+        {
+          "id": "morning_3",
+          "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+          "transliteration": "Qul a'udhu bi-Rabbil-falaq. Min sharri ma khalaq. Wa min sharri ghasiqin idha waqab. Wa min sharrin-naffathati fil-'uqad. Wa min sharri hasidin idha hasad.",
+          "translation_en": "Say: I seek refuge in the Lord of daybreak, from the evil of that which He created, and from the evil of darkness when it settles, and from the evil of the blowers in knots, and from the evil of an envier when he envies.",
+          "translation_fr": "Dis : Je cherche protection auprès du Seigneur de l'aube naissante, contre le mal des êtres qu'Il a créés, contre le mal de l'obscurité quand elle s'approfondit, contre le mal de celles qui soufflent sur les nœuds, et contre le mal de l'envieux quand il envie.",
+          "count": 3,
+          "source_en": "Surah Al-Falaq (Abu Dawud, Tirmidhi)",
+          "source_fr": "Sourate Al-Falaq (Abou Dawoud, Tirmidhi)",
+          "source_ar": "سورة الفلق (أبو داود والترمذي)"
+        },
+        {
+          "id": "morning_4",
+          "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+          "transliteration": "Qul a'udhu bi-Rabbin-nas. Malikin-nas. Ilahin-nas. Min sharril-waswasil-khannas. Alladhi yuwaswisu fi sudurin-nas. Minal-jinnati wan-nas.",
+          "translation_en": "Say: I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind, from the evil of the retreating whisperer who whispers into the breasts of mankind, from among the jinn and mankind.",
+          "translation_fr": "Dis : Je cherche protection auprès du Seigneur des hommes, le Souverain des hommes, Dieu des hommes, contre le mal du mauvais conseiller furtif qui souffle le mal dans les poitrines des hommes, qu'il soit un djinn ou un être humain.",
+          "count": 3,
+          "source_en": "Surah An-Nas (Abu Dawud, Tirmidhi)",
+          "source_fr": "Sourate An-Nas (Abou Dawoud, Tirmidhi)",
+          "source_ar": "سورة الناس (أبو داود والترمذي)"
+        },
+        {
+          "id": "morning_5",
+          "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+          "transliteration": "Allahumma Anta Rabbi la ilaha illa Anta, khalaqtani wa ana 'abduka, wa ana 'ala 'ahdika wa wa'dika mastata'tu. A'udhu bika min sharri ma sana'tu, abu'u laka bi-ni'matika 'alayya, wa abu'u bi-dhanbi, faghfir li fa-innahu la yaghfirudh-dhunuba illa Anta.",
+          "translation_en": "O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant, and I abide by Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me and I acknowledge my sin, so forgive me, for verily none can forgive sins except You.",
+          "translation_fr": "Ô Allah, Tu es mon Seigneur, il n'y a de divinité digne d'adoration que Toi. Tu m'as créé et je suis Ton serviteur, et je me conforme à Ton pacte et à Ta promesse autant que je le peux. Je cherche refuge auprès de Toi contre le mal que j'ai commis. Je reconnais Ton bienfait envers moi et je reconnais mon péché. Pardonne-moi donc, car nul autre que Toi ne pardonne les péchés.",
+          "count": 1,
+          "source_en": "Sayyid al-Istighfar (Sahih al-Bukhari 6306)",
+          "source_fr": "Sayyid al-Istighfar (Sahih al-Bukhari 6306)",
+          "source_ar": "سيد الاستغفار (صحيح البخاري ٦٣٠٦)"
+        },
+        {
+          "id": "morning_6",
+          "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+          "transliteration": "Bismillahil-ladhi la yadurru ma'asmihi shay'un fil-ardi wa la fis-sama'i wa Huwas-Sami'ul-'Alim.",
+          "translation_en": "In the Name of Allah, with whose Name nothing on earth or in heaven can cause harm, and He is the All-Hearing, the All-Knowing.",
+          "translation_fr": "Au nom d'Allah, avec le nom duquel rien sur terre ni dans le ciel ne peut nuire, et Il est l'Audient, l'Omniscient.",
+          "count": 3,
+          "source_en": "Abu Dawud 5088, At-Tirmidhi 3388",
+          "source_fr": "Abou Dawoud 5088, At-Tirmidhi 3388",
+          "source_ar": "أبو داود ٥٠٨٨، الترمذي ٣٣٨٨"
+        },
+        {
+          "id": "morning_7",
+          "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+          "transliteration": "Subhanallahi wa bi-hamdihi.",
+          "translation_en": "Glory be to Allah and praise be to Him.",
+          "translation_fr": "Gloire et pureté à Allah, ainsi que louange.",
+          "count": 100,
+          "source_en": "Sahih Muslim 2692",
+          "source_fr": "Sahih Muslim 2692",
+          "source_ar": "صحيح مسلم ٢٦٩٢"
+        }
+      ]
+    },
+    {
+      "id": "evening",
+      "title_en": "Evening Adhkar",
+      "title_fr": "Adhkar du soir",
+      "title_ar": "أذكار المساء",
+      "subtitle_en": "Between Asr and Maghrib",
+      "subtitle_fr": "Entre l'Asr et le Maghrib",
+      "subtitle_ar": "ما بين العصر والمغرب",
+      "icon": "nights_stay_outlined",
+      "items": [
+        {
+          "id": "evening_1",
+          "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+          "transliteration": "Amsayna wa amsal-mulku lillahi wal-hamdu lillahi, la ilaha illallahu wahdahu la sharika lahu, lahul-mulku wa lahul-hamdu wa Huwa 'ala kulli shay'in Qadir.",
+          "translation_en": "We have reached the evening and at this very time all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah, alone, without partner. To Him belongs all sovereignty and praise, and He is over all things omnipotent.",
+          "translation_fr": "Nous voici au soir et la royauté appartient à Allah. Louange à Allah. Il n'y a de divinité digne d'adoration qu'Allah, Seul, sans associé. À Lui la royauté, à Lui la louange et Il est Omnipotent.",
+          "count": 1,
+          "source_en": "Sahih Muslim 2723",
+          "source_fr": "Sahih Muslim 2723",
+          "source_ar": "صحيح مسلم ٢٧٢٣"
+        },
+        {
+          "id": "evening_2",
+          "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+          "transliteration": "A'udhu bi-kalimatillahit-tammati min sharri ma khalaq.",
+          "translation_en": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
+          "translation_fr": "Je cherche refuge dans les paroles parfaites d'Allah contre le mal de ce qu'Il a créé.",
+          "count": 3,
+          "source_en": "Sahih Muslim 2709",
+          "source_fr": "Sahih Muslim 2709",
+          "source_ar": "صحيح مسلم ٢٧٠٩"
+        },
+        {
+          "id": "evening_3",
+          "arabic": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+          "transliteration": "Hasbiyallahu la ilaha illa Huwa, 'alayhi tawakkaltu wa Huwa Rabbul-'Arshil-'Adhim.",
+          "translation_en": "Allah is sufficient for me; there is no deity except Him. Upon Him I rely, and He is the Lord of the Great Throne.",
+          "translation_fr": "Allah me suffit ; il n'y a de divinité que Lui. En Lui je place ma confiance, et Il est le Seigneur du Trône immense.",
+          "count": 7,
+          "source_en": "Quran 9:129 (Abu Dawud 5081)",
+          "source_fr": "Coran 9:129 (Abou Dawoud 5081)",
+          "source_ar": "سورة التوبة ١٢٩ (أبو داود ٥٠٨١)"
+        },
+        {
+          "id": "evening_4",
+          "arabic": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
+          "transliteration": "Raditu billahi Rabban, wa bil-Islami dinan, wa bi-Muhammadin sallallahu 'alayhi wa sallama nabiyya.",
+          "translation_en": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings be upon him) as my Prophet.",
+          "translation_fr": "Je suis satisfait d'Allah comme Seigneur, de l'Islam comme religion et de Muhammad (paix et salut sur lui) comme Prophète.",
+          "count": 3,
+          "source_en": "Ahmad, Abu Dawud 5072, At-Tirmidhi 3389",
+          "source_fr": "Ahmad, Abou Dawoud 5072, At-Tirmidhi 3389",
+          "source_ar": "أحمد، أبو داود ٥٠٧٢، الترمذي ٣٣٨٩"
+        },
+        {
+          "id": "evening_5",
+          "arabic": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",
+          "transliteration": "Allahumma bika amsayna, wa bika asbahna, wa bika nahya, wa bika namutu, wa ilaykal-masir.",
+          "translation_en": "O Allah, by You we enter the evening and by You we enter the morning; by You we live and by You we die, and to You is the final return.",
+          "translation_fr": "Ô Allah, c'est par Toi que nous entrons dans le soir et par Toi que nous entrons dans le matin ; par Toi nous vivons, par Toi nous mourons et vers Toi est le retour.",
+          "count": 1,
+          "source_en": "At-Tirmidhi 3391",
+          "source_fr": "At-Tirmidhi 3391",
+          "source_ar": "الترمذي ٣٣٩١"
+        },
+        {
+          "id": "evening_6",
+          "arabic": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ",
+          "transliteration": "Allahumma salli wa sallim 'ala nabiyyina Muhammad.",
+          "translation_en": "O Allah, send peace and blessings upon our Prophet Muhammad.",
+          "translation_fr": "Ô Allah, répands Ta grâce et Ta paix sur notre Prophète Muhammad.",
+          "count": 10,
+          "source_en": "At-Tabarani (Sahih al-Jami' 6357)",
+          "source_fr": "At-Tabarani (Sahih al-Jami' 6357)",
+          "source_ar": "الطبراني (صحيح الجامع ٦٣٥٧)"
+        }
+      ]
+    },
+    {
+      "id": "after_prayer",
+      "title_en": "After Prayer",
+      "title_fr": "Après la prière",
+      "title_ar": "أذكار بعد الصلاة",
+      "subtitle_en": "Remembrance following obligatory salah",
+      "subtitle_fr": "Évocations après chaque prière obligatoire",
+      "subtitle_ar": "الأذكار عقب الصلوات المكتوبة",
+      "icon": "auto_awesome_outlined",
+      "items": [
+        {
+          "id": "after_prayer_1",
+          "arabic": "أَسْتَغْفِرُ اللَّهَ",
+          "transliteration": "Astaghfirullah.",
+          "translation_en": "I seek the forgiveness of Allah.",
+          "translation_fr": "Je demande pardon à Allah.",
+          "count": 3,
+          "source_en": "Sahih Muslim 591",
+          "source_fr": "Sahih Muslim 591",
+          "source_ar": "صحيح مسلم ٥٩١"
+        },
+        {
+          "id": "after_prayer_2",
+          "arabic": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+          "transliteration": "Allahumma Antas-Salamu wa minkas-salamu, tabarakta ya Dhal-Jalali wal-Ikram.",
+          "translation_en": "O Allah, You are Peace and from You comes peace. Blessed are You, O Possessor of majesty and honor.",
+          "translation_fr": "Ô Allah, Tu es la Paix et de Toi vient la paix. Béni sois-Tu, ô Détenteur de majesté et de générosité.",
+          "count": 1,
+          "source_en": "Sahih Muslim 591",
+          "source_fr": "Sahih Muslim 591",
+          "source_ar": "صحيح مسلم ٥٩١"
+        },
+        {
+          "id": "after_prayer_3",
+          "arabic": "سُبْحَانَ اللَّهِ",
+          "transliteration": "Subhanallah.",
+          "translation_en": "Glory be to Allah.",
+          "translation_fr": "Gloire et pureté à Allah.",
+          "count": 33,
+          "source_en": "Sahih Muslim 597",
+          "source_fr": "Sahih Muslim 597",
+          "source_ar": "صحيح مسلم ٥٩٧"
+        },
+        {
+          "id": "after_prayer_4",
+          "arabic": "الْحَمْدُ لِلَّهِ",
+          "transliteration": "Alhamdulillah.",
+          "translation_en": "All praise is due to Allah.",
+          "translation_fr": "Louange à Allah.",
+          "count": 33,
+          "source_en": "Sahih Muslim 597",
+          "source_fr": "Sahih Muslim 597",
+          "source_ar": "صحيح مسلم ٥٩٧"
+        },
+        {
+          "id": "after_prayer_5",
+          "arabic": "اللَّهُ أَكْبَرُ",
+          "transliteration": "Allahu Akbar.",
+          "translation_en": "Allah is the Greatest.",
+          "translation_fr": "Allah est le Plus Grand.",
+          "count": 33,
+          "source_en": "Sahih Muslim 597",
+          "source_fr": "Sahih Muslim 597",
+          "source_ar": "صحيح مسلم ٥٩٧"
+        },
+        {
+          "id": "after_prayer_6",
+          "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+          "transliteration": "La ilaha illallahu wahdahu la sharika lahu, lahul-mulku wa lahul-hamdu wa Huwa 'ala kulli shay'in Qadir.",
+          "translation_en": "None has the right to be worshipped except Allah, alone, without partner. To Him belongs all sovereignty and praise, and He is over all things omnipotent.",
+          "translation_fr": "Il n'y a de divinité digne d'adoration qu'Allah, Seul, sans associé. À Lui la royauté, à Lui la louange et Il est Omnipotent.",
+          "count": 1,
+          "source_en": "Sahih Muslim 597",
+          "source_fr": "Sahih Muslim 597",
+          "source_ar": "صحيح مسلم ٥٩٧"
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "title_en": "Before Sleep",
+      "title_fr": "Avant de dormir",
+      "title_ar": "أذكار النوم",
+      "subtitle_en": "Sunnah remembrances for peaceful rest",
+      "subtitle_fr": "Évocations prophétiques pour une nuit sereine",
+      "subtitle_ar": "أذكار النوم لسكينة القلب والحفظ",
+      "icon": "bedtime_outlined",
+      "items": [
+        {
+          "id": "sleep_1",
+          "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+          "transliteration": "Bismika Allahumma amutu wa ahya.",
+          "translation_en": "In Your Name, O Allah, I die and I live.",
+          "translation_fr": "En Ton nom, ô Allah, je meurs et je vis.",
+          "count": 1,
+          "source_en": "Sahih al-Bukhari 6324",
+          "source_fr": "Sahih al-Bukhari 6324",
+          "source_ar": "صحيح البخاري ٦٣٢٤"
+        },
+        {
+          "id": "sleep_2",
+          "arabic": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
+          "transliteration": "Allahumma qini 'adhabaka yawma tab'athu 'ibadaka.",
+          "translation_en": "O Allah, protect me from Your punishment on the Day You resurrect Your servants.",
+          "translation_fr": "Ô Allah, protège-moi de Ton châtiment le Jour où Tu ressusciteras Tes serviteurs.",
+          "count": 3,
+          "source_en": "Abu Dawud 5045, At-Tirmidhi 3398",
+          "source_fr": "Abou Dawoud 5045, At-Tirmidhi 3398",
+          "source_ar": "أبو داود ٥٠٤٥، الترمذي ٣٣٩٨"
+        },
+        {
+          "id": "sleep_3",
+          "arabic": "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ",
+          "transliteration": "Allahumma aslamtu nafsi ilayka, wa fawwadtu amri ilayka, wa wajjahtu wajhi ilayka, wa alja'tu dhahri ilayka, raghbatan wa rahbatan ilayka, la malja'a wa la manja minka illa ilayka.",
+          "translation_en": "O Allah, I submit my soul unto You, entrust my affair unto You, turn my face unto You, and rely upon You in hope and fear of You. There is no refuge nor escape from You except unto You.",
+          "translation_fr": "Ô Allah, je me soumets à Toi, je m'en remets à Toi, je tourne mon visage vers Toi et je m'appuie sur Toi, par espoir et crainte de Toi. Il n'y a ni refuge ni salut loin de Toi si ce n'est auprès de Toi.",
+          "count": 1,
+          "source_en": "Sahih al-Bukhari 6311",
+          "source_fr": "Sahih al-Bukhari 6311",
+          "source_ar": "صحيح البخاري ٦٣١١"
+        },
+        {
+          "id": "sleep_4",
+          "arabic": "سُبْحَانَ اللَّهِ (٣٣) ، الْحَمْدُ لِلَّهِ (٣٣) ، اللَّهُ أَكْبَرُ (٣٤)",
+          "transliteration": "Subhanallah (33), Alhamdulillah (33), Allahu Akbar (34).",
+          "translation_en": "Glory be to Allah (33 times), all praise is due to Allah (33 times), Allah is the Greatest (34 times).",
+          "translation_fr": "Gloire à Allah (33 fois), Louange à Allah (33 fois), Allah est le Plus Grand (34 fois).",
+          "count": 1,
+          "source_en": "Sahih al-Bukhari 6318, Sahih Muslim 2727",
+          "source_fr": "Sahih al-Bukhari 6318, Sahih Muslim 2727",
+          "source_ar": "صحيح البخاري ٦٣١٨، مسلم ٢٧٢٧"
+        }
+      ]
+    },
+    {
+      "id": "waking_up",
+      "title_en": "Waking Up",
+      "title_fr": "Au réveil",
+      "title_ar": "أذكار الاستيقاظ",
+      "subtitle_en": "Beginning the day with gratitude",
+      "subtitle_fr": "Commencer la journée dans la gratitude",
+      "subtitle_ar": "بدء اليوم بحمد الله وشكره",
+      "icon": "alarm_outlined",
+      "items": [
+        {
+          "id": "waking_1",
+          "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+          "transliteration": "Alhamdulillahil-ladhi ahyana ba'da ma amatana wa ilayhin-nushur.",
+          "translation_en": "All praise is for Allah who gave us life after having taken it from us, and unto Him is the resurrection.",
+          "translation_fr": "Louange à Allah qui nous a rendu la vie après nous avoir fait mourir, et vers Lui est la résurrection.",
+          "count": 1,
+          "source_en": "Sahih al-Bukhari 6312",
+          "source_fr": "Sahih al-Bukhari 6312",
+          "source_ar": "صحيح البخاري ٦٣١٢"
+        },
+        {
+          "id": "waking_2",
+          "arabic": "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لِي بِذِكْرِهِ",
+          "transliteration": "Alhamdulillahil-ladhi 'afani fi jasadi, wa radda 'alayya ruhi, wa adhina li bi-dhikrihi.",
+          "translation_en": "All praise is for Allah who restored to me my health, returned my soul to me, and permitted me to remember Him.",
+          "translation_fr": "Louange à Allah qui a préservé mon corps, m'a rendu mon âme et m'a permis de L'évoquer.",
+          "count": 1,
+          "source_en": "At-Tirmidhi 3401",
+          "source_fr": "At-Tirmidhi 3401",
+          "source_ar": "الترمذي ٣٤٠١"
+        },
+        {
+          "id": "waking_3",
+          "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ",
+          "transliteration": "La ilaha illallahu wahdahu la sharika lahu, lahul-mulku wa lahul-hamdu wa Huwa 'ala kulli shay'in Qadir. Subhanallahi, wal-hamdulillahi, wa la ilaha illallahu, wallahu Akbar, wa la hawla wa la quwwata illa billahil-'Aliyyil-'Adhim.",
+          "translation_en": "None has the right to be worshipped except Allah, alone, without partner. To Him belongs all sovereignty and praise, and He is over all things omnipotent. Glory be to Allah, all praise is for Allah, none is worthy of worship except Allah, Allah is the Greatest, and there is no power nor might except by Allah, the Most High, the Most Great.",
+          "translation_fr": "Il n'y a de divinité qu'Allah, Seul, sans associé. À Lui la royauté, à Lui la louange et Il est Omnipotent. Gloire à Allah, louange à Allah, nul n'est digne d'adoration qu'Allah, Allah est le Plus Grand, et il n'y a de force ni de puissance qu'en Allah, le Très Haut, le Très Grand.",
+          "count": 1,
+          "source_en": "Sahih al-Bukhari 1154",
+          "source_fr": "Sahih al-Bukhari 1154",
+          "source_ar": "صحيح البخاري ١١٥٤"
+        }
+      ]
+    },
+    {
+      "id": "mosque",
+      "title_en": "Mosque",
+      "title_fr": "Mosquée",
+      "title_ar": "أذكار المسجد",
+      "subtitle_en": "Walking to, entering, and leaving the masjid",
+      "subtitle_fr": "En entrant et en sortant de la mosquée",
+      "subtitle_ar": "دعاء الذهاب ودخول المسجد والخروج منه",
+      "icon": "mosque_outlined",
+      "items": [
+        {
+          "id": "mosque_1",
+          "arabic": "بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَىٰ رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+          "transliteration": "Bismillahi was-salatu was-salamu 'ala Rasulillahi. Allahummaf-tah li abwaba rahmatika.",
+          "translation_en": "In the Name of Allah, and peace and blessings be upon the Messenger of Allah. O Allah, open for me the gates of Your mercy. (Entering the mosque)",
+          "translation_fr": "Au nom d'Allah, que la prière et la paix soient sur le Messager d'Allah. Ô Allah, ouvre-moi les portes de Ta miséricorde. (En entrant)",
+          "count": 1,
+          "source_en": "Sahih Muslim 713, Ibn Majah 771",
+          "source_fr": "Sahih Muslim 713, Ibn Majah 771",
+          "source_ar": "صحيح مسلم ٧١٣، ابن ماجه ٧٧١"
+        },
+        {
+          "id": "mosque_2",
+          "arabic": "بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَىٰ رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+          "transliteration": "Bismillahi was-salatu was-salamu 'ala Rasulillahi. Allahumma inni as'aluka min fadlika.",
+          "translation_en": "In the Name of Allah, and peace and blessings be upon the Messenger of Allah. O Allah, I ask You from Your bounty. (Leaving the mosque)",
+          "translation_fr": "Au nom d'Allah, que la prière et la paix soient sur le Messager d'Allah. Ô Allah, je Te demande de Ta grâce. (En sortant)",
+          "count": 1,
+          "source_en": "Sahih Muslim 713",
+          "source_fr": "Sahih Muslim 713",
+          "source_ar": "صحيح مسلم ٧١٣"
+        },
+        {
+          "id": "mosque_3",
+          "arabic": "اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا، وَفِي لِسَانِي نُورًا، وَاجْعَلْ فِي سَمْعِي نُورًا، وَاجْعَلْ فِي بَصَرِي نُورًا",
+          "transliteration": "Allahummaj-'al fi qalbi nuran, wa fi lisani nuran, waj-'al fi sam'i nuran, waj-'al fi basari nuran.",
+          "translation_en": "O Allah, place light in my heart, light upon my tongue, light in my hearing, and light in my sight.",
+          "translation_fr": "Ô Allah, mets de la lumière dans mon cœur, de la lumière sur ma langue, de la lumière dans mon ouïe et de la lumière dans ma vue.",
+          "count": 1,
+          "source_en": "Sahih Muslim 763",
+          "source_fr": "Sahih Muslim 763",
+          "source_ar": "صحيح مسلم ٧٦٣"
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "title_en": "Travel",
+      "title_fr": "Voyage",
+      "title_ar": "دعاء السفر",
+      "subtitle_en": "Supplications for safe journeys",
+      "subtitle_fr": "Invocations pour un voyage béni et sûr",
+      "subtitle_ar": "أدعية الركوب والسفر والرجوع",
+      "icon": "flight_takeoff_outlined",
+      "items": [
+        {
+          "id": "travel_1",
+          "arabic": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ",
+          "transliteration": "Allahu Akbar, Allahu Akbar, Allahu Akbar. Subhanal-ladhi sakhkhara lana hadha wa ma kunna lahu muqrinin, wa inna ila Rabbina lamunqalibun.",
+          "translation_en": "Allah is the Greatest (3 times). Exalted is He who has subjected this to us, and we could not have otherwise subdued it. And indeed we, to our Lord, will surely return.",
+          "translation_fr": "Allah est le Plus Grand (3 fois). Gloire à Celui qui nous a soumis ceci, alors que nous n'étions pas capables de le dominer. C'est vers notre Seigneur que nous retournerons.",
+          "count": 1,
+          "source_en": "Sahih Muslim 1342 (Quran 43:13-14)",
+          "source_fr": "Sahih Muslim 1342 (Coran 43:13-14)",
+          "source_ar": "صحيح مسلم ١٣٤٢ (الزخرف ١٣-١٤)"
+        },
+        {
+          "id": "travel_2",
+          "arabic": "اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَٰذَا الْبِرَّ وَالتَّقْوَىٰ، وَمِنَ الْعَمَلِ مَا تَرْضَىٰ، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَٰذَا وَاطْوِ عَنَّا بُعْدَهُ",
+          "transliteration": "Allahumma inna nas'aluka fi safarina hadhal-birra wat-taqwa, wa minal-'amali ma tarda. Allahumma hawwin 'alayna safarana hadha watwi 'anna bu'dahu.",
+          "translation_en": "O Allah, we ask You in this journey of ours for righteousness and piety, and for deeds that please You. O Allah, make this journey easy for us and shorten its distance.",
+          "translation_fr": "Ô Allah, nous Te demandons durant ce voyage la piété et la crainte révérencielle, ainsi que les œuvres que Tu agrées. Ô Allah, facilite-nous ce voyage et raccourcis-en la distance.",
+          "count": 1,
+          "source_en": "Sahih Muslim 1342",
+          "source_fr": "Sahih Muslim 1342",
+          "source_ar": "صحيح مسلم ١٣٤٢"
+        },
+        {
+          "id": "travel_3",
+          "arabic": "أَسْتَوْدِعُكُمُ اللَّهَ الَّذِي لَا تَضِيعُ وَدَائِعُهُ",
+          "transliteration": "Astawdi'ukumullahal-ladhi la tadi'u wada'i'uhu.",
+          "translation_en": "I entrust you to Allah, whose trusts are never lost.",
+          "translation_fr": "Je vous confie à Allah, dont les dépôts ne se perdent jamais.",
+          "count": 1,
+          "source_en": "Ahmad, Ibn Majah 2825",
+          "source_fr": "Ahmad, Ibn Majah 2825",
+          "source_ar": "أحمد، ابن ماجه ٢٨٢٥"
+        }
+      ]
+    },
+    {
+      "id": "distress",
+      "title_en": "Distress & Ease",
+      "title_fr": "Détresse et apaisement",
+      "title_ar": "دعاء الكرب والهم",
+      "subtitle_en": "Relief in hardship and anxiety",
+      "subtitle_fr": "Soulagement dans l'épreuve et l'anxiété",
+      "subtitle_ar": "أدعية تفريج الكروب وطمأنينة النفس",
+      "icon": "healing_outlined",
+      "items": [
+        {
+          "id": "distress_1",
+          "arabic": "لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",
+          "transliteration": "La ilaha illa Anta Subhanaka inni kuntu minadh-dhalimin.",
+          "translation_en": "There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.",
+          "translation_fr": "Pas de divinité à part Toi ! Pureté à Toi ! J'ai été vraiment du nombre des injustes.",
+          "count": 3,
+          "source_en": "Quran 21:87 (At-Tirmidhi 3505)",
+          "source_fr": "Coran 21:87 (At-Tirmidhi 3505)",
+          "source_ar": "سورة الأنبياء ٨٧ (الترمذي ٣٥٠٥)"
+        },
+        {
+          "id": "distress_2",
+          "arabic": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ",
+          "transliteration": "Ya Hayyu ya Qayyumu bi-rahmatika astaghithu, aslih li sha'ni kullahu wa la takilni ila nafsi tarfata 'ayn.",
+          "translation_en": "O Ever-Living, O Sustainer, in Your mercy I seek relief. Rectify for me all of my affairs and do not leave me to myself even for the blink of an eye.",
+          "translation_fr": "Ô Vivant, ô Subsistant par Toi-même, j'implore secours auprès de Ta miséricorde. Améliore toutes mes affaires et ne me laisse pas à moi-même ne serait-ce qu'un clin d'œil.",
+          "count": 3,
+          "source_en": "An-Nasa'i (Sunan al-Kubra 10405)",
+          "source_fr": "An-Nasa'i (Sunan al-Kubra 10405)",
+          "source_ar": "النسائي (السنن الكبرى ١٠٤٠٥)"
+        },
+        {
+          "id": "distress_3",
+          "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+          "transliteration": "La ilaha illallahul-'Adhimul-Halim, la ilaha illallahu Rabbul-'Arshil-'Adhim, la ilaha illallahu Rabbus-samawati wa Rabbul-ardi wa Rabbul-'Arshil-Karim.",
+          "translation_en": "None has the right to be worshipped except Allah, the Magnificent, the Forbearing. None has the right to be worshipped except Allah, Lord of the Great Throne. None has the right to be worshipped except Allah, Lord of the heavens, Lord of the earth, and Lord of the Noble Throne.",
+          "translation_fr": "Il n'y a de divinité qu'Allah, le Magnifique, le Clément. Il n'y a de divinité qu'Allah, le Seigneur du Trône immense. Il n'y a de divinité qu'Allah, le Seigneur des cieux, le Seigneur de la terre et le Seigneur du noble Trône.",
+          "count": 1,
+          "source_en": "Sahih al-Bukhari 6346, Sahih Muslim 2730",
+          "source_fr": "Sahih al-Bukhari 6346, Sahih Muslim 2730",
+          "source_ar": "صحيح البخاري ٦٣٤٦، مسلم ٢٧٣٠"
+        },
+        {
+          "id": "distress_4",
+          "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+          "transliteration": "Hasbunallahu wa ni'mal-Wakil.",
+          "translation_en": "Sufficient for us is Allah, and He is the best Disposer of affairs.",
+          "translation_fr": "Allah nous suffit ; Il est notre meilleur garant.",
+          "count": 7,
+          "source_en": "Quran 3:173 (Sahih al-Bukhari 4563)",
+          "source_fr": "Coran 3:173 (Sahih al-Bukhari 4563)",
+          "source_ar": "سورة آل عمران ١٧٣ (صحيح البخاري ٤٥٦٣)"
+        }
+      ]
+    }
+  ]
+}
