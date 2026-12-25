@@ -901,4 +901,204 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get historyCollapseEra => 'إخفاء المحطات';
+
+  @override
+  String get routinesScreenTitle => 'استقامتي';
+
+  @override
+  String routinesRhythmBadge(int days) {
+    return 'وتيرة $days يوم';
+  }
+
+  @override
+  String get routinesAddButton => 'إضافة ورد';
+
+  @override
+  String get routinesManageArchived => 'الأوراد المخفية';
+
+  @override
+  String get routinesShowHidden => 'إظهار المخفية';
+
+  @override
+  String get routinesHideHidden => 'إخفاء المخفية';
+
+  @override
+  String routinesBackfillBanner(String date) {
+    return 'التسجيل ليوم $date';
+  }
+
+  @override
+  String get routinesBackToToday => 'اليوم';
+
+  @override
+  String get routinesEmptyCategory => 'لا توجد أوراد نشطة في هذا القسم.';
+
+  @override
+  String get routineCatPrayer => 'النوافل والقيام';
+
+  @override
+  String get routineCatFasting => 'صيام التطوع';
+
+  @override
+  String get routineCatDhikr => 'الأذكار والقرآن';
+
+  @override
+  String get routineCatCharity => 'الصدقة والبر';
+
+  @override
+  String get routineCatCustom => 'عادات شخصية';
+
+  @override
+  String get routineMonThuFast => 'صيام الإثنين والخميس';
+
+  @override
+  String get routineRawatib => 'السنن الرواتب (١٢ ركعة)';
+
+  @override
+  String get routineWitr => 'صلاة الوتر';
+
+  @override
+  String get routineQiyam => 'قيام الليل';
+
+  @override
+  String get routineDailySadaqah => 'صدقة يومية';
+
+  @override
+  String get routineSilatRahim => 'صلة الرحم وبر الوالدين';
+
+  @override
+  String get routineHintDuha => '٢–٤ ركعات';
+
+  @override
+  String routineHintRawatib(int done, int target) {
+    return '$done/$target ركعة';
+  }
+
+  @override
+  String get routineHintWitr => 'قبل الفجر';
+
+  @override
+  String get routineHintQiyam => 'الثلث الأخير';
+
+  @override
+  String get routineHintMonThu => 'الإثنين والخميس';
+
+  @override
+  String get routineHintWhiteDays => '١٣–١٥ هـ';
+
+  @override
+  String routineHintQuranWird(int done, int target) {
+    return '$done/$target صفحات';
+  }
+
+  @override
+  String get routineHintPrivate => 'خاص';
+
+  @override
+  String get routineHintDaily => 'يومي';
+
+  @override
+  String get routineHintWeekly => 'أسبوعي';
+
+  @override
+  String get fastingBannerWhiteDaysToday => 'صيام الأيام البيض • ١٣–١٥ هـ';
+
+  @override
+  String fastingBannerWhiteDaysInDays(int days) {
+    return 'الأيام البيض تبدأ بعد $days يوم';
+  }
+
+  @override
+  String get fastingBannerTomorrowMonday => 'غداً الإثنين — صيام سنة';
+
+  @override
+  String get fastingBannerTomorrowThursday => 'غداً الخميس — صيام سنة';
+
+  @override
+  String get fastingBannerTodayMonday => 'صيام سنة اليوم (الإثنين)';
+
+  @override
+  String get fastingBannerTodayThursday => 'صيام سنة اليوم (الخميس)';
+
+  @override
+  String fastingBannerNextSunnah(int days) {
+    return 'الصيام القادم بعد $days أيام';
+  }
+
+  @override
+  String get fastingSuhoorReminderLabel => 'تذكير الليلة السابقة (21:00)';
+
+  @override
+  String get fastingReminderEnabledToast => 'تم تفعيل تذكير السحور والصيام';
+
+  @override
+  String get fastingReminderDisabledToast => 'تم إيقاف تذكير الصيام';
+
+  @override
+  String get routineEditorAddTitle => 'إضافة ورد مخصص';
+
+  @override
+  String get routineEditorEditTitle => 'تعديل الورد';
+
+  @override
+  String get routineEditorNameLabel => 'اسم الورد أو العادة';
+
+  @override
+  String get routineEditorNameHint => 'مثال: استغفار ١٠٠ مرة، سورة الملك...';
+
+  @override
+  String get routineEditorCategoryLabel => 'القسم';
+
+  @override
+  String get routineEditorScheduleLabel => 'الجدولة';
+
+  @override
+  String get routineScheduleDaily => 'يومي';
+
+  @override
+  String get routineScheduleWeekly => 'أسبوعي';
+
+  @override
+  String get routineScheduleMonThu => 'الإثنين / الخميس';
+
+  @override
+  String get routineScheduleWhiteDays => 'الأيام البيض (١٣–١٥)';
+
+  @override
+  String get routineEditorTargetLabel => 'الهدف اليومي';
+
+  @override
+  String get routineEditorReminderLabel => 'تنبيه محلي';
+
+  @override
+  String get routineEditorReminderOff => 'متوقف';
+
+  @override
+  String get routineEditorDisableRoutine => 'إخفاء الورد';
+
+  @override
+  String get routineEditorEnableRoutine => 'تفعيل الورد';
+
+  @override
+  String get routineEditorDeleteRoutine => 'حذف الورد';
+
+  @override
+  String get routineEditorNameRequired => 'يرجى إدخال اسم الورد';
+
+  @override
+  String get routineConsistencyTitle => 'الاستمرارية الشهرية';
+
+  @override
+  String get routineLast28Days => 'آخر ٢٨ يوماً';
+
+  @override
+  String routineActiveDaysSummary(int active) {
+    return '$active يوماً نشطاً خلال ٢٨ يوماً';
+  }
+
+  @override
+  String get routineHeatmapQuiet => 'هادئ';
+
+  @override
+  String get routineHeatmapSteady => 'ثابت';
 }

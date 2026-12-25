@@ -11,6 +11,7 @@ import 'package:istiqamati/features/home/presentation/home_dashboard_providers.d
 import 'package:istiqamati/features/home/presentation/home_screen.dart';
 import 'package:istiqamati/features/prayer/domain/prayer_models.dart';
 import 'package:istiqamati/features/prayer/presentation/prayer_providers.dart';
+import 'package:istiqamati/features/routines/presentation/routines_providers.dart';
 import 'package:istiqamati/features/settings/presentation/user_settings_provider.dart';
 import 'package:istiqamati/main.dart';
 
@@ -103,6 +104,37 @@ void main() {
               const <InstalledPackRow>[],
             ),
           ),
+          routineDefinitionsProvider.overrideWith(
+            (ref) => Stream<List<RoutineDefinitionRow>>.value(
+              <RoutineDefinitionRow>[
+                RoutineDefinitionRow(
+                  id: 1,
+                  key: 'duha',
+                  title: 'Duha',
+                  category: 'prayer',
+                  scheduleType: 'daily',
+                  targetCount: 1,
+                  isArchived: false,
+                  sortOrder: 0,
+                  createdAt: DateTime(2026, 12, 23),
+                ),
+                RoutineDefinitionRow(
+                  id: 2,
+                  key: 'rawatib',
+                  title: "Rawatib (12 rak'at)",
+                  category: 'prayer',
+                  scheduleType: 'daily',
+                  targetCount: 12,
+                  isArchived: false,
+                  sortOrder: 1,
+                  createdAt: DateTime(2026, 12, 23),
+                ),
+              ],
+            ),
+          ),
+          routineLogsLast28DaysProvider.overrideWith(
+            (ref) => Stream<List<RoutineLogRow>>.value(const <RoutineLogRow>[]),
+          ),
           isReflectionBookmarkedProvider.overrideWith(
             (ref, refKey) => Stream<bool>.value(false),
           ),
@@ -148,6 +180,13 @@ void main() {
         AppPreferencesKeys.localeCode: 'en',
       },
     );
+
+    // Routines -> Screen 3A
+    await tester.tap(find.text('Routines'));
+    await tester.pumpAndSettle();
+    expect(find.text('My Istiqama'), findsOneWidget);
+    expect(find.text('Add Routine'), findsOneWidget);
+    expect(find.text('Monthly Consistency'), findsOneWidget);
 
     // Library -> Adhkar
     await tester.tap(find.text('Library'));

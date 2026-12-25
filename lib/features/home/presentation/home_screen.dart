@@ -830,9 +830,15 @@ class _DailyIstiqamaCard extends ConsumerWidget {
     return switch (item.key) {
       'adhkar_sabah' => l10n.routineAdhkarSabah,
       'duha' => l10n.routineDuha,
+      'rawatib' => l10n.routineRawatib,
+      'witr' => l10n.routineWitr,
+      'qiyam' => l10n.routineQiyam,
       'quran_wird' => l10n.routineQuranWird,
       'adhkar_masaa' => l10n.routineAdhkarMasaa,
+      'mon_thu_fast' => l10n.routineMonThuFast,
       'white_days_fast' => l10n.routineWhiteDaysFast,
+      'daily_sadaqah' => l10n.routineDailySadaqah,
+      'silat_rahim' => l10n.routineSilatRahim,
       _ => item.title,
     };
   }

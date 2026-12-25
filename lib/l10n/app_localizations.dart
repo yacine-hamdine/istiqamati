@@ -1764,6 +1764,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hide milestones'**
   String get historyCollapseEra;
+
+  /// No description provided for @routinesScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Istiqama'**
+  String get routinesScreenTitle;
+
+  /// No description provided for @routinesRhythmBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day rhythm'**
+  String routinesRhythmBadge(int days);
+
+  /// No description provided for @routinesAddButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Routine'**
+  String get routinesAddButton;
+
+  /// No description provided for @routinesManageArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden / Optional'**
+  String get routinesManageArchived;
+
+  /// No description provided for @routinesShowHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Show hidden'**
+  String get routinesShowHidden;
+
+  /// No description provided for @routinesHideHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide hidden'**
+  String get routinesHideHidden;
+
+  /// No description provided for @routinesBackfillBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Logging for {date}'**
+  String routinesBackfillBanner(String date);
+
+  /// No description provided for @routinesBackToToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get routinesBackToToday;
+
+  /// No description provided for @routinesEmptyCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No active routines in this group yet.'**
+  String get routinesEmptyCategory;
+
+  /// No description provided for @routineCatPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Voluntary Prayers'**
+  String get routineCatPrayer;
+
+  /// No description provided for @routineCatFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting'**
+  String get routineCatFasting;
+
+  /// No description provided for @routineCatDhikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr & Quran'**
+  String get routineCatDhikr;
+
+  /// No description provided for @routineCatCharity.
+  ///
+  /// In en, this message translates to:
+  /// **'Charity & Character'**
+  String get routineCatCharity;
+
+  /// No description provided for @routineCatCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Personal Habits'**
+  String get routineCatCustom;
+
+  /// No description provided for @routineMonThuFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon / Thu Sunnah Fast'**
+  String get routineMonThuFast;
+
+  /// No description provided for @routineRawatib.
+  ///
+  /// In en, this message translates to:
+  /// **'Rawatib (12 rak\'at)'**
+  String get routineRawatib;
+
+  /// No description provided for @routineWitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Witr Prayer'**
+  String get routineWitr;
+
+  /// No description provided for @routineQiyam.
+  ///
+  /// In en, this message translates to:
+  /// **'Qiyam al-Layl'**
+  String get routineQiyam;
+
+  /// No description provided for @routineDailySadaqah.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Sadaqah'**
+  String get routineDailySadaqah;
+
+  /// No description provided for @routineSilatRahim.
+  ///
+  /// In en, this message translates to:
+  /// **'Call / Visit Parents'**
+  String get routineSilatRahim;
+
+  /// No description provided for @routineHintDuha.
+  ///
+  /// In en, this message translates to:
+  /// **'2–4 rak\'at'**
+  String get routineHintDuha;
+
+  /// No description provided for @routineHintRawatib.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/{target} rak\'at'**
+  String routineHintRawatib(int done, int target);
+
+  /// No description provided for @routineHintWitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Before Fajr'**
+  String get routineHintWitr;
+
+  /// No description provided for @routineHintQiyam.
+  ///
+  /// In en, this message translates to:
+  /// **'Last third'**
+  String get routineHintQiyam;
+
+  /// No description provided for @routineHintMonThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon & Thu'**
+  String get routineHintMonThu;
+
+  /// No description provided for @routineHintWhiteDays.
+  ///
+  /// In en, this message translates to:
+  /// **'13–15 Hijri'**
+  String get routineHintWhiteDays;
+
+  /// No description provided for @routineHintQuranWird.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/{target} pages'**
+  String routineHintQuranWird(int done, int target);
+
+  /// No description provided for @routineHintPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get routineHintPrivate;
+
+  /// No description provided for @routineHintDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get routineHintDaily;
+
+  /// No description provided for @routineHintWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get routineHintWeekly;
+
+  /// No description provided for @fastingBannerWhiteDaysToday.
+  ///
+  /// In en, this message translates to:
+  /// **'White Days Fasting • 13–15 Hijri'**
+  String get fastingBannerWhiteDaysToday;
+
+  /// No description provided for @fastingBannerWhiteDaysInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'White Days 13–15 begin in {days} day(s)'**
+  String fastingBannerWhiteDaysInDays(int days);
+
+  /// No description provided for @fastingBannerTomorrowMonday.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow is Monday — Sunnah Fast'**
+  String get fastingBannerTomorrowMonday;
+
+  /// No description provided for @fastingBannerTomorrowThursday.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow is Thursday — Sunnah Fast'**
+  String get fastingBannerTomorrowThursday;
+
+  /// No description provided for @fastingBannerTodayMonday.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday Sunnah Fast today'**
+  String get fastingBannerTodayMonday;
+
+  /// No description provided for @fastingBannerTodayThursday.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday Sunnah Fast today'**
+  String get fastingBannerTodayThursday;
+
+  /// No description provided for @fastingBannerNextSunnah.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Sunnah Fast in {days} days'**
+  String fastingBannerNextSunnah(int days);
+
+  /// No description provided for @fastingSuhoorReminderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Eve reminder (21:00)'**
+  String get fastingSuhoorReminderLabel;
+
+  /// No description provided for @fastingReminderEnabledToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening-before fasting reminders scheduled'**
+  String get fastingReminderEnabledToast;
+
+  /// No description provided for @fastingReminderDisabledToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting reminders turned off'**
+  String get fastingReminderDisabledToast;
+
+  /// No description provided for @routineEditorAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Custom Routine'**
+  String get routineEditorAddTitle;
+
+  /// No description provided for @routineEditorEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Routine'**
+  String get routineEditorEditTitle;
+
+  /// No description provided for @routineEditorNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit name'**
+  String get routineEditorNameLabel;
+
+  /// No description provided for @routineEditorNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Istighfar 100x, Surah Al-Mulk...'**
+  String get routineEditorNameHint;
+
+  /// No description provided for @routineEditorCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get routineEditorCategoryLabel;
+
+  /// No description provided for @routineEditorScheduleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get routineEditorScheduleLabel;
+
+  /// No description provided for @routineScheduleDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get routineScheduleDaily;
+
+  /// No description provided for @routineScheduleWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get routineScheduleWeekly;
+
+  /// No description provided for @routineScheduleMonThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon / Thu'**
+  String get routineScheduleMonThu;
+
+  /// No description provided for @routineScheduleWhiteDays.
+  ///
+  /// In en, this message translates to:
+  /// **'White Days (13–15)'**
+  String get routineScheduleWhiteDays;
+
+  /// No description provided for @routineEditorTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily target count'**
+  String get routineEditorTargetLabel;
+
+  /// No description provided for @routineEditorReminderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Local reminder'**
+  String get routineEditorReminderLabel;
+
+  /// No description provided for @routineEditorReminderOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get routineEditorReminderOff;
+
+  /// No description provided for @routineEditorDisableRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide routine'**
+  String get routineEditorDisableRoutine;
+
+  /// No description provided for @routineEditorEnableRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable routine'**
+  String get routineEditorEnableRoutine;
+
+  /// No description provided for @routineEditorDeleteRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete routine'**
+  String get routineEditorDeleteRoutine;
+
+  /// No description provided for @routineEditorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a habit name'**
+  String get routineEditorNameRequired;
+
+  /// No description provided for @routineConsistencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Consistency'**
+  String get routineConsistencyTitle;
+
+  /// No description provided for @routineLast28Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 28 days'**
+  String get routineLast28Days;
+
+  /// No description provided for @routineActiveDaysSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{active} active days in the last 28'**
+  String routineActiveDaysSummary(int active);
+
+  /// No description provided for @routineHeatmapQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet'**
+  String get routineHeatmapQuiet;
+
+  /// No description provided for @routineHeatmapSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady'**
+  String get routineHeatmapSteady;
 }
 
 class _AppLocalizationsDelegate

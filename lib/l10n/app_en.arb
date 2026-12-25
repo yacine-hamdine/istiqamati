@@ -454,5 +454,129 @@
   "historyTimelineSubtitle": "Eight foundational eras from Seerah to Maghreb scholarship",
   "historyKeyMilestones": "Key Milestones",
   "historyExpandEra": "Show milestones",
-  "historyCollapseEra": "Hide milestones"
+  "historyCollapseEra": "Hide milestones",
+
+  "routinesScreenTitle": "My Istiqama",
+  "routinesRhythmBadge": "{days}-day rhythm",
+  "@routinesRhythmBadge": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "routinesAddButton": "Add Routine",
+  "routinesManageArchived": "Hidden / Optional",
+  "routinesShowHidden": "Show hidden",
+  "routinesHideHidden": "Hide hidden",
+  "routinesBackfillBanner": "Logging for {date}",
+  "@routinesBackfillBanner": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "routinesBackToToday": "Today",
+  "routinesEmptyCategory": "No active routines in this group yet.",
+
+  "routineCatPrayer": "Voluntary Prayers",
+  "routineCatFasting": "Fasting",
+  "routineCatDhikr": "Dhikr & Quran",
+  "routineCatCharity": "Charity & Character",
+  "routineCatCustom": "Custom Personal Habits",
+
+  "routineMonThuFast": "Mon / Thu Sunnah Fast",
+  "routineRawatib": "Rawatib (12 rak'at)",
+  "routineWitr": "Witr Prayer",
+  "routineQiyam": "Qiyam al-Layl",
+  "routineDailySadaqah": "Daily Sadaqah",
+  "routineSilatRahim": "Call / Visit Parents",
+
+  "routineHintDuha": "2–4 rak'at",
+  "routineHintRawatib": "{done}/{target} rak'at",
+  "@routineHintRawatib": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "routineHintWitr": "Before Fajr",
+  "routineHintQiyam": "Last third",
+  "routineHintMonThu": "Mon & Thu",
+  "routineHintWhiteDays": "13–15 Hijri",
+  "routineHintQuranWird": "{done}/{target} pages",
+  "@routineHintQuranWird": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "routineHintPrivate": "Private",
+  "routineHintDaily": "Daily",
+  "routineHintWeekly": "Weekly",
+
+  "fastingBannerWhiteDaysToday": "White Days Fasting • 13–15 Hijri",
+  "fastingBannerWhiteDaysInDays": "White Days 13–15 begin in {days} day(s)",
+  "@fastingBannerWhiteDaysInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "fastingBannerTomorrowMonday": "Tomorrow is Monday — Sunnah Fast",
+  "fastingBannerTomorrowThursday": "Tomorrow is Thursday — Sunnah Fast",
+  "fastingBannerTodayMonday": "Monday Sunnah Fast today",
+  "fastingBannerTodayThursday": "Thursday Sunnah Fast today",
+  "fastingBannerNextSunnah": "Next Sunnah Fast in {days} days",
+  "@fastingBannerNextSunnah": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "fastingSuhoorReminderLabel": "Eve reminder (21:00)",
+  "fastingReminderEnabledToast": "Evening-before fasting reminders scheduled",
+  "fastingReminderDisabledToast": "Fasting reminders turned off",
+
+  "routineEditorAddTitle": "Add Custom Routine",
+  "routineEditorEditTitle": "Edit Routine",
+  "routineEditorNameLabel": "Habit name",
+  "routineEditorNameHint": "e.g. Istighfar 100x, Surah Al-Mulk...",
+  "routineEditorCategoryLabel": "Category",
+  "routineEditorScheduleLabel": "Schedule",
+  "routineScheduleDaily": "Daily",
+  "routineScheduleWeekly": "Weekly",
+  "routineScheduleMonThu": "Mon / Thu",
+  "routineScheduleWhiteDays": "White Days (13–15)",
+  "routineEditorTargetLabel": "Daily target count",
+  "routineEditorReminderLabel": "Local reminder",
+  "routineEditorReminderOff": "Off",
+  "routineEditorDisableRoutine": "Hide routine",
+  "routineEditorEnableRoutine": "Enable routine",
+  "routineEditorDeleteRoutine": "Delete routine",
+  "routineEditorNameRequired": "Please enter a habit name",
+
+  "routineConsistencyTitle": "Monthly Consistency",
+  "routineLast28Days": "Last 28 days",
+  "routineActiveDaysSummary": "{active} active days in the last 28",
+  "@routineActiveDaysSummary": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      }
+    }
+  },
+  "routineHeatmapQuiet": "Quiet",
+  "routineHeatmapSteady": "Steady"
 }

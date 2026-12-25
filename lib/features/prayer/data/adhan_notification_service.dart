@@ -9,6 +9,7 @@ import 'package:timezone/timezone.dart' as tz;
 import 'package:workmanager/workmanager.dart';
 
 import 'package:istiqamati/core/database/app_database.dart';
+import 'package:istiqamati/features/calendar/data/hijri_calendar_service.dart';
 import 'package:istiqamati/features/prayer/data/prayer_calculator_service.dart';
 import 'package:istiqamati/features/prayer/domain/prayer_models.dart';
 import 'package:istiqamati/features/settings/data/user_settings_repository.dart';
@@ -52,6 +53,7 @@ class AdhanNotificationService {
   static const String workmanagerTaskName = 'reschedule_prayer_alarms';
   static const String adhanChannelId = 'istiqamati_adhan_channel';
   static const String adhkarChannelId = 'istiqamati_adhkar_channel';
+  static const String routineChannelId = 'istiqamati_routine_channel';
   static const int rollingWindowDays = 14;
 
   final PrayerCalculatorService _calculator;
@@ -184,6 +186,22 @@ class AdhanNotificationService {
       ),
     );
 
+    const routineDetails = NotificationDetails(
+      android: AndroidNotificationDetails(
+        routineChannelId,
+        'Istiqama Routine & Fasting Reminders',
+        channelDescription:
+            'Optional evening-before Sunnah fast and custom habit reminders',
+        importance: Importance.defaultImportance,
+        priority: Priority.defaultPriority,
+      ),
+      iOS: DarwinNotificationDetails(
+        presentAlert: true,
+        presentSound: true,
+      ),
+    );
+
+    const hijriService = HijriCalendarService();
     var scheduledCount = 0;
 
     for (var dayIndex = 0; dayIndex < schedule.length; dayIndex++) {
@@ -250,9 +268,110 @@ class AdhanNotificationService {
           scheduledCount++;
         }
       }
+
+      if (settings.fastingReminder) {
+        final dayDate = DateTime(day.date.year, day.date.month, day.date.day);
+        final tomorrow = dayDate.add(const Duration(days: 1));
+        final tomorrowHijri = hijriService.toHijri(
+          tomorrow,
+          offsetDays: settings.hijriOffset,
+        );
+        final isWhite = hijriService.isWhiteDay(tomorrowHijri.day);
+        final isMon = tomorrow.weekday == DateTime.monday;
+        final isThu = tomorrow.weekday == DateTime.thursday;
+        if (isWhite || isMon || isThu) {
+          final fireAt = DateTime(dayDate.year, dayDate.month, dayDate.day, 21);
+          if (fireAt.isAfter(now)) {
+            await _plugin.zonedSchedule(
+              id: 2000 + dayIndex,
+              title: _fastingEveTitle(settings.locale),
+              body: _fastingEveBody(
+                settings.locale,
+                isWhiteDay: isWhite,
+                isMonday: isMon,
+                isThursday: isThu,
+                hijriDay: tomorrowHijri.day,
+              ),
+              scheduledDate: tz.TZDateTime.from(fireAt, tz.local),
+              notificationDetails: routineDetails,
+              androidScheduleMode: scheduleMode,
+              payload: 'routine:fasting',
+            );
+            scheduledCount++;
+          }
+        }
+      }
     }
 
     return scheduledCount;
+  }
+
+  /// Schedules a daily repeating local reminder for a custom/Sunnah routine.
+  Future<void> scheduleRoutineReminder({
+    required int routineId,
+    required String title,
+    required int hour,
+    required int minute,
+    required String locale,
+  }) async {
+    if (!_isMobilePlatform) return;
+    if (!_initialized) {
+      await initialize(registerBackgroundTask: false);
+    }
+
+    final now = tz.TZDateTime.now(tz.local);
+    var scheduled = tz.TZDateTime(
+      tz.local,
+      now.year,
+      now.month,
+      now.day,
+      hour,
+      minute,
+    );
+    if (!scheduled.isAfter(now)) {
+      scheduled = scheduled.add(const Duration(days: 1));
+    }
+
+    const routineDetails = NotificationDetails(
+      android: AndroidNotificationDetails(
+        routineChannelId,
+        'Istiqama Routine & Fasting Reminders',
+        channelDescription:
+            'Optional evening-before Sunnah fast and custom habit reminders',
+        importance: Importance.defaultImportance,
+        priority: Priority.defaultPriority,
+      ),
+      iOS: DarwinNotificationDetails(
+        presentAlert: true,
+        presentSound: true,
+      ),
+    );
+
+    final reminderLabel = switch (locale) {
+      'ar' => 'تذكير الورد اليومي',
+      'fr' => 'Rappel de routine Istiqama',
+      _ => 'Istiqama Routine Reminder',
+    };
+
+    await _plugin.zonedSchedule(
+      id: 3000 + routineId,
+      title: reminderLabel,
+      body: title,
+      scheduledDate: scheduled,
+      notificationDetails: routineDetails,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      matchDateTimeComponents: DateTimeComponents.time,
+      payload: 'routine:$routineId',
+    );
+  }
+
+  /// Cancels any scheduled daily reminder for the given [routineId].
+  Future<void> cancelRoutineReminder(int routineId) async {
+    if (!_isMobilePlatform) return;
+    if (!_initialized) {
+      await initialize(registerBackgroundTask: false);
+    }
+    await _plugin.cancel(id: 3000 + routineId);
   }
 
   /// Checks notification, exact alarm, and battery optimization status.
@@ -381,5 +500,44 @@ class AdhanNotificationService {
             ? 'Begin your morning with the remembrance of Allah'
             : 'End your afternoon with the remembrance of Allah',
     };
+  }
+
+  String _fastingEveTitle(String locale) {
+    return switch (locale) {
+      'ar' => 'تذكير صيام التطوع غداً',
+      'fr' => 'Rappel de jeûne surérogatoire demain',
+      _ => 'Sunnah Fast Tomorrow',
+    };
+  }
+
+  String _fastingEveBody(
+    String locale, {
+    required bool isWhiteDay,
+    required bool isMonday,
+    required bool isThursday,
+    required int hijriDay,
+  }) {
+    if (locale == 'ar') {
+      if (isWhiteDay) {
+        return 'غداً من الأيام البيض ($hijriDay هـ). لا تنسَ نية الصيام والسحور.';
+      }
+      return isMonday
+          ? 'غداً الإثنين — صيام سنة. تقبل الله طاعتك.'
+          : 'غداً الخميس — صيام سنة. تقبل الله طاعتك.';
+    }
+    if (locale == 'fr') {
+      if (isWhiteDay) {
+        return 'Demain est un jour blanc ($hijriDay hégirien). Pensez au souhour et à l\'intention.';
+      }
+      return isMonday
+          ? 'Demain est lundi — jeûne surérogatoire.'
+          : 'Demain est jeudi — jeûne surérogatoire.';
+    }
+    if (isWhiteDay) {
+      return 'Tomorrow is White Day $hijriDay Hijri. Prepare for Suhoor and intention.';
+    }
+    return isMonday
+        ? 'Tomorrow is Monday — Sunnah fast.'
+        : 'Tomorrow is Thursday — Sunnah fast.';
   }
 }

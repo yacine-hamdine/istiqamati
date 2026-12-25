@@ -910,4 +910,207 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get historyCollapseEra => 'Masquer les repères';
+
+  @override
+  String get routinesScreenTitle => 'Mon Istiqama';
+
+  @override
+  String routinesRhythmBadge(int days) {
+    return 'Rythme de $days j';
+  }
+
+  @override
+  String get routinesAddButton => 'Ajouter';
+
+  @override
+  String get routinesManageArchived => 'Masquées / Optionnelles';
+
+  @override
+  String get routinesShowHidden => 'Afficher masquées';
+
+  @override
+  String get routinesHideHidden => 'Cacher masquées';
+
+  @override
+  String routinesBackfillBanner(String date) {
+    return 'Suivi du $date';
+  }
+
+  @override
+  String get routinesBackToToday => 'Aujourd\'hui';
+
+  @override
+  String get routinesEmptyCategory => 'Aucune routine active dans ce groupe.';
+
+  @override
+  String get routineCatPrayer => 'Prières surérogatoires';
+
+  @override
+  String get routineCatFasting => 'Jeûne surérogatoire';
+
+  @override
+  String get routineCatDhikr => 'Dhikr et Coran';
+
+  @override
+  String get routineCatCharity => 'Aumône et liens';
+
+  @override
+  String get routineCatCustom => 'Habitudes personnelles';
+
+  @override
+  String get routineMonThuFast => 'Jeûne Lun / Jeu';
+
+  @override
+  String get routineRawatib => 'Rawatib (12 rak\'at)';
+
+  @override
+  String get routineWitr => 'Prière du Witr';
+
+  @override
+  String get routineQiyam => 'Qiyam al-Layl';
+
+  @override
+  String get routineDailySadaqah => 'Sadaqah quotidienne';
+
+  @override
+  String get routineSilatRahim => 'Appeler / visiter ses parents';
+
+  @override
+  String get routineHintDuha => '2–4 rak\'at';
+
+  @override
+  String routineHintRawatib(int done, int target) {
+    return '$done/$target rak\'at';
+  }
+
+  @override
+  String get routineHintWitr => 'Avant le Fajr';
+
+  @override
+  String get routineHintQiyam => 'Dernier tiers';
+
+  @override
+  String get routineHintMonThu => 'Lun et Jeu';
+
+  @override
+  String get routineHintWhiteDays => '13–15 Hégirien';
+
+  @override
+  String routineHintQuranWird(int done, int target) {
+    return '$done/$target pages';
+  }
+
+  @override
+  String get routineHintPrivate => 'Privé';
+
+  @override
+  String get routineHintDaily => 'Quotidien';
+
+  @override
+  String get routineHintWeekly => 'Hebdomadaire';
+
+  @override
+  String get fastingBannerWhiteDaysToday => 'Jours blancs • 13–15 Hégirien';
+
+  @override
+  String fastingBannerWhiteDaysInDays(int days) {
+    return 'Jours blancs 13–15 dans $days jour(s)';
+  }
+
+  @override
+  String get fastingBannerTomorrowMonday =>
+      'Demain est lundi — Jeûne surérogatoire';
+
+  @override
+  String get fastingBannerTomorrowThursday =>
+      'Demain est jeudi — Jeûne surérogatoire';
+
+  @override
+  String get fastingBannerTodayMonday => 'Jeûne du lundi aujourd\'hui';
+
+  @override
+  String get fastingBannerTodayThursday => 'Jeûne du jeudi aujourd\'hui';
+
+  @override
+  String fastingBannerNextSunnah(int days) {
+    return 'Prochain jeûne Sounna dans $days j';
+  }
+
+  @override
+  String get fastingSuhoorReminderLabel => 'Rappel la veille (21h)';
+
+  @override
+  String get fastingReminderEnabledToast =>
+      'Rappels la veille du jeûne programmés';
+
+  @override
+  String get fastingReminderDisabledToast => 'Rappels de jeûne désactivés';
+
+  @override
+  String get routineEditorAddTitle => 'Ajouter une routine';
+
+  @override
+  String get routineEditorEditTitle => 'Modifier la routine';
+
+  @override
+  String get routineEditorNameLabel => 'Nom de l\'habitude';
+
+  @override
+  String get routineEditorNameHint => 'ex. Istighfar 100x, Sourate Al-Mulk...';
+
+  @override
+  String get routineEditorCategoryLabel => 'Catégorie';
+
+  @override
+  String get routineEditorScheduleLabel => 'Rythme';
+
+  @override
+  String get routineScheduleDaily => 'Quotidien';
+
+  @override
+  String get routineScheduleWeekly => 'Hebdomadaire';
+
+  @override
+  String get routineScheduleMonThu => 'Lun / Jeu';
+
+  @override
+  String get routineScheduleWhiteDays => 'Jours blancs (13–15)';
+
+  @override
+  String get routineEditorTargetLabel => 'Objectif quotidien';
+
+  @override
+  String get routineEditorReminderLabel => 'Rappel local';
+
+  @override
+  String get routineEditorReminderOff => 'Désactivé';
+
+  @override
+  String get routineEditorDisableRoutine => 'Masquer la routine';
+
+  @override
+  String get routineEditorEnableRoutine => 'Activer la routine';
+
+  @override
+  String get routineEditorDeleteRoutine => 'Supprimer la routine';
+
+  @override
+  String get routineEditorNameRequired => 'Veuillez saisir un nom';
+
+  @override
+  String get routineConsistencyTitle => 'Régularité mensuelle';
+
+  @override
+  String get routineLast28Days => '28 derniers jours';
+
+  @override
+  String routineActiveDaysSummary(int active) {
+    return '$active jours actifs sur les 28 derniers';
+  }
+
+  @override
+  String get routineHeatmapQuiet => 'Calme';
+
+  @override
+  String get routineHeatmapSteady => 'Régulier';
 }

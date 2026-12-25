@@ -906,4 +906,206 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get historyCollapseEra => 'Hide milestones';
+
+  @override
+  String get routinesScreenTitle => 'My Istiqama';
+
+  @override
+  String routinesRhythmBadge(int days) {
+    return '$days-day rhythm';
+  }
+
+  @override
+  String get routinesAddButton => 'Add Routine';
+
+  @override
+  String get routinesManageArchived => 'Hidden / Optional';
+
+  @override
+  String get routinesShowHidden => 'Show hidden';
+
+  @override
+  String get routinesHideHidden => 'Hide hidden';
+
+  @override
+  String routinesBackfillBanner(String date) {
+    return 'Logging for $date';
+  }
+
+  @override
+  String get routinesBackToToday => 'Today';
+
+  @override
+  String get routinesEmptyCategory => 'No active routines in this group yet.';
+
+  @override
+  String get routineCatPrayer => 'Voluntary Prayers';
+
+  @override
+  String get routineCatFasting => 'Fasting';
+
+  @override
+  String get routineCatDhikr => 'Dhikr & Quran';
+
+  @override
+  String get routineCatCharity => 'Charity & Character';
+
+  @override
+  String get routineCatCustom => 'Custom Personal Habits';
+
+  @override
+  String get routineMonThuFast => 'Mon / Thu Sunnah Fast';
+
+  @override
+  String get routineRawatib => 'Rawatib (12 rak\'at)';
+
+  @override
+  String get routineWitr => 'Witr Prayer';
+
+  @override
+  String get routineQiyam => 'Qiyam al-Layl';
+
+  @override
+  String get routineDailySadaqah => 'Daily Sadaqah';
+
+  @override
+  String get routineSilatRahim => 'Call / Visit Parents';
+
+  @override
+  String get routineHintDuha => '2–4 rak\'at';
+
+  @override
+  String routineHintRawatib(int done, int target) {
+    return '$done/$target rak\'at';
+  }
+
+  @override
+  String get routineHintWitr => 'Before Fajr';
+
+  @override
+  String get routineHintQiyam => 'Last third';
+
+  @override
+  String get routineHintMonThu => 'Mon & Thu';
+
+  @override
+  String get routineHintWhiteDays => '13–15 Hijri';
+
+  @override
+  String routineHintQuranWird(int done, int target) {
+    return '$done/$target pages';
+  }
+
+  @override
+  String get routineHintPrivate => 'Private';
+
+  @override
+  String get routineHintDaily => 'Daily';
+
+  @override
+  String get routineHintWeekly => 'Weekly';
+
+  @override
+  String get fastingBannerWhiteDaysToday => 'White Days Fasting • 13–15 Hijri';
+
+  @override
+  String fastingBannerWhiteDaysInDays(int days) {
+    return 'White Days 13–15 begin in $days day(s)';
+  }
+
+  @override
+  String get fastingBannerTomorrowMonday => 'Tomorrow is Monday — Sunnah Fast';
+
+  @override
+  String get fastingBannerTomorrowThursday =>
+      'Tomorrow is Thursday — Sunnah Fast';
+
+  @override
+  String get fastingBannerTodayMonday => 'Monday Sunnah Fast today';
+
+  @override
+  String get fastingBannerTodayThursday => 'Thursday Sunnah Fast today';
+
+  @override
+  String fastingBannerNextSunnah(int days) {
+    return 'Next Sunnah Fast in $days days';
+  }
+
+  @override
+  String get fastingSuhoorReminderLabel => 'Eve reminder (21:00)';
+
+  @override
+  String get fastingReminderEnabledToast =>
+      'Evening-before fasting reminders scheduled';
+
+  @override
+  String get fastingReminderDisabledToast => 'Fasting reminders turned off';
+
+  @override
+  String get routineEditorAddTitle => 'Add Custom Routine';
+
+  @override
+  String get routineEditorEditTitle => 'Edit Routine';
+
+  @override
+  String get routineEditorNameLabel => 'Habit name';
+
+  @override
+  String get routineEditorNameHint => 'e.g. Istighfar 100x, Surah Al-Mulk...';
+
+  @override
+  String get routineEditorCategoryLabel => 'Category';
+
+  @override
+  String get routineEditorScheduleLabel => 'Schedule';
+
+  @override
+  String get routineScheduleDaily => 'Daily';
+
+  @override
+  String get routineScheduleWeekly => 'Weekly';
+
+  @override
+  String get routineScheduleMonThu => 'Mon / Thu';
+
+  @override
+  String get routineScheduleWhiteDays => 'White Days (13–15)';
+
+  @override
+  String get routineEditorTargetLabel => 'Daily target count';
+
+  @override
+  String get routineEditorReminderLabel => 'Local reminder';
+
+  @override
+  String get routineEditorReminderOff => 'Off';
+
+  @override
+  String get routineEditorDisableRoutine => 'Hide routine';
+
+  @override
+  String get routineEditorEnableRoutine => 'Enable routine';
+
+  @override
+  String get routineEditorDeleteRoutine => 'Delete routine';
+
+  @override
+  String get routineEditorNameRequired => 'Please enter a habit name';
+
+  @override
+  String get routineConsistencyTitle => 'Monthly Consistency';
+
+  @override
+  String get routineLast28Days => 'Last 28 days';
+
+  @override
+  String routineActiveDaysSummary(int active) {
+    return '$active active days in the last 28';
+  }
+
+  @override
+  String get routineHeatmapQuiet => 'Quiet';
+
+  @override
+  String get routineHeatmapSteady => 'Steady';
 }
