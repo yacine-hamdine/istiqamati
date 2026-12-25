@@ -301,6 +301,9 @@ class PackRepositoryImpl implements PackRepository {
         installedAt: now,
       );
     } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) {
+        throw const PackDownloadCancelledException();
+      }
       throw PackDownloadException(
         error.message ?? 'Network error while downloading ${pack.packId}.',
         cause: error,

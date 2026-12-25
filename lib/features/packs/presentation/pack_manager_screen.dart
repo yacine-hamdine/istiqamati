@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:istiqamati/core/theme/app_theme.dart';
+import 'package:istiqamati/core/widgets/istiqamati_logo.dart';
 import 'package:istiqamati/features/packs/domain/pack_models.dart';
 import 'package:istiqamati/features/packs/presentation/pack_manager_controller.dart';
 import 'package:istiqamati/l10n/app_localizations.dart';
@@ -43,8 +44,18 @@ class PackManagerScreen extends ConsumerWidget {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text(l10n.routePackManager, style: theme.textTheme.titleMedium),
-            Text(l10n.routePackManagerSubtitle, style: theme.textTheme.bodySmall),
+            Text(
+              l10n.routePackManager,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.titleMedium,
+            ),
+            Text(
+              l10n.routePackManagerSubtitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodySmall,
+            ),
           ],
         ),
         actions: <Widget>[
@@ -63,17 +74,32 @@ class PackManagerScreen extends ConsumerWidget {
       ),
       body: SafeArea(
         child: asyncState.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                const IstiqamatiEmblem(size: 48),
+                const SizedBox(height: AppSpacing.lg),
+                SizedBox(
+                  width: 120,
+                  child: LinearProgressIndicator(
+                    minHeight: 2.5,
+                    borderRadius: AppRadii.fullAll,
+                    backgroundColor: context.appColors.surfaceContainer,
+                  ),
+                ),
+              ],
+            ),
+          ),
           error: (_, _) => Center(
             child: Padding(
               padding: const EdgeInsetsDirectional.all(AppSpacing.xl),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  Icon(
-                    Icons.cloud_off_rounded,
-                    size: 40,
-                    color: colorScheme.onSurfaceVariant,
+                  const Opacity(
+                    opacity: 0.72,
+                    child: IstiqamatiEmblem(size: 44),
                   ),
                   const SizedBox(height: AppSpacing.md),
                   Text(
@@ -171,6 +197,26 @@ class _PackManagerBody extends ConsumerWidget {
           if (state.isRefreshing) ...<Widget>[
             const SizedBox(height: AppSpacing.md),
             const LinearProgressIndicator(minHeight: 2),
+          ],
+          if (items.isEmpty) ...<Widget>[
+            const SizedBox(height: AppSpacing.xxxl),
+            Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  const Opacity(
+                    opacity: 0.72,
+                    child: IstiqamatiEmblem(size: 44),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    l10n.packsStorageEmpty,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
           ],
           if (quranText.isNotEmpty) ...<Widget>[
             const SizedBox(height: AppSpacing.xl),
@@ -296,7 +342,18 @@ class _StorageSummaryCard extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             if (total == 0)
-              Text(l10n.packsStorageEmpty, style: theme.textTheme.bodySmall)
+              Row(
+                children: <Widget>[
+                  const IstiqamatiEmblem(size: 20, excludeFromSemantics: true),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      l10n.packsStorageEmpty,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ),
+                ],
+              )
             else
               Wrap(
                 spacing: AppSpacing.lg,
@@ -660,6 +717,7 @@ class _PackCard extends ConsumerWidget {
     WidgetRef ref,
     AppLocalizations l10n,
   ) async {
+    final controller = ref.read(packManagerControllerProvider.notifier);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -678,9 +736,7 @@ class _PackCard extends ConsumerWidget {
       ),
     );
     if (confirmed == true) {
-      await ref
-          .read(packManagerControllerProvider.notifier)
-          .deletePack(item.descriptor.packId);
+      await controller.deletePack(item.descriptor.packId);
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(

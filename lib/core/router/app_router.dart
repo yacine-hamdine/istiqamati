@@ -60,7 +60,8 @@ abstract final class AppRoutes {
     String chapterNumber, {
     String? title,
   }) {
-    final encodedChapter = Uri.encodeComponent(chapterNumber);
+    final safeChapter = chapterNumber.trim().isEmpty ? '1' : chapterNumber;
+    final encodedChapter = Uri.encodeComponent(safeChapter);
     if (title != null && title.trim().isNotEmpty) {
       return '/library/hadith/$bookKey/chapter/$encodedChapter?title=${Uri.encodeQueryComponent(title)}';
     }
@@ -213,9 +214,9 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
                         path: 'chapter/:chapterNumber',
                         builder: (context, state) => HadithChapterScreen(
                           bookKey: state.pathParameters['bookKey'] ?? '',
-                          chapterNumber: Uri.decodeComponent(
-                            state.pathParameters['chapterNumber'] ?? '1',
-                          ),
+                          // GoRouter already percent-decodes pathParameters.
+                          chapterNumber:
+                              state.pathParameters['chapterNumber'] ?? '1',
                           chapterTitle: state.uri.queryParameters['title'],
                         ),
                       ),

@@ -6,6 +6,7 @@ import 'package:istiqamati/core/config/support_config.dart';
 import 'package:istiqamati/core/providers/app_preferences_provider.dart';
 import 'package:istiqamati/core/router/app_router.dart';
 import 'package:istiqamati/core/theme/app_theme.dart';
+import 'package:istiqamati/core/widgets/istiqamati_logo.dart';
 import 'package:istiqamati/core/widgets/placeholder_feature_scaffold.dart';
 import 'package:istiqamati/features/prayer/domain/prayer_models.dart';
 import 'package:istiqamati/features/prayer/presentation/notification_reliability_sheet.dart';
@@ -38,13 +39,43 @@ class SettingsScreen extends ConsumerWidget {
         ref.watch(installedPacksSummaryProvider).value ??
         (totalBytes: 0, quranBytes: 0, hadithBytes: 0, count: 0);
 
-    Future<void> reschedule() async {
-      final updated = await ref
-          .read(userSettingsRepositoryProvider)
-          .getSettings();
-      await ref
-          .read(adhanNotificationServiceProvider)
-          .scheduleRollingWindow(settings: updated);
+    Future<void> updateMethod(String method) async {
+      final repo = ref.read(userSettingsRepositoryProvider);
+      final notif = ref.read(adhanNotificationServiceProvider);
+      await repo.updateCalculationMethod(method);
+      try {
+        final updated = await repo.getSettings();
+        await notif.scheduleRollingWindow(settings: updated);
+      } catch (_) {
+        // Non-fatal on unsupported platforms or missing notification permissions.
+      }
+    }
+
+    Future<void> updateMadhab(String madhab) async {
+      final repo = ref.read(userSettingsRepositoryProvider);
+      final notif = ref.read(adhanNotificationServiceProvider);
+      await repo.updateMadhab(madhab);
+      try {
+        final updated = await repo.getSettings();
+        await notif.scheduleRollingWindow(settings: updated);
+      } catch (_) {
+        // Non-fatal on unsupported platforms or missing notification permissions.
+      }
+    }
+
+    Future<void> changeLocale(String code) async {
+      final localeNotifier = ref.read(appLocaleProvider.notifier);
+      final notif = ref.read(adhanNotificationServiceProvider);
+      await localeNotifier.setLocale(Locale(code));
+      if (!context.mounted) return;
+      try {
+        final repo = ref.read(userSettingsRepositoryProvider);
+        await repo.updateLocale(code);
+        final updated = await repo.getSettings();
+        await notif.scheduleRollingWindow(settings: updated);
+      } catch (_) {
+        // Non-fatal in widget tests or when OS permissions are unavailable.
+      }
     }
 
     return Scaffold(
@@ -52,8 +83,18 @@ class SettingsScreen extends ConsumerWidget {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text(l10n.routeSettings, style: theme.textTheme.titleMedium),
-            Text(l10n.routeSettingsSubtitle, style: theme.textTheme.bodySmall),
+            Text(
+              l10n.routeSettings,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.titleMedium,
+            ),
+            Text(
+              l10n.routeSettingsSubtitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodySmall,
+            ),
           ],
         ),
         actions: <Widget>[
@@ -170,9 +211,13 @@ class SettingsScreen extends ConsumerWidget {
                               color: colorScheme.primary,
                             ),
                             const SizedBox(width: AppSpacing.sm),
-                            Text(
-                              l10n.settingsAppLanguage,
-                              style: theme.textTheme.titleSmall,
+                            Expanded(
+                              child: Text(
+                                l10n.settingsAppLanguage,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.titleSmall,
+                              ),
                             ),
                           ],
                         ),
@@ -184,9 +229,7 @@ class SettingsScreen extends ConsumerWidget {
                                 label: l10n.languageArabic,
                                 isSelected: activeLocale.languageCode == 'ar',
                                 textStyle: AppTheme.arabicUi(fontSize: 13),
-                                onTap: () => ref
-                                    .read(appLocaleProvider.notifier)
-                                    .setLocale(const Locale('ar')),
+                                onTap: () => changeLocale('ar'),
                               ),
                             ),
                             const SizedBox(width: AppSpacing.xs),
@@ -194,9 +237,7 @@ class SettingsScreen extends ConsumerWidget {
                               child: _SelectionChip(
                                 label: l10n.languageFrench,
                                 isSelected: activeLocale.languageCode == 'fr',
-                                onTap: () => ref
-                                    .read(appLocaleProvider.notifier)
-                                    .setLocale(const Locale('fr')),
+                                onTap: () => changeLocale('fr'),
                               ),
                             ),
                             const SizedBox(width: AppSpacing.xs),
@@ -204,9 +245,7 @@ class SettingsScreen extends ConsumerWidget {
                               child: _SelectionChip(
                                 label: l10n.languageEnglish,
                                 isSelected: activeLocale.languageCode == 'en',
-                                onTap: () => ref
-                                    .read(appLocaleProvider.notifier)
-                                    .setLocale(const Locale('en')),
+                                onTap: () => changeLocale('en'),
                               ),
                             ),
                           ],
@@ -228,9 +267,13 @@ class SettingsScreen extends ConsumerWidget {
                               color: colorScheme.primary,
                             ),
                             const SizedBox(width: AppSpacing.sm),
-                            Text(
-                              l10n.settingsQuranScript,
-                              style: theme.textTheme.titleSmall,
+                            Expanded(
+                              child: Text(
+                                l10n.settingsQuranScript,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.titleSmall,
+                              ),
                             ),
                           ],
                         ),
@@ -283,9 +326,13 @@ class SettingsScreen extends ConsumerWidget {
                           color: colorScheme.primary,
                         ),
                         const SizedBox(width: AppSpacing.sm),
-                        Text(
-                          l10n.settingsThemeMode,
-                          style: theme.textTheme.titleSmall,
+                        Expanded(
+                          child: Text(
+                            l10n.settingsThemeMode,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.titleSmall,
+                          ),
                         ),
                       ],
                     ),
@@ -344,20 +391,27 @@ class SettingsScreen extends ConsumerWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
-                            Row(
-                              children: <Widget>[
-                                Icon(
-                                  Icons.schedule_rounded,
-                                  size: 20,
-                                  color: colorScheme.primary,
-                                ),
-                                const SizedBox(width: AppSpacing.sm),
-                                Text(
-                                  l10n.settingsCalculationMethod,
-                                  style: theme.textTheme.titleSmall,
-                                ),
-                              ],
+                            Expanded(
+                              child: Row(
+                                children: <Widget>[
+                                  Icon(
+                                    Icons.schedule_rounded,
+                                    size: 20,
+                                    color: colorScheme.primary,
+                                  ),
+                                  const SizedBox(width: AppSpacing.sm),
+                                  Flexible(
+                                    child: Text(
+                                      l10n.settingsCalculationMethod,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: theme.textTheme.titleSmall,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
+                            const SizedBox(width: AppSpacing.sm),
                             Text(
                               activeMethod.angleLabel,
                               style: AppTheme.tabular(
@@ -376,71 +430,41 @@ class SettingsScreen extends ConsumerWidget {
                               isSelected:
                                   activeMethod ==
                                   PrayerCalculationMethodId.algeria,
-                              onTap: () async {
-                                await ref
-                                    .read(userSettingsRepositoryProvider)
-                                    .updateCalculationMethod('algeria');
-                                await reschedule();
-                              },
+                              onTap: () => updateMethod('algeria'),
                             ),
                             _CompactChip(
                               label: l10n.methodMwl,
                               isSelected:
                                   activeMethod == PrayerCalculationMethodId.mwl,
-                              onTap: () async {
-                                await ref
-                                    .read(userSettingsRepositoryProvider)
-                                    .updateCalculationMethod('mwl');
-                                await reschedule();
-                              },
+                              onTap: () => updateMethod('mwl'),
                             ),
                             _CompactChip(
                               label: l10n.methodUmmAlQura,
                               isSelected:
                                   activeMethod ==
                                   PrayerCalculationMethodId.ummAlQura,
-                              onTap: () async {
-                                await ref
-                                    .read(userSettingsRepositoryProvider)
-                                    .updateCalculationMethod('umm_al_qura');
-                                await reschedule();
-                              },
+                              onTap: () => updateMethod('umm_al_qura'),
                             ),
                             _CompactChip(
                               label: l10n.methodIsna,
                               isSelected:
                                   activeMethod ==
                                   PrayerCalculationMethodId.isna,
-                              onTap: () async {
-                                await ref
-                                    .read(userSettingsRepositoryProvider)
-                                    .updateCalculationMethod('isna');
-                                await reschedule();
-                              },
+                              onTap: () => updateMethod('isna'),
                             ),
                             _CompactChip(
                               label: l10n.methodEgyptian,
                               isSelected:
                                   activeMethod ==
                                   PrayerCalculationMethodId.egyptian,
-                              onTap: () async {
-                                await ref
-                                    .read(userSettingsRepositoryProvider)
-                                    .updateCalculationMethod('egyptian');
-                                await reschedule();
-                              },
+                              onTap: () => updateMethod('egyptian'),
                             ),
                             _CompactChip(
                               label: l10n.methodKarachi,
                               isSelected:
                                   activeMethod ==
                                   PrayerCalculationMethodId.karachi,
-                              onTap: () async {
-                                await ref
-                                    .read(userSettingsRepositoryProvider)
-                                    .updateCalculationMethod('karachi');
-                                await reschedule();
-                              },
+                              onTap: () => updateMethod('karachi'),
                             ),
                           ],
                         ),
@@ -465,12 +489,7 @@ class SettingsScreen extends ConsumerWidget {
                               child: _SelectionChip(
                                 label: l10n.madhabShafi,
                                 isSelected: activeMadhab == PrayerMadhab.shafi,
-                                onTap: () async {
-                                  await ref
-                                      .read(userSettingsRepositoryProvider)
-                                      .updateMadhab('shafi');
-                                  await reschedule();
-                                },
+                                onTap: () => updateMadhab('shafi'),
                               ),
                             ),
                             const SizedBox(width: AppSpacing.xs),
@@ -478,12 +497,7 @@ class SettingsScreen extends ConsumerWidget {
                               child: _SelectionChip(
                                 label: l10n.madhabHanafi,
                                 isSelected: activeMadhab == PrayerMadhab.hanafi,
-                                onTap: () async {
-                                  await ref
-                                      .read(userSettingsRepositoryProvider)
-                                      .updateMadhab('hanafi');
-                                  await reschedule();
-                                },
+                                onTap: () => updateMadhab('hanafi'),
                               ),
                             ),
                           ],
@@ -615,7 +629,10 @@ class SettingsScreen extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
-                _SectionLabel(text: l10n.settingsOfflinePacks),
+                Flexible(
+                  child: _SectionLabel(text: l10n.settingsOfflinePacks),
+                ),
+                const SizedBox(width: AppSpacing.sm),
                 Text(
                   l10n.settingsStorageTotal(_formatMb(packsSummary.totalBytes)),
                   style: AppTheme.tabular(theme.textTheme.labelSmall!),
@@ -633,20 +650,27 @@ class SettingsScreen extends ConsumerWidget {
                     const SizedBox(height: AppSpacing.sm),
                     Row(
                       children: <Widget>[
-                        _LegendDot(
-                          color: colorScheme.primary,
-                          label: l10n.settingsStorageQuran(
-                            _formatMb(packsSummary.quranBytes),
+                        Expanded(
+                          child: Wrap(
+                            spacing: AppSpacing.md,
+                            runSpacing: AppSpacing.xs,
+                            children: <Widget>[
+                              _LegendDot(
+                                color: colorScheme.primary,
+                                label: l10n.settingsStorageQuran(
+                                  _formatMb(packsSummary.quranBytes),
+                                ),
+                              ),
+                              _LegendDot(
+                                color: colorScheme.secondary,
+                                label: l10n.settingsStorageHadith(
+                                  _formatMb(packsSummary.hadithBytes),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        const SizedBox(width: AppSpacing.md),
-                        _LegendDot(
-                          color: colorScheme.secondary,
-                          label: l10n.settingsStorageHadith(
-                            _formatMb(packsSummary.hadithBytes),
-                          ),
-                        ),
-                        const Spacer(),
+                        const SizedBox(width: AppSpacing.sm),
                         TextButton(
                           style: TextButton.styleFrom(
                             visualDensity: VisualDensity.compact,
@@ -699,6 +723,10 @@ class SettingsScreen extends ConsumerWidget {
                       context: context,
                       applicationName: l10n.appTitle,
                       applicationVersion: SupportConfig.appVersion,
+                      applicationIcon: const Padding(
+                        padding: EdgeInsets.only(top: AppSpacing.md),
+                        child: IstiqamatiEmblem(size: 48),
+                      ),
                     ),
                   ),
                   const Divider(height: 1),

@@ -17,6 +17,8 @@ final FutureProvider<List<AdhkarCategory>> adhkarCategoriesProvider =
 /// Persists daily Adhkar tap counts in `SharedPreferences` keyed by local date
 /// (`adhkar_counts_YYYY-MM-DD`).
 class AdhkarProgressNotifier extends Notifier<Map<String, int>> {
+  String _loadedDateKey = '';
+
   String _todayKey() {
     final now = DateTime.now();
     final m = now.month.toString().padLeft(2, '0');
@@ -24,54 +26,81 @@ class AdhkarProgressNotifier extends Notifier<Map<String, int>> {
     return 'adhkar_counts_${now.year}-$m-$d';
   }
 
-  @override
-  Map<String, int> build() {
-    final prefs = ref.watch(sharedPreferencesProvider);
-    final raw = prefs.getString(_todayKey());
+  Map<String, int> _loadForKey(String key) {
+    final prefs = ref.read(sharedPreferencesProvider);
+    final raw = prefs.getString(key);
     if (raw == null || raw.isEmpty) return const <String, int>{};
     try {
       final decoded = jsonDecode(raw) as Map<String, Object?>;
       return decoded.map(
-        (key, value) => MapEntry(key, (value as num?)?.toInt() ?? 0),
+        (k, value) => MapEntry(k, (value as num?)?.toInt() ?? 0),
       );
     } catch (_) {
       return const <String, int>{};
     }
   }
 
+  Map<String, int> _currentDayState() {
+    final today = _todayKey();
+    if (_loadedDateKey != today) {
+      _loadedDateKey = today;
+      return _loadForKey(today);
+    }
+    return state;
+  }
+
+  @override
+  Map<String, int> build() {
+    ref.watch(sharedPreferencesProvider);
+    final today = _todayKey();
+    _loadedDateKey = today;
+    return _loadForKey(today);
+  }
+
   /// Increments count for [itemId] up to [targetCount] and persists it.
   /// Returns `true` on the exact tap that completes [targetCount].
   bool increment(String itemId, int targetCount) {
-    final current = state[itemId] ?? 0;
+    final base = _currentDayState();
+    final current = base[itemId] ?? 0;
     if (current >= targetCount) return false;
 
     final next = current + 1;
-    final updated = Map<String, int>.from(state)..[itemId] = next;
+    final updated = Map<String, int>.from(base)..[itemId] = next;
     state = updated;
     _persist(updated);
     return next == targetCount;
   }
 
   void resetItem(String itemId) {
-    if (!state.containsKey(itemId)) return;
-    final updated = Map<String, int>.from(state)..remove(itemId);
+    final base = _currentDayState();
+    if (!base.containsKey(itemId)) {
+      if (state != base) state = base;
+      return;
+    }
+    final updated = Map<String, int>.from(base)..remove(itemId);
     state = updated;
     _persist(updated);
   }
 
   void resetCategory(Iterable<String> itemIds) {
-    final updated = Map<String, int>.from(state);
+    final base = _currentDayState();
+    final updated = Map<String, int>.from(base);
     var changed = false;
     for (final id in itemIds) {
       if (updated.remove(id) != null) changed = true;
     }
-    if (!changed) return;
+    if (!changed) {
+      if (state != base) state = base;
+      return;
+    }
     state = updated;
     _persist(updated);
   }
 
   void _persist(Map<String, int> map) {
-    ref.read(sharedPreferencesProvider).setString(_todayKey(), jsonEncode(map));
+    ref
+        .read(sharedPreferencesProvider)
+        .setString(_loadedDateKey, jsonEncode(map));
   }
 }
 

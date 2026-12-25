@@ -54,6 +54,7 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
           count: safeNext,
         );
 
+    if (!mounted) return;
     final today = normalizeRoutineDate(DateTime.now());
     if (normalizeRoutineDate(selectedDate) == today) {
       ref.invalidate(homeIstiqamaControllerProvider);
@@ -63,12 +64,11 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
   Future<void> _toggleFastingEveReminder(bool enabled) async {
     final l10n = AppLocalizations.of(context);
     final repo = ref.read(userSettingsRepositoryProvider);
+    final notif = ref.read(adhanNotificationServiceProvider);
     await repo.updateAdhkarReminders(fasting: enabled);
     final updated = await repo.getSettings();
     try {
-      await ref
-          .read(adhanNotificationServiceProvider)
-          .scheduleRollingWindow(settings: updated);
+      await notif.scheduleRollingWindow(settings: updated);
     } catch (_) {
       // Safe no-op on non-mobile / widget test platforms.
     }
@@ -90,9 +90,24 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
     if (norm.isAfter(today)) return;
 
     ref.read(selectedRoutineDateProvider.notifier).select(norm);
-    final todayMonday = today.subtract(Duration(days: today.weekday - 1));
-    final selMonday = norm.subtract(Duration(days: norm.weekday - 1));
-    final diffWeeks = selMonday.difference(todayMonday).inDays ~/ 7;
+    final todayMonday = DateTime(
+      today.year,
+      today.month,
+      today.day - (today.weekday - 1),
+    );
+    final selMonday = DateTime(
+      norm.year,
+      norm.month,
+      norm.day - (norm.weekday - 1),
+    );
+    final diffDays = DateTime.utc(
+      selMonday.year,
+      selMonday.month,
+      selMonday.day,
+    ).difference(
+      DateTime.utc(todayMonday.year, todayMonday.month, todayMonday.day),
+    ).inDays;
+    final diffWeeks = diffDays ~/ 7;
     setState(() => _weekOffset = diffWeeks.clamp(-8, 0));
   }
 
@@ -331,7 +346,9 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
                           await ref
                               .read(routinesRepositoryProvider)
                               .setArchived(def.id, archived: false);
-                          ref.invalidate(homeIstiqamaControllerProvider);
+                          if (mounted) {
+                            ref.invalidate(homeIstiqamaControllerProvider);
+                          }
                         },
                       ),
                     ),
@@ -436,11 +453,29 @@ class _WeeklyCalendarStrip extends StatelessWidget {
   final VoidCallback? onPrevWeek;
   final VoidCallback? onNextWeek;
 
+  static const List<String> _arabicWeekdayShort = <String>[
+    'إث',
+    'ثل',
+    'أر',
+    'خم',
+    'جم',
+    'سب',
+    'أح',
+  ];
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final currentMonday = today.subtract(Duration(days: today.weekday - 1));
-    final displayedMonday = currentMonday.add(Duration(days: weekOffset * 7));
+    final currentMonday = DateTime(
+      today.year,
+      today.month,
+      today.day - (today.weekday - 1),
+    );
+    final displayedMonday = DateTime(
+      currentMonday.year,
+      currentMonday.month,
+      currentMonday.day + (weekOffset * 7),
+    );
     final dayFormatter = DateFormat('E', lang);
 
     return Container(
@@ -473,17 +508,26 @@ class _WeeklyCalendarStrip extends StatelessWidget {
           Expanded(
             child: Row(
               children: List<Widget>.generate(7, (i) {
-                final day = displayedMonday.add(Duration(days: i));
+                final day = DateTime(
+                  displayedMonday.year,
+                  displayedMonday.month,
+                  displayedMonday.day + i,
+                );
                 final key = formatRoutineDateKey(day);
                 final isSelected = day == selectedDate;
                 final isToday = day == today;
                 final isFuture = day.isAfter(today);
                 final hasActivity = activeDateKeys.contains(key);
 
-                final labelText = dayFormatter.format(day);
-                final shortLabel = labelText.length > 3
-                    ? labelText.substring(0, 3)
-                    : labelText;
+                final String shortLabel;
+                if (lang == 'ar') {
+                  shortLabel = _arabicWeekdayShort[i];
+                } else {
+                  final labelText = dayFormatter.format(day);
+                  shortLabel = labelText.length > 3
+                      ? labelText.substring(0, 3)
+                      : labelText;
+                }
 
                 return Expanded(
                   child: InkWell(
@@ -602,13 +646,17 @@ class _BackfillChip extends StatelessWidget {
       children: [
         Icon(Icons.history_rounded, size: 14, color: cs.secondary),
         const SizedBox(width: AppSpacing.xs),
-        Text(
-          l10n.routinesBackfillBanner(formatted),
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+        Expanded(
+          child: Text(
+            l10n.routinesBackfillBanner(formatted),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+          ),
         ),
-        const Spacer(),
+        const SizedBox(width: AppSpacing.xs),
         TextButton(
           style: TextButton.styleFrom(
             visualDensity: VisualDensity.compact,

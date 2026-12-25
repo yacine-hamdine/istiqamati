@@ -7,6 +7,24 @@ import 'package:istiqamati/features/calendar/domain/hijri_models.dart';
 class HijriCalendarService {
   const HijriCalendarService();
 
+  /// Supported Umm al-Qura lookup table bounds in `package:hijri` 3.0.1.
+  static const int minHijriYear = 1356;
+  static const int maxHijriYear = 1500;
+
+  static int _calendarDaysBetween(DateTime from, DateTime to) {
+    final startUtc = DateTime.utc(from.year, from.month, from.day);
+    final endUtc = DateTime.utc(to.year, to.month, to.day);
+    return endUtc.difference(startUtc).inDays;
+  }
+
+  static ({int year, int month}) _clampYearMonth(int year, int month) {
+    final total = (year * 12) + (month - 1);
+    const minTotal = minHijriYear * 12;
+    const maxTotal = (maxHijriYear * 12) + 11;
+    final clamped = total.clamp(minTotal, maxTotal);
+    return (year: clamped ~/ 12, month: (clamped % 12) + 1);
+  }
+
   static const Map<int, String> _monthsEn = <int, String>{
     1: 'Muharram',
     2: 'Safar',
@@ -65,7 +83,11 @@ class HijriCalendarService {
   /// (`-2..+2`) for local moon sighting alignment.
   HijriDateValue toHijri(DateTime gregorian, {int offsetDays = 0}) {
     final normalized = DateTime(gregorian.year, gregorian.month, gregorian.day);
-    final shifted = normalized.add(Duration(days: offsetDays.clamp(-2, 2)));
+    final shifted = DateTime(
+      normalized.year,
+      normalized.month,
+      normalized.day + offsetDays.clamp(-2, 2),
+    );
     final h = HijriCalendar.fromDate(shifted);
 
     return HijriDateValue(
@@ -85,17 +107,24 @@ class HijriCalendarService {
     int hDay, {
     int offsetDays = 0,
   }) {
-    final base = HijriCalendar().hijriToGregorian(hYear, hMonth, hDay);
+    final safe = _clampYearMonth(hYear, hMonth);
+    final maxDay = daysInMonth(safe.year, safe.month);
+    final base = HijriCalendar().hijriToGregorian(
+      safe.year,
+      safe.month,
+      hDay.clamp(1, maxDay),
+    );
     return DateTime(
       base.year,
       base.month,
-      base.day,
-    ).subtract(Duration(days: offsetDays.clamp(-2, 2)));
+      base.day - offsetDays.clamp(-2, 2),
+    );
   }
 
   /// Returns the number of days in the specified Hijri month (29 or 30).
   int daysInMonth(int hYear, int hMonth) {
-    return HijriCalendar().getDaysInMonth(hYear, hMonth);
+    final safe = _clampYearMonth(hYear, hMonth);
+    return HijriCalendar().getDaysInMonth(safe.year, safe.month);
   }
 
   bool isWhiteDay(int hDay) => hDay >= 13 && hDay <= 15;
@@ -103,12 +132,16 @@ class HijriCalendarService {
   bool isOddLastTenRamadan(int hMonth, int hDay) =>
       hMonth == 9 && hDay >= 21 && hDay.isOdd;
 
-  /// Advances a `(year, month)` Hijri pair by [deltaMonths].
+  /// Advances a `(year, month)` Hijri pair by [deltaMonths], clamped within
+  /// the supported Umm al-Qura calendar range (`1356..1500 AH`).
   ({int year, int month}) shiftMonth(int year, int month, int deltaMonths) {
-    final total = (year * 12) + (month - 1) + deltaMonths;
-    final nextYear = total ~/ 12;
-    final nextMonth = (total % 12) + 1;
-    return (year: nextYear, month: nextMonth);
+    return _clampYearMonth(year, month + deltaMonths);
+  }
+
+  /// Returns `true` if stepping by [deltaMonths] stays within supported bounds.
+  bool canShiftMonth(int year, int month, int deltaMonths) {
+    final target = shiftMonth(year, month, deltaMonths);
+    return target.year != year || target.month != month;
   }
 
   /// Builds a Monday-first dual calendar grid for the requested Hijri month.
@@ -118,18 +151,30 @@ class HijriCalendarService {
     int offsetDays = 0,
     DateTime? today,
   }) {
+    final safe = _clampYearMonth(year, month);
+    final safeYear = safe.year;
+    final safeMonth = safe.month;
     final now = today ?? DateTime.now();
     final todayNorm = DateTime(now.year, now.month, now.day);
-    final length = daysInMonth(year, month);
-    final firstGregorian = toGregorian(year, month, 1, offsetDays: offsetDays);
+    final length = daysInMonth(safeYear, safeMonth);
+    final firstGregorian = toGregorian(
+      safeYear,
+      safeMonth,
+      1,
+      offsetDays: offsetDays,
+    );
     final leadingEmptyCells = (firstGregorian.weekday - DateTime.monday) % 7;
 
     final cells = <HijriCalendarDayCell>[];
     for (var day = 1; day <= length; day++) {
-      final greg = firstGregorian.add(Duration(days: day - 1));
+      final greg = DateTime(
+        firstGregorian.year,
+        firstGregorian.month,
+        firstGregorian.day + (day - 1),
+      );
       final hijri = HijriDateValue(
-        year: year,
-        month: month,
+        year: safeYear,
+        month: safeMonth,
         day: day,
         gregorianDate: greg,
         monthLength: length,
@@ -139,18 +184,22 @@ class HijriCalendarService {
           hijri: hijri,
           isToday: greg == todayNorm,
           isWhiteDay: isWhiteDay(day),
-          isSpecialEventDay: _isKeyEventDay(month, day),
+          isSpecialEventDay: _isKeyEventDay(safeMonth, day),
         ),
       );
     }
 
     return HijriMonthCalendar(
-      year: year,
-      month: month,
+      year: safeYear,
+      month: safeMonth,
       leadingEmptyCells: leadingEmptyCells,
       days: cells,
       firstGregorian: firstGregorian,
-      lastGregorian: firstGregorian.add(Duration(days: length - 1)),
+      lastGregorian: DateTime(
+        firstGregorian.year,
+        firstGregorian.month,
+        firstGregorian.day + (length - 1),
+      ),
     );
   }
 
@@ -184,7 +233,7 @@ class HijriCalendarService {
         greg = toGregorian(targetYear, hMonth, hDay, offsetDays: offsetDays);
       }
 
-      final diff = isOngoing ? 0 : greg.difference(todayNorm).inDays;
+      final diff = isOngoing ? 0 : _calendarDaysBetween(todayNorm, greg);
       return IslamicEventOccurrence(
         type: type,
         hijriYear: targetYear,
@@ -209,7 +258,10 @@ class HijriCalendarService {
               hijriMonth: 9,
               hijriDay: night,
               gregorianDate: greg,
-              daysRemaining: greg.difference(todayNorm).inDays.clamp(0, 400),
+              daysRemaining: _calendarDaysBetween(
+                todayNorm,
+                greg,
+              ).clamp(0, 400),
               isOngoing: todayHijri.day == night,
             );
           }
@@ -223,7 +275,7 @@ class HijriCalendarService {
         hijriMonth: 9,
         hijriDay: 27,
         gregorianDate: greg,
-        daysRemaining: greg.difference(todayNorm).inDays.clamp(0, 400),
+        daysRemaining: _calendarDaysBetween(todayNorm, greg).clamp(0, 400),
         isOngoing: false,
       );
     }
@@ -262,7 +314,7 @@ class HijriCalendarService {
         hijriMonth: targetMonth.month,
         hijriDay: 13,
         gregorianDate: greg,
-        daysRemaining: greg.difference(todayNorm).inDays.clamp(0, 400),
+        daysRemaining: _calendarDaysBetween(todayNorm, greg).clamp(0, 400),
         isOngoing: false,
       );
     }

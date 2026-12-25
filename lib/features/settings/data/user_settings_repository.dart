@@ -103,6 +103,15 @@ class UserSettingsRepository {
     );
   }
 
+  Future<void> updateLocale(String locale) {
+    return _update(
+      UserSettingsTableCompanion(
+        locale: Value<String>(locale),
+        updatedAt: Value<DateTime>(DateTime.now()),
+      ),
+    );
+  }
+
   Future<void> updatePrayerReminder({
     required String prayerKey,
     required bool enabled,

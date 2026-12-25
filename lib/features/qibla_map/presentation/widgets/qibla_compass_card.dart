@@ -73,11 +73,17 @@ class _QiblaCompassCardState extends ConsumerState<QiblaCompassCard> {
       longitude: widget.longitude,
     );
 
-    ref.listen<AsyncValue<CompassEvent?>>(compassEventsProvider, (_, next) {
-      final event = next.value;
-      if (event == null) return;
-      setState(() => _handleCompassEvent(event, qibla, mathSvc));
-    });
+    // Only subscribe to live compass events and trigger alignment haptics when
+    // this widget's tab/route is visible (TickerMode is false on inactive
+    // IndexedStack tabs in StatefulShellRoute).
+    final isVisible = TickerMode.valuesOf(context).enabled;
+    if (isVisible) {
+      ref.listen<AsyncValue<CompassEvent?>>(compassEventsProvider, (_, next) {
+        final event = next.value;
+        if (event == null || !mounted) return;
+        setState(() => _handleCompassEvent(event, qibla, mathSvc));
+      });
+    }
 
     final heading = _smoothedHeading;
     final isAligned =
@@ -259,18 +265,22 @@ class _QiblaCompassCardState extends ConsumerState<QiblaCompassCard> {
                         : cs.onSurfaceVariant,
                   ),
                   const SizedBox(width: AppSpacing.xs),
-                  Text(
-                    isAligned
-                        ? l10n.qiblaAlignedBadge
-                        : needleAngleDeg > 0
-                        ? l10n.qiblaTurnRight(needleAngleDeg.abs().round())
-                        : l10n.qiblaTurnLeft(needleAngleDeg.abs().round()),
-                    style: AppTheme.tabular(
-                      Theme.of(context).textTheme.labelSmall!.copyWith(
-                        color: isAligned
-                            ? cs.onPrimaryContainer
-                            : cs.onSurfaceVariant,
-                        fontWeight: FontWeight.w600,
+                  Flexible(
+                    child: Text(
+                      isAligned
+                          ? l10n.qiblaAlignedBadge
+                          : needleAngleDeg > 0
+                          ? l10n.qiblaTurnRight(needleAngleDeg.abs().round())
+                          : l10n.qiblaTurnLeft(needleAngleDeg.abs().round()),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.tabular(
+                        Theme.of(context).textTheme.labelSmall!.copyWith(
+                          color: isAligned
+                              ? cs.onPrimaryContainer
+                              : cs.onSurfaceVariant,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ),

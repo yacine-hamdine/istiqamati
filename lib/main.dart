@@ -6,8 +6,7 @@ import 'package:istiqamati/core/database/database_provider.dart';
 import 'package:istiqamati/core/providers/app_preferences_provider.dart';
 import 'package:istiqamati/core/router/app_router.dart';
 import 'package:istiqamati/core/theme/app_theme.dart';
-import 'package:istiqamati/features/prayer/data/adhan_notification_service.dart';
-import 'package:istiqamati/features/prayer/data/prayer_calculator_service.dart';
+import 'package:istiqamati/features/prayer/presentation/prayer_providers.dart';
 import 'package:istiqamati/features/settings/data/user_settings_repository.dart';
 import 'package:istiqamati/l10n/app_localizations.dart';
 
@@ -21,10 +20,9 @@ Future<void> main() async {
     ],
   );
 
-  // Initialize timezone data, notifications, and background rescheduler.
-  final notifService = AdhanNotificationService(
-    calculator: const PrayerCalculatorService(),
-  );
+  // Initialize timezone data, notifications, and background rescheduler on the
+  // shared provider instance so UI screens reuse the initialized service.
+  final notifService = container.read(adhanNotificationServiceProvider);
   try {
     await notifService.initialize();
     final settings = await UserSettingsRepository(

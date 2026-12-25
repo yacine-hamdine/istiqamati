@@ -27,12 +27,19 @@ final Provider<NearbyPlacesRepository> nearbyPlacesRepositoryProvider =
 
 /// Streams magnetometer compass headings on mobile platforms. Overridable in
 /// widget tests so native event channels are never touched.
+///
+/// Uses `autoDispose` so Android's 33Hz magnetometer/accelerometer sensors
+/// unregister as soon as no active Qibla screen is listening.
 final StreamProvider<CompassEvent?> compassEventsProvider =
-    StreamProvider<CompassEvent?>((ref) {
+    StreamProvider.autoDispose<CompassEvent?>((ref) {
       if (kIsWeb || !(Platform.isAndroid || Platform.isIOS)) {
         return const Stream<CompassEvent?>.empty();
       }
-      return FlutterCompass.events ?? const Stream<CompassEvent?>.empty();
+      final stream = FlutterCompass.events;
+      if (stream == null) {
+        return const Stream<CompassEvent?>.empty();
+      }
+      return stream.handleError((Object _, StackTrace _) {});
     });
 
 /// Streams locally cached mosques and halal places from Drift. Overridable in

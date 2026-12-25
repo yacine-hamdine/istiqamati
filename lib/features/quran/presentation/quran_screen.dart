@@ -97,10 +97,22 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
               children: <Widget>[
-                Text(l10n.navQuran, style: theme.textTheme.headlineMedium),
-                Text(
-                  l10n.quranSurahsOfflineCount,
-                  style: AppTheme.tabular(theme.textTheme.labelSmall!),
+                Expanded(
+                  child: Text(
+                    l10n.navQuran,
+                    style: theme.textTheme.headlineMedium,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Flexible(
+                  child: Text(
+                    l10n.quranSurahsOfflineCount,
+                    style: AppTheme.tabular(theme.textTheme.labelSmall!),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               ],
             ),
@@ -277,10 +289,14 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
                         child: Column(
                           children: List<Widget>.generate(juzList.length, (i) {
                             final juz = juzList[i];
-                            final startMeta = surahs.isNotEmpty
+                            final startMeta =
+                                juz.startSurah >= 1 &&
+                                    juz.startSurah <= surahs.length
                                 ? surahs[juz.startSurah - 1]
                                 : null;
-                            final endMeta = surahs.isNotEmpty
+                            final endMeta =
+                                juz.endSurah >= 1 &&
+                                    juz.endSurah <= surahs.length
                                 ? surahs[juz.endSurah - 1]
                                 : null;
                             return Column(
@@ -530,10 +546,14 @@ class _ContinueReadingBanner extends StatelessWidget {
                       children: <Widget>[
                         Row(
                           children: <Widget>[
-                            Text(
-                              l10n.quranContinueReading.toUpperCase(),
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                color: appColors.onHeroMuted,
+                            Flexible(
+                              child: Text(
+                                l10n.quranContinueReading.toUpperCase(),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: appColors.onHeroMuted,
+                                ),
                               ),
                             ),
                             const SizedBox(width: AppSpacing.sm),
@@ -562,10 +582,14 @@ class _ContinueReadingBanner extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.baseline,
                           textBaseline: TextBaseline.alphabetic,
                           children: <Widget>[
-                            Text(
-                              meta.transliteration,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                color: appColors.onHero,
+                            Flexible(
+                              child: Text(
+                                meta.transliteration,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  color: appColors.onHero,
+                                ),
                               ),
                             ),
                             const SizedBox(width: AppSpacing.sm),
@@ -910,7 +934,12 @@ class _SearchResultsSection extends StatelessWidget {
               child: Column(
                 children: List<Widget>.generate(ayahHits.length, (i) {
                   final hit = ayahHits[i];
-                  final meta = allSurahs[hit.surah - 1];
+                  final meta =
+                      hit.surah >= 1 && hit.surah <= allSurahs.length
+                      ? allSurahs[hit.surah - 1]
+                      : null;
+                  final surahTitle =
+                      meta?.transliteration ?? 'Surah ${hit.surah}';
                   return Column(
                     children: <Widget>[
                       if (i > 0) const Divider(height: 1),
@@ -921,14 +950,19 @@ class _SearchResultsSection extends StatelessWidget {
                         title: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
-                            Text(
-                              '${meta.transliteration} ${hit.surah}:${hit.ayah}',
-                              style: AppTheme.tabular(
-                                theme.textTheme.labelLarge!.copyWith(
-                                  color: colorScheme.primary,
+                            Expanded(
+                              child: Text(
+                                '$surahTitle ${hit.surah}:${hit.ayah}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTheme.tabular(
+                                  theme.textTheme.labelLarge!.copyWith(
+                                    color: colorScheme.primary,
+                                  ),
                                 ),
                               ),
                             ),
+                            const SizedBox(width: AppSpacing.sm),
                             Text(
                               hit.sourceTag.toUpperCase(),
                               style: theme.textTheme.labelSmall,

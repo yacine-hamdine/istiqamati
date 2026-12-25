@@ -61,112 +61,127 @@ class _NamesOfAllahScreenState extends ConsumerState<NamesOfAllahScreen> {
 
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
       showDragHandle: true,
       backgroundColor: cs.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (ctx) => Padding(
-        padding: const EdgeInsets.fromLTRB(24, 4, 24, 28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: cs.secondary.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Text(
-                entry.number.toString().padLeft(2, '0'),
-                style: AppTheme.tabular(
-                  TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: cs.secondary,
+      builder: (ctx) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 4, 24, 28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+                decoration: BoxDecoration(
+                  color: cs.secondary.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  entry.number.toString().padLeft(2, '0'),
+                  style: AppTheme.tabular(
+                    TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: cs.secondary,
+                    ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              entry.nameAr,
-              textDirection: TextDirection.rtl,
-              style: AppTheme.arabicUi(
-                fontSize: 42,
-                fontWeight: FontWeight.w700,
-                color: cs.primary,
-                height: 1.35,
+              const SizedBox(height: 12),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  entry.nameAr,
+                  textDirection: TextDirection.rtl,
+                  style: AppTheme.arabicUi(
+                    fontSize: 42,
+                    fontWeight: FontWeight.w700,
+                    color: cs.primary,
+                    height: 1.35,
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              entry.transliteration,
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              entry.localizedMeaning(lang),
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(color: cs.secondary),
-            ),
-            const SizedBox(height: 16),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: colors.surfaceContainer,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: cs.outlineVariant),
+              const SizedBox(height: 6),
+              Text(
+                entry.transliteration,
+                textAlign: TextAlign.center,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.namesReflectionLabel,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: cs.onSurfaceVariant,
-                      fontWeight: FontWeight.w700,
+              if (lang != 'ar') ...[
+                const SizedBox(height: 4),
+                Text(
+                  entry.localizedMeaning(lang),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: cs.secondary),
+                ),
+              ],
+              const SizedBox(height: 16),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: colors.surfaceContainer,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: cs.outlineVariant),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.namesReflectionLabel,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: cs.onSurfaceVariant,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    entry.localizedReflection(lang),
-                    textDirection: lang == 'ar'
-                        ? TextDirection.rtl
-                        : TextDirection.ltr,
-                    style: lang == 'ar'
-                        ? AppTheme.arabicUi(
-                            fontSize: 16,
-                            height: 1.7,
-                            color: cs.onSurface,
-                          )
-                        : Theme.of(
-                            context,
-                          ).textTheme.bodyMedium?.copyWith(height: 1.55),
-                  ),
-                ],
+                    const SizedBox(height: 6),
+                    Text(
+                      entry.localizedReflection(lang),
+                      textDirection: lang == 'ar'
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
+                      style: lang == 'ar'
+                          ? AppTheme.arabicUi(
+                              fontSize: 16,
+                              height: 1.7,
+                              color: cs.onSurface,
+                            )
+                          : Theme.of(
+                              context,
+                            ).textTheme.bodyMedium?.copyWith(height: 1.55),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton.icon(
-                onPressed: () {
-                  final text =
-                      '${entry.number}. ${entry.nameAr} (${entry.transliteration})\n'
-                      '${entry.localizedMeaning(lang)}\n\n'
-                      '${entry.localizedReflection(lang)}';
-                  SharePlus.instance.share(ShareParams(text: text));
-                },
-                icon: const Icon(Icons.ios_share_rounded, size: 18),
-                label: Text(l10n.commonShare),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: () {
+                    final text = lang == 'ar'
+                        ? '${entry.number}. ${entry.nameAr}\n\n${entry.reflectionAr}'
+                        : '${entry.number}. ${entry.nameAr} (${entry.transliteration})\n'
+                              '${entry.localizedMeaning(lang)}\n\n'
+                              '${entry.localizedReflection(lang)}';
+                    SharePlus.instance.share(ShareParams(text: text));
+                  },
+                  icon: const Icon(Icons.ios_share_rounded, size: 18),
+                  label: Text(l10n.commonShare),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -185,9 +200,15 @@ class _NamesOfAllahScreenState extends ConsumerState<NamesOfAllahScreen> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.routeNamesOfAllah),
+            Text(
+              l10n.routeNamesOfAllah,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
             Text(
               l10n.routeNamesOfAllahSubtitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: Theme.of(
                 context,
               ).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
@@ -295,7 +316,7 @@ class _NamesOfAllahScreenState extends ConsumerState<NamesOfAllahScreen> {
               crossAxisCount: 2,
               mainAxisSpacing: 10,
               crossAxisSpacing: 10,
-              childAspectRatio: 1.08,
+              childAspectRatio: 0.90,
             ),
             itemCount: filtered.length,
             itemBuilder: (context, index) {
@@ -383,35 +404,48 @@ class _NamesOfAllahScreenState extends ConsumerState<NamesOfAllahScreen> {
           ),
           const SizedBox(height: 20),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              OutlinedButton.icon(
-                onPressed: _cardPosition > 0
-                    ? () => setState(() {
-                        _cardPosition--;
-                        _revealed = false;
-                      })
-                    : null,
-                icon: const Icon(Icons.arrow_back_rounded, size: 18),
-                label: Text(l10n.namesPrevious),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: _cardPosition > 0
+                      ? () => setState(() {
+                          _cardPosition--;
+                          _revealed = false;
+                        })
+                      : null,
+                  icon: const Icon(Icons.arrow_back_rounded, size: 18),
+                  label: Text(
+                    l10n.namesPrevious,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ),
+              const SizedBox(width: 8),
               IconButton.filledTonal(
                 tooltip: l10n.namesShuffle,
                 onPressed: _shuffleDeck,
                 icon: const Icon(Icons.shuffle_rounded),
               ),
-              FilledButton.icon(
-                onPressed: _cardPosition < names.length - 1
-                    ? () => setState(() {
-                        _cardPosition++;
-                        _revealed = false;
-                      })
-                    : () => setState(() {
-                        _cardPosition = 0;
-                        _revealed = false;
-                      }),
-                icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-                label: Text(l10n.namesNext),
+              const SizedBox(width: 8),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: _cardPosition < names.length - 1
+                      ? () => setState(() {
+                          _cardPosition++;
+                          _revealed = false;
+                        })
+                      : () => setState(() {
+                          _cardPosition = 0;
+                          _revealed = false;
+                        }),
+                  icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+                  label: Text(
+                    l10n.namesNext,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ),
             ],
           ),
@@ -474,15 +508,19 @@ class _AllahNameCard extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              Text(
-                entry.nameAr,
-                textDirection: TextDirection.rtl,
-                textAlign: TextAlign.center,
-                style: AppTheme.arabicUi(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w700,
-                  color: cs.primary,
-                  height: 1.25,
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  entry.nameAr,
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  style: AppTheme.arabicUi(
+                    fontSize: 26,
+                    fontWeight: FontWeight.w700,
+                    color: cs.primary,
+                    height: 1.25,
+                  ),
                 ),
               ),
               const SizedBox(height: 6),
@@ -563,15 +601,21 @@ class _FlashcardFront extends StatelessWidget {
             ),
           ),
           const Spacer(),
-          Text(
-            entry.nameAr,
-            textDirection: TextDirection.rtl,
-            textAlign: TextAlign.center,
-            style: AppTheme.arabicUi(
-              fontSize: 54,
-              fontWeight: FontWeight.w700,
-              color: cs.primary,
-              height: 1.4,
+          Flexible(
+            flex: 3,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                entry.nameAr,
+                textDirection: TextDirection.rtl,
+                textAlign: TextAlign.center,
+                style: AppTheme.arabicUi(
+                  fontSize: 54,
+                  fontWeight: FontWeight.w700,
+                  color: cs.primary,
+                  height: 1.4,
+                ),
+              ),
             ),
           ),
           const Spacer(),
@@ -617,61 +661,74 @@ class _FlashcardBack extends StatelessWidget {
         borderRadius: BorderRadius.circular(28),
         border: Border.all(color: cs.secondary.withValues(alpha: 0.5)),
       ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            entry.nameAr,
-            textDirection: TextDirection.rtl,
-            style: AppTheme.arabicUi(
-              fontSize: 34,
-              fontWeight: FontWeight.w700,
-              color: cs.primary,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            entry.transliteration,
-            style: Theme.of(
-              context,
-            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            entry.localizedMeaning(lang),
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: cs.secondary,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 20),
-          Divider(height: 1, color: cs.outlineVariant),
-          const SizedBox(height: 18),
-          Text(
-            l10n.namesReflectionLabel,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: cs.onSurfaceVariant,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            entry.localizedReflection(lang),
-            textAlign: TextAlign.center,
-            textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
-            style: lang == 'ar'
-                ? AppTheme.arabicUi(
-                    fontSize: 18,
-                    height: 1.75,
-                    color: cs.onSurface,
-                  )
-                : Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    height: 1.55,
-                    color: cs.onSurface,
+      child: Center(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  entry.nameAr,
+                  textDirection: TextDirection.rtl,
+                  style: AppTheme.arabicUi(
+                    fontSize: 34,
+                    fontWeight: FontWeight.w700,
+                    color: cs.primary,
                   ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                entry.transliteration,
+                textAlign: TextAlign.center,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              if (lang != 'ar') ...[
+                const SizedBox(height: 6),
+                Text(
+                  entry.localizedMeaning(lang),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: cs.secondary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 20),
+              Divider(height: 1, color: cs.outlineVariant),
+              const SizedBox(height: 18),
+              Text(
+                l10n.namesReflectionLabel,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: cs.onSurfaceVariant,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                entry.localizedReflection(lang),
+                textAlign: TextAlign.center,
+                textDirection: lang == 'ar'
+                    ? TextDirection.rtl
+                    : TextDirection.ltr,
+                style: lang == 'ar'
+                    ? AppTheme.arabicUi(
+                        fontSize: 18,
+                        height: 1.75,
+                        color: cs.onSurface,
+                      )
+                    : Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        height: 1.55,
+                        color: cs.onSurface,
+                      ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

@@ -80,15 +80,23 @@ class _NotificationReliabilitySheetState
   bool _isBusy = false;
 
   Future<void> _refresh() async {
+    if (!mounted) return;
     ref.invalidate(notificationReliabilityProvider);
-    await ref.read(notificationReliabilityProvider.future);
+    try {
+      await ref.read(notificationReliabilityProvider.future);
+    } catch (_) {
+      // Non-fatal if status check is unavailable.
+    }
   }
 
   Future<void> _runAction(Future<Object?> Function() action) async {
     setState(() => _isBusy = true);
     try {
       await action();
+      if (!mounted) return;
       await _refresh();
+    } catch (_) {
+      // Non-fatal when OS permission dialog / settings intent is unavailable.
     } finally {
       if (mounted) {
         setState(() => _isBusy = false);
@@ -98,20 +106,21 @@ class _NotificationReliabilitySheetState
 
   Future<void> _rescheduleNow() async {
     final l10n = AppLocalizations.of(context);
+    final repo = ref.read(userSettingsRepositoryProvider);
+    final notifService = ref.read(adhanNotificationServiceProvider);
     setState(() => _isBusy = true);
     try {
-      final settings = await ref
-          .read(userSettingsRepositoryProvider)
-          .getSettings();
-      await ref
-          .read(adhanNotificationServiceProvider)
-          .scheduleRollingWindow(settings: settings);
+      final settings = await repo.getSettings();
+      await notifService.scheduleRollingWindow(settings: settings);
+      if (!mounted) return;
       await _refresh();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(l10n.notifRescheduledToast)),
         );
       }
+    } catch (_) {
+      // Non-fatal if scheduling is blocked by OS permissions.
     } finally {
       if (mounted) {
         setState(() => _isBusy = false);
@@ -134,7 +143,7 @@ class _NotificationReliabilitySheetState
         );
 
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsetsDirectional.fromSTEB(
           AppSpacing.xl,
           AppSpacing.xs,

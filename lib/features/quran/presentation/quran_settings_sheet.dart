@@ -48,7 +48,7 @@ class _QuranSettingsSheet extends ConsumerWidget {
     final hasActivePack = installedPacks.contains(activeScript.packId);
 
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsetsDirectional.fromSTEB(
           AppSpacing.xl,
           AppSpacing.xs,

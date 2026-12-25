@@ -79,38 +79,44 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         ref.read(installedHadithPacksProvider).value ??
         const <InstalledPackRow>[];
 
-    final adhkarFuture = ref
-        .read(adhkarRepositoryProvider)
-        .search(query, limit: 8);
-    final namesFuture = ref
-        .read(knowledgeRepositoryProvider)
-        .searchNames(query, limit: 8);
-    final hadithFuture = installedHadith.isEmpty
-        ? Future<List<HadithSearchHit>>.value(const <HadithSearchHit>[])
-        : ref
-              .read(hadithRepositoryProvider)
-              .searchInstalledHadiths(
+    final adhkarRepo = ref.read(adhkarRepositoryProvider);
+    final knowledgeRepo = ref.read(knowledgeRepositoryProvider);
+    final hadithRepo = ref.read(hadithRepositoryProvider);
+
+    try {
+      final results = await Future.wait<Object>(<Future<Object>>[
+        installedHadith.isEmpty
+            ? Future<List<HadithSearchHit>>.value(const <HadithSearchHit>[])
+            : hadithRepo.searchInstalledHadiths(
                 query,
                 installedPacks: installedHadith,
                 limitPerPack: 5,
                 totalLimit: 12,
-              );
+              ),
+        adhkarRepo.search(query, limit: 8),
+        knowledgeRepo.searchNames(query, limit: 8),
+      ]);
 
-    final results = await Future.wait<Object>(<Future<Object>>[
-      hadithFuture,
-      adhkarFuture,
-      namesFuture,
-    ]);
-
-    if (!mounted || _query != query) return;
-    setState(() {
-      _isSearching = false;
-      _searchResults = _LibrarySearchResults(
-        hadiths: results[0] as List<HadithSearchHit>,
-        adhkar: results[1] as List<AdhkarSearchHit>,
-        names: results[2] as List<AllahNameEntry>,
-      );
-    });
+      if (!mounted || _query != query) return;
+      setState(() {
+        _isSearching = false;
+        _searchResults = _LibrarySearchResults(
+          hadiths: results[0] as List<HadithSearchHit>,
+          adhkar: results[1] as List<AdhkarSearchHit>,
+          names: results[2] as List<AllahNameEntry>,
+        );
+      });
+    } catch (_) {
+      if (!mounted || _query != query) return;
+      setState(() {
+        _isSearching = false;
+        _searchResults = const _LibrarySearchResults(
+          hadiths: <HadithSearchHit>[],
+          adhkar: <AdhkarSearchHit>[],
+          names: <AllahNameEntry>[],
+        );
+      });
+    }
   }
 
   @override

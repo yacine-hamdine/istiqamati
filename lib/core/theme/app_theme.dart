@@ -339,7 +339,11 @@ abstract final class AppTheme {
           return IconThemeData(color: colorScheme.onSurfaceVariant, size: 22);
         }),
         labelTextStyle: WidgetStateProperty.resolveWith<TextStyle>((states) {
-          final base = textTheme.labelSmall!;
+          final base = textTheme.labelSmall!.copyWith(
+            fontSize: 11,
+            letterSpacing: 0,
+            overflow: TextOverflow.ellipsis,
+          );
           if (states.contains(WidgetState.selected)) {
             return base.copyWith(
               color: colorScheme.primary,

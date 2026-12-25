@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -52,9 +52,14 @@ class BackupFileService {
   /// Prompts the user to pick a `.json` backup file and returns its raw UTF-8
   /// contents, or `null` if cancelled.
   Future<String?> pickBackupJson() async {
+    // On Android SAF, `FileType.custom` with `['json']` restricts the picker
+    // strictly to `application/json`, which greys out `.json` files stored as
+    // `text/plain` or `application/octet-stream`. Use `FileType.any` on Android
+    // since `BackupSnapshot.fromJsonString` strictly validates the schema.
+    final useAnyOnAndroid = !kIsWeb && Platform.isAndroid;
     final picked = await FilePicker.pickFile(
-      type: FileType.custom,
-      allowedExtensions: const <String>['json'],
+      type: useAnyOnAndroid ? FileType.any : FileType.custom,
+      allowedExtensions: useAnyOnAndroid ? null : const <String>['json'],
     );
     if (picked == null) return null;
 

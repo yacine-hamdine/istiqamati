@@ -26,9 +26,15 @@ class QiblaScreen extends ConsumerWidget {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.routeQibla),
+            Text(
+              l10n.routeQibla,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
             Text(
               cityName,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: Theme.of(
                 context,
               ).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),

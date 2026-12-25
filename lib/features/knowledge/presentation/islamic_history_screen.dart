@@ -31,7 +31,11 @@ class _IslamicHistoryScreenState extends ConsumerState<IslamicHistoryScreen> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.routeHistory),
+            Text(
+              l10n.routeHistory,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
             Text(
               l10n.historyTimelineSubtitle,
               maxLines: 1,

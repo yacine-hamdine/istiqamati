@@ -59,6 +59,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 
     final year = _displayedYear ?? today.year;
     final month = _displayedMonth ?? today.month;
+    final canGoPrev = service.canShiftMonth(year, month, -1);
+    final canGoNext = service.canShiftMonth(year, month, 1);
     final grid = service.buildMonthGrid(
       year: year,
       month: month,
@@ -91,18 +93,23 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                 Flexible(
                   child: Text(
                     '$localizedMonth $year',
-                    style: theme.textTheme.headlineMedium,
+                    style: theme.textTheme.titleMedium,
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 if (localeCode != 'ar') ...<Widget>[
-                  const SizedBox(width: AppSpacing.sm),
-                  Text(
-                    arabicMonth,
-                    style: AppTheme.arabicUi(
-                      fontSize: 15,
-                      color: colorScheme.primary,
-                      fontWeight: FontWeight.w600,
+                  const SizedBox(width: AppSpacing.xs),
+                  Flexible(
+                    child: Text(
+                      arabicMonth,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.arabicUi(
+                        fontSize: 14,
+                        color: colorScheme.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ],
@@ -110,6 +117,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
             ),
             Text(
               gregorianRange,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: AppTheme.tabular(theme.textTheme.bodySmall!),
             ),
           ],
@@ -122,12 +131,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
           ),
           IconButton(
             tooltip: l10n.commonBack,
-            onPressed: () => _shiftMonth(-1),
+            onPressed: canGoPrev ? () => _shiftMonth(-1) : null,
             icon: const Icon(Icons.chevron_left_rounded),
           ),
           IconButton(
             tooltip: l10n.commonExplore,
-            onPressed: () => _shiftMonth(1),
+            onPressed: canGoNext ? () => _shiftMonth(1) : null,
             icon: const Icon(Icons.chevron_right_rounded),
           ),
         ],
@@ -202,22 +211,27 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                     const SizedBox(height: AppSpacing.md),
                     const Divider(height: 1),
                     const SizedBox(height: AppSpacing.sm),
-                    // Legend
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: <Widget>[
-                        _LegendItem(
-                          color: colorScheme.primary,
-                          filled: true,
-                          label:
-                              '${l10n.calendarToday} (${today.day} ${service.monthName(today.month, localeCode)})',
-                        ),
-                        _LegendItem(
-                          color: colorScheme.secondary,
-                          filled: false,
-                          label: l10n.calendarWhiteDaysLegend,
-                        ),
-                      ],
+                    // Legend (wraps cleanly on 360dp FR/EN screens)
+                    SizedBox(
+                      width: double.infinity,
+                      child: Wrap(
+                        spacing: AppSpacing.md,
+                        runSpacing: AppSpacing.xs,
+                        alignment: WrapAlignment.spaceBetween,
+                        children: <Widget>[
+                          _LegendItem(
+                            color: colorScheme.primary,
+                            filled: true,
+                            label:
+                                '${l10n.calendarToday} (${today.day} ${service.monthName(today.month, localeCode)})',
+                          ),
+                          _LegendItem(
+                            color: colorScheme.secondary,
+                            filled: false,
+                            label: l10n.calendarWhiteDaysLegend,
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -422,33 +436,54 @@ class _SelectedDayCard extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  '${day.day} $monthName ${day.year}',
-                  style: AppTheme.tabular(theme.textTheme.titleSmall!),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  gregLabel,
-                  style: AppTheme.tabular(theme.textTheme.bodySmall!),
-                ),
-              ],
-            ),
-            if (day.isWhiteDay)
-              Chip(
-                label: Text(l10n.calendarWhiteDaysLegend),
-                side: BorderSide(color: theme.colorScheme.secondary),
-                visualDensity: VisualDensity.compact,
-              )
-            else if (day.isOddLastTenRamadan)
-              Chip(
-                label: Text(l10n.eventLaylatAlQadr),
-                backgroundColor: theme.colorScheme.primaryContainer,
-                side: BorderSide.none,
-                visualDensity: VisualDensity.compact,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    '${day.day} $monthName ${day.year}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.tabular(theme.textTheme.titleSmall!),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    gregLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.tabular(theme.textTheme.bodySmall!),
+                  ),
+                ],
               ),
+            ),
+            if (day.isWhiteDay) ...<Widget>[
+              const SizedBox(width: AppSpacing.sm),
+              Flexible(
+                child: Chip(
+                  label: Text(
+                    l10n.calendarWhiteDaysLegend,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  side: BorderSide(color: theme.colorScheme.secondary),
+                  visualDensity: VisualDensity.compact,
+                ),
+              ),
+            ] else if (day.isOddLastTenRamadan) ...<Widget>[
+              const SizedBox(width: AppSpacing.sm),
+              Flexible(
+                child: Chip(
+                  label: Text(
+                    l10n.eventLaylatAlQadr,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  backgroundColor: theme.colorScheme.primaryContainer,
+                  side: BorderSide.none,
+                  visualDensity: VisualDensity.compact,
+                ),
+              ),
+            ],
           ],
         ),
       ),

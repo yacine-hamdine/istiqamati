@@ -65,6 +65,9 @@ class GoogleDriveBackupService {
              ),
            );
 
+  static const String _configuredServerClientId = String.fromEnvironment(
+    'GOOGLE_SERVER_CLIENT_ID',
+  );
   static const String backupFileName = 'istiqamati_backup_v1.json';
   static const List<String> scopes = <String>[DriveApi.driveAppdataScope];
   static const String lastSyncPrefKey = 'drive_last_backup_iso';
@@ -105,7 +108,11 @@ class GoogleDriveBackupService {
     }
     if (_initialized) return;
     try {
-      await GoogleSignIn.instance.initialize();
+      await GoogleSignIn.instance.initialize(
+        serverClientId: _configuredServerClientId.isEmpty
+            ? null
+            : _configuredServerClientId,
+      );
       _initialized = true;
     } catch (e) {
       throw DriveSyncException(
@@ -116,6 +123,10 @@ class GoogleDriveBackupService {
   }
 
   /// Attempts to silently restore an existing signed-in Google session.
+  ///
+  /// Throws [DriveSyncException] with `isServiceUnavailable: true` when Play
+  /// Services or Android OAuth `serverClientId` are not configured so the UI
+  /// can immediately display the offline backup fallback card.
   Future<DriveAccountSummary?> restoreSession() async {
     if (!isPlatformSupported) return null;
     try {
@@ -124,9 +135,25 @@ class GoogleDriveBackupService {
       if (future == null) return null;
       _account = await future;
       return currentAccount;
+    } on GoogleSignInException catch (e) {
+      if (_isUnavailableError(e.code)) {
+        throw DriveSyncException(
+          e.description ?? e.code.name,
+          isServiceUnavailable: true,
+        );
+      }
+      return null;
+    } on DriveSyncException {
+      rethrow;
     } catch (_) {
       return null;
     }
+  }
+
+  static bool _isUnavailableError(GoogleSignInExceptionCode code) {
+    return code == GoogleSignInExceptionCode.uiUnavailable ||
+        code == GoogleSignInExceptionCode.providerConfigurationError ||
+        code == GoogleSignInExceptionCode.clientConfigurationError;
   }
 
   /// Interactive sign-in + narrow `drive.appdata` authorization.
@@ -150,12 +177,9 @@ class GoogleDriveBackupService {
       }
       return currentAccount!;
     } on GoogleSignInException catch (e) {
-      final unavailable =
-          e.code == GoogleSignInExceptionCode.uiUnavailable ||
-          e.code == GoogleSignInExceptionCode.providerConfigurationError;
       throw DriveSyncException(
         e.description ?? e.code.name,
-        isServiceUnavailable: unavailable,
+        isServiceUnavailable: _isUnavailableError(e.code),
       );
     }
   }

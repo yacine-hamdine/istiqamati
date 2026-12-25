@@ -32,6 +32,7 @@ class NearbyMapView extends ConsumerStatefulWidget {
 
 class _NearbyMapViewState extends ConsumerState<NearbyMapView> {
   final MapController _mapController = MapController();
+  late final NetworkTileProvider _tileProvider;
   late LatLng _currentCenter;
   bool _refreshing = false;
   String? _errorNotice;
@@ -40,6 +41,14 @@ class _NearbyMapViewState extends ConsumerState<NearbyMapView> {
   void initState() {
     super.initState();
     _currentCenter = LatLng(widget.userLatitude, widget.userLongitude);
+    // Allocate tile provider once so rebuilds do not leak `http.Client` pools.
+    _tileProvider = NetworkTileProvider(
+      // Mutable map literal required by flutter_map 8.4.0.
+      headers: <String, String>{
+        'User-Agent': OverpassService.userAgent,
+      },
+      silenceExceptions: true,
+    );
   }
 
   @override
@@ -48,7 +57,21 @@ class _NearbyMapViewState extends ConsumerState<NearbyMapView> {
     if (oldWidget.userLatitude != widget.userLatitude ||
         oldWidget.userLongitude != widget.userLongitude) {
       _currentCenter = LatLng(widget.userLatitude, widget.userLongitude);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        try {
+          _mapController.move(_currentCenter, 13.5);
+        } catch (_) {
+          // Ignore if FlutterMap has not completed its initial layout yet.
+        }
+      });
     }
+  }
+
+  @override
+  void dispose() {
+    _mapController.dispose();
+    super.dispose();
   }
 
   Future<void> _refreshArea() async {
@@ -156,44 +179,55 @@ class _NearbyMapViewState extends ConsumerState<NearbyMapView> {
         ),
         const SizedBox(height: AppSpacing.sm),
 
-        // Radius selector + Refresh Area button
-        Row(
+        // Radius selector + Refresh Area button (wraps cleanly on narrow FR/AR screens)
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.xs,
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            for (final km in const <int>[2, 5, 10]) ...[
-              InkWell(
-                onTap: () => ref.read(mapRadiusKmProvider.notifier).select(km),
-                borderRadius: AppRadii.fullAll,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.sm + 2,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: radiusKm == km
-                        ? cs.primaryContainer
-                        : colors.surfaceContainer,
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final km in const <int>[2, 5, 10]) ...[
+                  InkWell(
+                    onTap: () =>
+                        ref.read(mapRadiusKmProvider.notifier).select(km),
                     borderRadius: AppRadii.fullAll,
-                    border: Border.all(
-                      color: radiusKm == km ? cs.primary : cs.outlineVariant,
-                    ),
-                  ),
-                  child: Text(
-                    l10n.mapRadiusKm(km),
-                    style: AppTheme.tabular(
-                      TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.sm + 2,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
                         color: radiusKm == km
-                            ? cs.onPrimaryContainer
-                            : cs.onSurfaceVariant,
+                            ? cs.primaryContainer
+                            : colors.surfaceContainer,
+                        borderRadius: AppRadii.fullAll,
+                        border: Border.all(
+                          color: radiusKm == km
+                              ? cs.primary
+                              : cs.outlineVariant,
+                        ),
+                      ),
+                      child: Text(
+                        l10n.mapRadiusKm(km),
+                        style: AppTheme.tabular(
+                          TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: radiusKm == km
+                                ? cs.onPrimaryContainer
+                                : cs.onSurfaceVariant,
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.xs),
-            ],
-            const Spacer(),
+                  if (km != 10) const SizedBox(width: AppSpacing.xs),
+                ],
+              ],
+            ),
             FilledButton.tonalIcon(
               onPressed: _refreshing ? null : _refreshArea,
               style: FilledButton.styleFrom(
@@ -209,6 +243,8 @@ class _NearbyMapViewState extends ConsumerState<NearbyMapView> {
                   : const Icon(Icons.refresh_rounded, size: 16),
               label: Text(
                 _refreshing ? l10n.mapRefreshingArea : l10n.mapRefreshArea,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: const TextStyle(fontSize: 12),
               ),
             ),
@@ -272,13 +308,7 @@ class _NearbyMapViewState extends ConsumerState<NearbyMapView> {
                     TileLayer(
                       urlTemplate:
                           'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                      tileProvider: NetworkTileProvider(
-                        // Mutable map literal required by flutter_map 8.4.0.
-                        headers: <String, String>{
-                          'User-Agent': OverpassService.userAgent,
-                        },
-                        silenceExceptions: true,
-                      ),
+                      tileProvider: _tileProvider,
                     ),
                     MarkerLayer(
                       markers: [

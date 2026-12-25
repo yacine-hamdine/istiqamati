@@ -14,6 +14,8 @@ Future<void> showPlaceDetailSheet({
 }) {
   return showModalBottomSheet<void>(
     context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
     showDragHandle: true,
     backgroundColor: Theme.of(context).colorScheme.surface,
     shape: const RoundedRectangleBorder(
@@ -84,98 +86,107 @@ class _PlaceDetailSheet extends StatelessWidget {
         ? l10n.mapDistanceAwayMeters((distanceKm * 1000).round())
         : l10n.mapDistanceAwayKm(distanceKm.toStringAsFixed(1));
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.xl,
-        0,
-        AppSpacing.xl,
-        AppSpacing.xxl,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.md,
-                  vertical: AppSpacing.xs,
-                ),
-                decoration: BoxDecoration(
-                  color: badgeColor.withValues(alpha: 0.14),
-                  borderRadius: AppRadii.fullAll,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(typeIcon, size: 14, color: badgeColor),
-                    const SizedBox(width: AppSpacing.xs),
-                    Text(
-                      typeLabel,
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: badgeColor,
-                        fontWeight: FontWeight.w700,
-                      ),
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.xl,
+          0,
+          AppSpacing.xl,
+          AppSpacing.xxl,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Flexible(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                      vertical: AppSpacing.xs,
                     ),
-                  ],
-                ),
-              ),
-              const Spacer(),
-              Text(
-                distanceLabel,
-                style: AppTheme.tabular(
-                  Theme.of(context).textTheme.labelSmall!.copyWith(
-                    color: cs.onSurfaceVariant,
+                    decoration: BoxDecoration(
+                      color: badgeColor.withValues(alpha: 0.14),
+                      borderRadius: AppRadii.fullAll,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(typeIcon, size: 14, color: badgeColor),
+                        const SizedBox(width: AppSpacing.xs),
+                        Flexible(
+                          child: Text(
+                            typeLabel,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.labelSmall
+                                ?.copyWith(
+                                  color: badgeColor,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Text(
+                  distanceLabel,
+                  style: AppTheme.tabular(
+                    Theme.of(context).textTheme.labelSmall!.copyWith(
+                      color: cs.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              place.name,
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+            if (place.address != null || place.openingHours != null) ...[
+              const SizedBox(height: AppSpacing.md),
+              Container(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                decoration: BoxDecoration(
+                  color: colors.surfaceContainer,
+                  borderRadius: AppRadii.mdAll,
+                  border: Border.all(color: cs.outlineVariant),
+                ),
+                child: Column(
+                  children: [
+                    if (place.address != null)
+                      _DetailInfoRow(
+                        icon: Icons.location_on_outlined,
+                        label: l10n.mapAddressLabel,
+                        value: place.address!,
+                      ),
+                    if (place.address != null && place.openingHours != null) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      Divider(height: 1, color: cs.outlineVariant),
+                      const SizedBox(height: AppSpacing.sm),
+                    ],
+                    if (place.openingHours != null)
+                      _DetailInfoRow(
+                        icon: Icons.schedule_rounded,
+                        label: l10n.mapOpeningHoursLabel,
+                        value: place.openingHours!,
+                      ),
+                  ],
                 ),
               ),
             ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Text(
-            place.name,
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
-          if (place.address != null || place.openingHours != null) ...[
-            const SizedBox(height: AppSpacing.md),
-            Container(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              decoration: BoxDecoration(
-                color: colors.surfaceContainer,
-                borderRadius: AppRadii.mdAll,
-                border: Border.all(color: cs.outlineVariant),
-              ),
-              child: Column(
-                children: [
-                  if (place.address != null)
-                    _DetailInfoRow(
-                      icon: Icons.location_on_outlined,
-                      label: l10n.mapAddressLabel,
-                      value: place.address!,
-                    ),
-                  if (place.address != null && place.openingHours != null) ...[
-                    const SizedBox(height: AppSpacing.sm),
-                    Divider(height: 1, color: cs.outlineVariant),
-                    const SizedBox(height: AppSpacing.sm),
-                  ],
-                  if (place.openingHours != null)
-                    _DetailInfoRow(
-                      icon: Icons.schedule_rounded,
-                      label: l10n.mapOpeningHoursLabel,
-                      value: place.openingHours!,
-                    ),
-                ],
-              ),
+            const SizedBox(height: AppSpacing.lg),
+            FilledButton.icon(
+              onPressed: () => _openExternalMaps(context),
+              icon: const Icon(Icons.directions_rounded, size: 18),
+              label: Text(l10n.mapOpenInExternalMaps),
             ),
           ],
-          const SizedBox(height: AppSpacing.lg),
-          FilledButton.icon(
-            onPressed: () => _openExternalMaps(context),
-            icon: const Icon(Icons.directions_rounded, size: 18),
-            label: Text(l10n.mapOpenInExternalMaps),
-          ),
-        ],
+        ),
       ),
     );
   }

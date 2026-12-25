@@ -71,39 +71,34 @@ class RoutinesRepository {
         .watch();
   }
 
-  /// Upserts a completion count (clamped `>= 0`) for [routineId] on [dateKey].
+  /// Atomically upserts a completion count (clamped `>= 0`) for [routineId] on
+  /// [dateKey], safe against rapid double-taps on the `(routineId, dateKey)`
+  /// unique constraint.
   Future<void> setCompletedCount({
     required int routineId,
     required String dateKey,
     required int count,
   }) async {
     final safeCount = count < 0 ? 0 : count;
-    final existing =
-        await (_db.select(_db.routineLogsTable)..where(
-              (t) =>
-                  t.routineId.equals(routineId) & t.dateKey.equals(dateKey),
-            ))
-            .getSingleOrNull();
-
-    if (existing != null) {
-      await (_db.update(
-        _db.routineLogsTable,
-      )..where((t) => t.id.equals(existing.id))).write(
-        RoutineLogsTableCompanion(
+    final now = DateTime.now();
+    await _db.into(_db.routineLogsTable).insert(
+      RoutineLogsTableCompanion(
+        routineId: Value<int>(routineId),
+        dateKey: Value<String>(dateKey),
+        completedCount: Value<int>(safeCount),
+        updatedAt: Value<DateTime>(now),
+      ),
+      onConflict: DoUpdate(
+        (_) => RoutineLogsTableCompanion(
           completedCount: Value<int>(safeCount),
-          updatedAt: Value<DateTime>(DateTime.now()),
+          updatedAt: Value<DateTime>(now),
         ),
-      );
-    } else {
-      await _db.into(_db.routineLogsTable).insert(
-        RoutineLogsTableCompanion(
-          routineId: Value<int>(routineId),
-          dateKey: Value<String>(dateKey),
-          completedCount: Value<int>(safeCount),
-          updatedAt: Value<DateTime>(DateTime.now()),
-        ),
-      );
-    }
+        target: <Column<Object>>[
+          _db.routineLogsTable.routineId,
+          _db.routineLogsTable.dateKey,
+        ],
+      ),
+    );
   }
 
   /// Creates a new custom user routine and returns its inserted row ID.

@@ -20,7 +20,7 @@ class FastingBannerService {
   }) {
     final norm = normalizeRoutineDate(date);
     final todayHijri = _hijriService.toHijri(norm, offsetDays: hijriOffset);
-    final tomorrow = norm.add(const Duration(days: 1));
+    final tomorrow = DateTime(norm.year, norm.month, norm.day + 1);
     final tomorrowHijri = _hijriService.toHijri(
       tomorrow,
       offsetDays: hijriOffset,
@@ -82,7 +82,7 @@ class FastingBannerService {
 
     // 5. White Days begin in 2–3 days
     for (var offset = 2; offset <= 3; offset++) {
-      final candidate = norm.add(Duration(days: offset));
+      final candidate = DateTime(norm.year, norm.month, norm.day + offset);
       final h = _hijriService.toHijri(candidate, offsetDays: hijriOffset);
       if (h.day == 13) {
         return FastingBannerContext(
@@ -126,7 +126,7 @@ class FastingBannerService {
     var daysUntil = 1;
     var nextWeekday = DateTime.monday;
     for (var i = 1; i <= 7; i++) {
-      final d = norm.add(Duration(days: i));
+      final d = DateTime(norm.year, norm.month, norm.day + i);
       if (d.weekday == DateTime.monday || d.weekday == DateTime.thursday) {
         daysUntil = i;
         nextWeekday = d.weekday;
@@ -175,7 +175,11 @@ class FastingBannerService {
     var activeDays = 0;
 
     for (var daysAgo = 27; daysAgo >= 0; daysAgo--) {
-      final day = todayNorm.subtract(Duration(days: daysAgo));
+      final day = DateTime(
+        todayNorm.year,
+        todayNorm.month,
+        todayNorm.day - daysAgo,
+      );
       final key = formatRoutineDateKey(day);
       final scheduledCount = activeDefinitions
           .where(

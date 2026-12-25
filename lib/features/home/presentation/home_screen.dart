@@ -10,6 +10,7 @@ import 'package:istiqamati/core/database/app_database.dart';
 import 'package:istiqamati/core/database/database_provider.dart';
 import 'package:istiqamati/core/router/app_router.dart';
 import 'package:istiqamati/core/theme/app_theme.dart';
+import 'package:istiqamati/core/widgets/istiqamati_logo.dart';
 import 'package:istiqamati/features/calendar/presentation/calendar_providers.dart';
 import 'package:istiqamati/features/home/data/daily_reflection_catalog.dart';
 import 'package:istiqamati/features/home/presentation/home_dashboard_providers.dart';
@@ -57,7 +58,7 @@ class HomeScreen extends ConsumerWidget {
             AppSpacing.xxl,
           ),
           children: <Widget>[
-            // Top Bar: Location Pill, Dual Date, Settings Button
+            // Top Bar: Brand Emblem, Location Pill, Dual Date, Settings Button
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -65,43 +66,52 @@ class HomeScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Material(
-                        color: colorScheme.surface,
-                        borderRadius: AppRadii.fullAll,
-                        child: InkWell(
-                          onTap: () => showCityPickerSheet(context),
-                          borderRadius: AppRadii.fullAll,
-                          child: Container(
-                            padding: const EdgeInsetsDirectional.symmetric(
-                              horizontal: AppSpacing.md,
-                              vertical: AppSpacing.xs + 2,
-                            ),
-                            decoration: BoxDecoration(
+                      Row(
+                        children: <Widget>[
+                          const IstiqamatiEmblem(size: 28),
+                          const SizedBox(width: AppSpacing.sm),
+                          Flexible(
+                            child: Material(
+                              color: colorScheme.surface,
                               borderRadius: AppRadii.fullAll,
-                              border: Border.all(
-                                color: colorScheme.outlineVariant,
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: <Widget>[
-                                Icon(
-                                  Icons.location_on_rounded,
-                                  size: 16,
-                                  color: colorScheme.primary,
-                                ),
-                                const SizedBox(width: AppSpacing.xs),
-                                Flexible(
-                                  child: Text(
-                                    cityLabel,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: theme.textTheme.labelLarge,
+                              child: InkWell(
+                                onTap: () => showCityPickerSheet(context),
+                                borderRadius: AppRadii.fullAll,
+                                child: Container(
+                                  padding:
+                                      const EdgeInsetsDirectional.symmetric(
+                                        horizontal: AppSpacing.md,
+                                        vertical: AppSpacing.xs + 2,
+                                      ),
+                                  decoration: BoxDecoration(
+                                    borderRadius: AppRadii.fullAll,
+                                    border: Border.all(
+                                      color: colorScheme.outlineVariant,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: <Widget>[
+                                      Icon(
+                                        Icons.location_on_rounded,
+                                        size: 16,
+                                        color: colorScheme.primary,
+                                      ),
+                                      const SizedBox(width: AppSpacing.xs),
+                                      Flexible(
+                                        child: Text(
+                                          cityLabel,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: theme.textTheme.labelLarge,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                              ],
+                              ),
                             ),
                           ),
-                        ),
+                        ],
                       ),
                       const SizedBox(height: AppSpacing.xs),
                       Padding(
@@ -252,41 +262,51 @@ class _NextPrayerHeroCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            l10n.nextPrayer.toUpperCase(),
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              color: appColors.onHeroMuted,
-                              letterSpacing: localeCode == 'ar' ? 0 : 0.8,
-                            ),
-                          ),
-                          const SizedBox(height: AppSpacing.xs),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.baseline,
-                            textBaseline: TextBaseline.alphabetic,
-                            children: <Widget>[
-                              Text(
-                                _prayerLabel(l10n, nextPrayer),
-                                style: theme.textTheme.headlineMedium?.copyWith(
-                                  color: appColors.onHero,
-                                ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              l10n.nextPrayer.toUpperCase(),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: appColors.onHeroMuted,
+                                letterSpacing: localeCode == 'ar' ? 0 : 0.8,
                               ),
-                              if (localeCode != 'ar') ...<Widget>[
-                                const SizedBox(width: AppSpacing.sm),
-                                Text(
-                                  nextPrayer.arabicName,
-                                  style: AppTheme.arabicUi(
-                                    fontSize: 15,
-                                    color: appColors.onHeroMuted,
+                            ),
+                            const SizedBox(height: AppSpacing.xs),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.baseline,
+                              textBaseline: TextBaseline.alphabetic,
+                              children: <Widget>[
+                                Flexible(
+                                  child: Text(
+                                    _prayerLabel(l10n, nextPrayer),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.headlineMedium
+                                        ?.copyWith(
+                                          color: appColors.onHero,
+                                        ),
                                   ),
                                 ),
+                                if (localeCode != 'ar') ...<Widget>[
+                                  const SizedBox(width: AppSpacing.sm),
+                                  Text(
+                                    nextPrayer.arabicName,
+                                    style: AppTheme.arabicUi(
+                                      fontSize: 15,
+                                      color: appColors.onHeroMuted,
+                                    ),
+                                  ),
+                                ],
                               ],
-                            ],
-                          ),
-                        ],
+                            ),
+                          ],
+                        ),
                       ),
+                      const SizedBox(width: AppSpacing.sm),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: <Widget>[
@@ -315,18 +335,30 @@ class _NextPrayerHeroCard extends StatelessWidget {
                     textBaseline: TextBaseline.alphabetic,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
-                      Text(
-                        _formatDurationHms(remaining),
-                        style: AppTheme.tabular(
-                          theme.textTheme.displayLarge!.copyWith(
-                            color: appColors.onHero,
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            _formatDurationHms(remaining),
+                            style: AppTheme.tabular(
+                              theme.textTheme.displayLarge!.copyWith(
+                                color: appColors.onHero,
+                              ),
+                            ),
                           ),
                         ),
                       ),
-                      Text(
-                        l10n.prayerRemainingShort,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: appColors.onHeroMuted,
+                      const SizedBox(width: AppSpacing.sm),
+                      Flexible(
+                        child: Text(
+                          l10n.prayerRemainingShort,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.end,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: appColors.onHeroMuted,
+                          ),
                         ),
                       ),
                     ],
@@ -342,19 +374,29 @@ class _NextPrayerHeroCard extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
-                      Text(
-                        '${_prayerLabel(l10n, prevPrayer)} ${_formatTimeHm(prevTime)}',
-                        style: AppTheme.tabular(
-                          theme.textTheme.labelSmall!.copyWith(
-                            color: appColors.onHeroMuted,
+                      Flexible(
+                        child: Text(
+                          '${_prayerLabel(l10n, prevPrayer)} ${_formatTimeHm(prevTime)}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTheme.tabular(
+                            theme.textTheme.labelSmall!.copyWith(
+                              color: appColors.onHeroMuted,
+                            ),
                           ),
                         ),
                       ),
-                      Text(
-                        '${_prayerLabel(l10n, nextPrayer)} ${_formatTimeHm(nextTime)}',
-                        style: AppTheme.tabular(
-                          theme.textTheme.labelSmall!.copyWith(
-                            color: appColors.onHeroMuted,
+                      const SizedBox(width: AppSpacing.sm),
+                      Flexible(
+                        child: Text(
+                          '${_prayerLabel(l10n, nextPrayer)} ${_formatTimeHm(nextTime)}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.end,
+                          style: AppTheme.tabular(
+                            theme.textTheme.labelSmall!.copyWith(
+                              color: appColors.onHeroMuted,
+                            ),
                           ),
                         ),
                       ),
@@ -503,12 +545,15 @@ class _TodaysPrayersCard extends ConsumerWidget {
 
     Future<void> toggleBell(PrayerType prayer) async {
       final repo = ref.read(userSettingsRepositoryProvider);
+      final notifService = ref.read(adhanNotificationServiceProvider);
       final nextVal = !isReminderOn(prayer);
       await repo.updatePrayerReminder(prayerKey: prayer.key, enabled: nextVal);
       final updated = await repo.getSettings();
-      await ref
-          .read(adhanNotificationServiceProvider)
-          .scheduleRollingWindow(settings: updated);
+      try {
+        await notifService.scheduleRollingWindow(settings: updated);
+      } catch (_) {
+        // Non-fatal if OS notification permissions are unavailable.
+      }
     }
 
     return Card(
@@ -525,15 +570,25 @@ class _TodaysPrayersCard extends ConsumerWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
-                  Text(
-                    l10n.prayerTodaysPrayers,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
+                  Flexible(
+                    child: Text(
+                      l10n.prayerTodaysPrayers,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
-                  Text(
-                    '${_methodShortLabel(l10n, times.methodId)} • ${times.methodId.angleLabel}',
-                    style: AppTheme.tabular(theme.textTheme.labelSmall!),
+                  const SizedBox(width: AppSpacing.sm),
+                  Flexible(
+                    child: Text(
+                      '${_methodShortLabel(l10n, times.methodId)} • ${times.methodId.angleLabel}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.end,
+                      style: AppTheme.tabular(theme.textTheme.labelSmall!),
+                    ),
                   ),
                 ],
               ),
@@ -571,27 +626,41 @@ class _TodaysPrayersCard extends ConsumerWidget {
                           ),
                         ),
                         const SizedBox(width: AppSpacing.md),
-                        Text(
-                          _prayerLabel(l10n, prayer),
-                          style: theme.textTheme.titleSmall?.copyWith(
-                            color: isHighlighted
-                                ? colorScheme.onPrimaryContainer
-                                : colorScheme.onSurface,
+                        Expanded(
+                          child: Row(
+                            children: <Widget>[
+                              Flexible(
+                                child: Text(
+                                  _prayerLabel(l10n, prayer),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.titleSmall?.copyWith(
+                                    color: isHighlighted
+                                        ? colorScheme.onPrimaryContainer
+                                        : colorScheme.onSurface,
+                                  ),
+                                ),
+                              ),
+                              if (localeCode != 'ar') ...<Widget>[
+                                const SizedBox(width: AppSpacing.sm),
+                                Flexible(
+                                  child: Text(
+                                    prayer.arabicName,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppTheme.arabicUi(
+                                      fontSize: 13,
+                                      color: isHighlighted
+                                          ? colorScheme.onPrimaryContainer
+                                          : colorScheme.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
                           ),
                         ),
-                        if (localeCode != 'ar') ...<Widget>[
-                          const SizedBox(width: AppSpacing.sm),
-                          Text(
-                            prayer.arabicName,
-                            style: AppTheme.arabicUi(
-                              fontSize: 13,
-                              color: isHighlighted
-                                  ? colorScheme.onPrimaryContainer
-                                  : colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                        const Spacer(),
+                        const SizedBox(width: AppSpacing.sm),
                         Text(
                           _formatTimeHm(times.timeFor(prayer)),
                           style: AppTheme.tabular(
@@ -716,20 +785,27 @@ class _DailyIstiqamaCard extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      l10n.homeDailyIstiqama,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      l10n.homeCompletedToday(completed, total),
-                      style: AppTheme.tabular(theme.textTheme.bodySmall!),
-                    ),
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        l10n.homeDailyIstiqama,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        l10n.homeCompletedToday(completed, total),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.tabular(theme.textTheme.bodySmall!),
+                      ),
+                    ],
+                  ),
                 ),
+                const SizedBox(width: AppSpacing.sm),
                 SizedBox(
                   width: 48,
                   height: 48,
@@ -801,12 +877,16 @@ class _DailyIstiqamaCard extends ConsumerWidget {
                                   : colorScheme.onSurfaceVariant,
                             ),
                             const SizedBox(width: AppSpacing.xs),
-                            Text(
-                              _localizedRoutineTitle(l10n, item),
-                              style: theme.textTheme.labelLarge?.copyWith(
-                                color: selected
-                                    ? colorScheme.onPrimaryContainer
-                                    : colorScheme.onSurfaceVariant,
+                            Flexible(
+                              child: Text(
+                                _localizedRoutineTitle(l10n, item),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.labelLarge?.copyWith(
+                                  color: selected
+                                      ? colorScheme.onPrimaryContainer
+                                      : colorScheme.onSurfaceVariant,
+                                ),
                               ),
                             ),
                           ],
@@ -933,30 +1013,43 @@ class _DailyReflectionCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    Container(
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: colorScheme.secondary,
-                        shape: BoxShape.circle,
+                Flexible(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Container(
+                        width: 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          color: colorScheme.secondary,
+                          shape: BoxShape.circle,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Text(
-                      l10n.verseOfTheDay,
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
+                      const SizedBox(width: AppSpacing.sm),
+                      Flexible(
+                        child: Text(
+                          l10n.verseOfTheDay,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-                Text(
-                  reflection.sourceFor(localeCode),
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: colorScheme.primary,
-                    fontWeight: FontWeight.w600,
+                const SizedBox(width: AppSpacing.sm),
+                Flexible(
+                  child: Text(
+                    reflection.sourceFor(localeCode),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.end,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: colorScheme.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],

@@ -106,33 +106,30 @@ class HomeIstiqamaController extends _$HomeIstiqamaController {
     final db = ref.read(appDatabaseProvider);
     final dateKey = _todayDateKey();
     final nextCount = item.isCompleted ? 0 : item.targetCount;
+    final now = DateTime.now();
 
-    final existing = await (db.select(db.routineLogsTable)..where(
-          (t) => t.routineId.equals(item.routineId) & t.dateKey.equals(dateKey),
-        ))
-        .getSingleOrNull();
+    await db.into(db.routineLogsTable).insert(
+      RoutineLogsTableCompanion(
+        routineId: Value<int>(item.routineId),
+        dateKey: Value<String>(dateKey),
+        completedCount: Value<int>(nextCount),
+        updatedAt: Value<DateTime>(now),
+      ),
+      onConflict: DoUpdate(
+        (_) => RoutineLogsTableCompanion(
+          completedCount: Value<int>(nextCount),
+          updatedAt: Value<DateTime>(now),
+        ),
+        target: <Column<Object>>[
+          db.routineLogsTable.routineId,
+          db.routineLogsTable.dateKey,
+        ],
+      ),
+    );
 
-    if (existing != null) {
-      await (db.update(
-        db.routineLogsTable,
-      )..where((t) => t.id.equals(existing.id))).write(
-        RoutineLogsTableCompanion(
-          completedCount: Value<int>(nextCount),
-          updatedAt: Value<DateTime>(DateTime.now()),
-        ),
-      );
-    } else {
-      await db.into(db.routineLogsTable).insert(
-        RoutineLogsTableCompanion(
-          routineId: Value<int>(item.routineId),
-          dateKey: Value<String>(dateKey),
-          completedCount: Value<int>(nextCount),
-          updatedAt: Value<DateTime>(DateTime.now()),
-        ),
-      );
+    if (ref.mounted) {
+      ref.invalidateSelf();
     }
-
-    ref.invalidateSelf();
   }
 
   Future<void> _ensureSeeded(AppDatabase db) async {
@@ -181,28 +178,30 @@ Future<bool> toggleReflectionBookmark({
   required AppDatabase db,
   required DailyReflection reflection,
   required String label,
-}) async {
+}) {
   final type = reflection.isQuran ? 'quran' : 'hadith';
-  final existing = await (db.select(db.bookmarksTable)..where(
-        (t) => t.type.equals(type) & t.refKey.equals(reflection.refKey),
-      ))
-      .getSingleOrNull();
+  return db.transaction(() async {
+    final existing = await (db.select(db.bookmarksTable)..where(
+          (t) => t.type.equals(type) & t.refKey.equals(reflection.refKey),
+        ))
+        .getSingleOrNull();
 
-  if (existing != null) {
-    await (db.delete(
-      db.bookmarksTable,
-    )..where((t) => t.id.equals(existing.id))).go();
-    return false;
-  }
+    if (existing != null) {
+      await (db.delete(
+        db.bookmarksTable,
+      )..where((t) => t.id.equals(existing.id))).go();
+      return false;
+    }
 
-  await db.into(db.bookmarksTable).insert(
-    BookmarksTableCompanion(
-      type: Value<String>(type),
-      refKey: Value<String>(reflection.refKey),
-      label: Value<String>(label),
-      note: Value<String?>(reflection.arabicText),
-    ),
-    mode: InsertMode.insertOrIgnore,
-  );
-  return true;
+    await db.into(db.bookmarksTable).insert(
+      BookmarksTableCompanion(
+        type: Value<String>(type),
+        refKey: Value<String>(reflection.refKey),
+        label: Value<String>(label),
+        note: Value<String?>(reflection.arabicText),
+      ),
+      mode: InsertMode.insertOrIgnore,
+    );
+    return true;
+  });
 }

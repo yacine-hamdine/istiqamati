@@ -62,8 +62,8 @@ class QuranAyahSearchResult {
   factory QuranAyahSearchResult.fromRow(Map<String, Object?> row) {
     return QuranAyahSearchResult(
       id: (row['id'] as num?)?.toInt() ?? 0,
-      surah: (row['surah'] as num).toInt(),
-      ayah: (row['ayah'] as num).toInt(),
+      surah: (row['surah'] as num?)?.toInt() ?? 0,
+      ayah: (row['ayah'] as num?)?.toInt() ?? 0,
       text: (row['text'] as String?) ?? '',
       surahNameAr: row['surah_name_ar'] as String?,
       surahNameEn: row['surah_name_en'] as String?,
@@ -148,6 +148,8 @@ class PackSqliteReader {
 
   final Future<Directory> Function()? _packsDirectoryResolver;
   final Map<String, QueryExecutor> _connections = <String, QueryExecutor>{};
+  final Map<String, Future<QueryExecutor>> _opening =
+      <String, Future<QueryExecutor>>{};
 
   static final RegExp _arabicDiacritics = RegExp(
     r'[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]',
@@ -202,6 +204,23 @@ class PackSqliteReader {
       return existing;
     }
 
+    final inFlight = _opening[resolvedPath];
+    if (inFlight != null) {
+      return inFlight;
+    }
+
+    final future = _openPackInternal(resolvedPath);
+    _opening[resolvedPath] = future;
+    try {
+      final executor = await future;
+      _connections[resolvedPath] = executor;
+      return executor;
+    } finally {
+      _opening.remove(resolvedPath);
+    }
+  }
+
+  Future<QueryExecutor> _openPackInternal(String resolvedPath) async {
     final file = File(resolvedPath);
     if (!await file.exists()) {
       throw PackFileNotFoundException(resolvedPath);
@@ -213,9 +232,13 @@ class PackSqliteReader {
       cachePreparedStatements: true,
       setup: _configureReadOnlyPack,
     );
-    await executor.ensureOpen(_ReadOnlyExecutorUser());
-    _connections[resolvedPath] = executor;
-    return executor;
+    try {
+      await executor.ensureOpen(_ReadOnlyExecutorUser());
+      return executor;
+    } catch (_) {
+      await executor.close();
+      rethrow;
+    }
   }
 
   /// Reads the `pack_meta` key/value table from an installed pack.

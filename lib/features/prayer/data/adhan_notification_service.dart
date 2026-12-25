@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -124,7 +125,7 @@ class AdhanNotificationService {
       await initialize(registerBackgroundTask: false);
     }
 
-    await _plugin.cancelAllPendingNotifications();
+    await _cancelRollingWindowNotifications();
 
     final lat = settings.latitude ?? CityLocation.algiersDefault.latitude;
     final lng = settings.longitude ?? CityLocation.algiersDefault.longitude;
@@ -204,6 +205,8 @@ class AdhanNotificationService {
     const hijriService = HijriCalendarService();
     var scheduledCount = 0;
 
+    var currentScheduleMode = scheduleMode;
+
     for (var dayIndex = 0; dayIndex < schedule.length; dayIndex++) {
       final day = schedule[dayIndex];
       final prayerEntries = <(int, PrayerType, bool)>[
@@ -225,53 +228,62 @@ class AdhanNotificationService {
           prayer,
           cityName,
         );
-        await _plugin.zonedSchedule(
+        final modeResult = await _safeZonedSchedule(
           id: id,
           title: title,
           body: body,
-          scheduledDate: tz.TZDateTime.from(fireAt, tz.local),
+          fireAt: fireAt,
           notificationDetails: adhanDetails,
-          androidScheduleMode: scheduleMode,
+          scheduleMode: currentScheduleMode,
           payload: 'prayer:${prayer.key}',
         );
-        scheduledCount++;
+        if (modeResult != null) {
+          currentScheduleMode = modeResult;
+          scheduledCount++;
+        }
       }
 
       if (settings.adhkarMorningReminder) {
         final morningAt = day.fajr.add(const Duration(minutes: 15));
         if (morningAt.isAfter(now)) {
-          await _plugin.zonedSchedule(
+          final modeResult = await _safeZonedSchedule(
             id: 1000 + dayIndex * 10 + 5,
             title: _adhkarTitle(settings.locale, morning: true),
             body: _adhkarBody(settings.locale, morning: true),
-            scheduledDate: tz.TZDateTime.from(morningAt, tz.local),
+            fireAt: morningAt,
             notificationDetails: adhkarDetails,
-            androidScheduleMode: scheduleMode,
+            scheduleMode: currentScheduleMode,
             payload: 'adhkar:morning',
           );
-          scheduledCount++;
+          if (modeResult != null) {
+            currentScheduleMode = modeResult;
+            scheduledCount++;
+          }
         }
       }
 
       if (settings.adhkarEveningReminder) {
         final eveningAt = day.asr.add(const Duration(minutes: 15));
         if (eveningAt.isAfter(now)) {
-          await _plugin.zonedSchedule(
+          final modeResult = await _safeZonedSchedule(
             id: 1000 + dayIndex * 10 + 6,
             title: _adhkarTitle(settings.locale, morning: false),
             body: _adhkarBody(settings.locale, morning: false),
-            scheduledDate: tz.TZDateTime.from(eveningAt, tz.local),
+            fireAt: eveningAt,
             notificationDetails: adhkarDetails,
-            androidScheduleMode: scheduleMode,
+            scheduleMode: currentScheduleMode,
             payload: 'adhkar:evening',
           );
-          scheduledCount++;
+          if (modeResult != null) {
+            currentScheduleMode = modeResult;
+            scheduledCount++;
+          }
         }
       }
 
       if (settings.fastingReminder) {
         final dayDate = DateTime(day.date.year, day.date.month, day.date.day);
-        final tomorrow = dayDate.add(const Duration(days: 1));
+        final tomorrow = DateTime(dayDate.year, dayDate.month, dayDate.day + 1);
         final tomorrowHijri = hijriService.toHijri(
           tomorrow,
           offsetDays: settings.hijriOffset,
@@ -282,7 +294,7 @@ class AdhanNotificationService {
         if (isWhite || isMon || isThu) {
           final fireAt = DateTime(dayDate.year, dayDate.month, dayDate.day, 21);
           if (fireAt.isAfter(now)) {
-            await _plugin.zonedSchedule(
+            final modeResult = await _safeZonedSchedule(
               id: 2000 + dayIndex,
               title: _fastingEveTitle(settings.locale),
               body: _fastingEveBody(
@@ -292,18 +304,92 @@ class AdhanNotificationService {
                 isThursday: isThu,
                 hijriDay: tomorrowHijri.day,
               ),
-              scheduledDate: tz.TZDateTime.from(fireAt, tz.local),
+              fireAt: fireAt,
               notificationDetails: routineDetails,
-              androidScheduleMode: scheduleMode,
+              scheduleMode: currentScheduleMode,
               payload: 'routine:fasting',
             );
-            scheduledCount++;
+            if (modeResult != null) {
+              currentScheduleMode = modeResult;
+              scheduledCount++;
+            }
           }
         }
       }
     }
 
     return scheduledCount;
+  }
+
+  /// Cancels only rolling prayer/adhkar/fasting alarms (`id < 3000`) while
+  /// preserving user-configured daily routine reminders (`id >= 3000`).
+  Future<void> _cancelRollingWindowNotifications() async {
+    try {
+      final pending = await _plugin.pendingNotificationRequests();
+      for (final req in pending) {
+        if (req.id >= 1000 && req.id < 3000) {
+          await _plugin.cancel(id: req.id);
+        }
+      }
+    } catch (_) {
+      // Fallback if pendingNotificationRequests is unavailable on platform.
+      for (var dayIndex = 0; dayIndex < rollingWindowDays; dayIndex++) {
+        for (var slot = 0; slot <= 6; slot++) {
+          await _plugin.cancel(id: 1000 + dayIndex * 10 + slot);
+        }
+        await _plugin.cancel(id: 2000 + dayIndex);
+      }
+    }
+  }
+
+  /// Schedules a single alarm safely, skipping timestamps that have elapsed
+  /// mid-loop and downgrading to inexact alarms if Android revokes exact alarm
+  /// permission. Returns the effective [AndroidScheduleMode] if scheduled.
+  Future<AndroidScheduleMode?> _safeZonedSchedule({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime fireAt,
+    required NotificationDetails notificationDetails,
+    required AndroidScheduleMode scheduleMode,
+    required String payload,
+  }) async {
+    final scheduledDate = tz.TZDateTime.from(fireAt, tz.local);
+    final minFuture = tz.TZDateTime.now(
+      tz.local,
+    ).add(const Duration(seconds: 2));
+    if (!scheduledDate.isAfter(minFuture)) {
+      return null;
+    }
+
+    try {
+      await _plugin.zonedSchedule(
+        id: id,
+        title: title,
+        body: body,
+        scheduledDate: scheduledDate,
+        notificationDetails: notificationDetails,
+        androidScheduleMode: scheduleMode,
+        payload: payload,
+      );
+      return scheduleMode;
+    } on PlatformException catch (e) {
+      if (scheduleMode == AndroidScheduleMode.exactAllowWhileIdle &&
+          (e.code == 'exact_alarms_not_permitted' ||
+              (e.message?.contains('exact') ?? false))) {
+        await _plugin.zonedSchedule(
+          id: id,
+          title: title,
+          body: body,
+          scheduledDate: scheduledDate,
+          notificationDetails: notificationDetails,
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          payload: payload,
+        );
+        return AndroidScheduleMode.inexactAllowWhileIdle;
+      }
+      rethrow;
+    }
   }
 
   /// Schedules a daily repeating local reminder for a custom/Sunnah routine.

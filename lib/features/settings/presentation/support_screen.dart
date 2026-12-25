@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:istiqamati/core/config/support_config.dart';
 import 'package:istiqamati/core/theme/app_theme.dart';
+import 'package:istiqamati/core/widgets/istiqamati_logo.dart';
 import 'package:istiqamati/l10n/app_localizations.dart';
 
 /// Store-safe "About & Support Istiqamati" page honoring flavor rules in
@@ -41,23 +42,7 @@ class SupportScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.routeSupport),
-            Text(
-              l10n.settingsVersionLicense(
-                SupportConfig.appVersion,
-                SupportConfig.licenseName,
-              ),
-              style: AppTheme.tabular(
-                Theme.of(
-                  context,
-                ).textTheme.bodySmall!.copyWith(color: cs.onSurfaceVariant),
-              ),
-            ),
-          ],
-        ),
+        title: Text(l10n.routeSupport),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
           child: Divider(height: 1, color: cs.outlineVariant),
@@ -67,6 +52,51 @@ class SupportScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(AppSpacing.lg),
           children: [
+            // Centered Brand Lockup + Version above the Privacy Pledge
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
+              child: Column(
+                children: [
+                  const IstiqamatiBrandLockup(
+                    direction: Axis.vertical,
+                    emblemSize: 64,
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    l10n.appTagline,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: cs.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                      vertical: AppSpacing.xs,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.surfaceContainer,
+                      borderRadius: AppRadii.fullAll,
+                      border: Border.all(color: cs.outlineVariant),
+                    ),
+                    child: Text(
+                      l10n.settingsVersionLicense(
+                        SupportConfig.appVersion,
+                        SupportConfig.licenseName,
+                      ),
+                      style: AppTheme.tabular(
+                        Theme.of(context).textTheme.labelSmall!.copyWith(
+                          color: cs.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+
             // Philosophy / Privacy card
             Container(
               padding: const EdgeInsets.all(AppSpacing.lg),
@@ -166,6 +196,10 @@ class SupportScreen extends StatelessWidget {
                       context: context,
                       applicationName: l10n.appTitle,
                       applicationVersion: SupportConfig.appVersion,
+                      applicationIcon: const Padding(
+                        padding: EdgeInsets.only(top: AppSpacing.md),
+                        child: IstiqamatiEmblem(size: 48),
+                      ),
                     ),
                   ),
                 ],

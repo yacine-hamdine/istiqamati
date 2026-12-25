@@ -106,7 +106,7 @@ final StreamProvider<List<RoutineLogRow>> routineLogsLast28DaysProvider =
     StreamProvider<List<RoutineLogRow>>((ref) {
       final repo = ref.watch(routinesRepositoryProvider);
       final today = normalizeRoutineDate(DateTime.now());
-      final start = today.subtract(const Duration(days: 27));
+      final start = DateTime(today.year, today.month, today.day - 27);
       return repo.watchLogsInDateRange(
         formatRoutineDateKey(start),
         formatRoutineDateKey(today),
@@ -119,7 +119,7 @@ final StreamProvider<List<RoutineLogRow>> selectedDateLogsProvider =
     StreamProvider<List<RoutineLogRow>>((ref) {
       final selectedDate = ref.watch(selectedRoutineDateProvider);
       final today = normalizeRoutineDate(DateTime.now());
-      final windowStart = today.subtract(const Duration(days: 27));
+      final windowStart = DateTime(today.year, today.month, today.day - 27);
       final selectedKey = formatRoutineDateKey(selectedDate);
 
       if (!selectedDate.isBefore(windowStart) && !selectedDate.isAfter(today)) {

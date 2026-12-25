@@ -196,6 +196,17 @@ class PackManagerController extends _$PackManagerController {
         ),
       );
       return true;
+    } on PackDownloadCancelledException {
+      final latest = state.value;
+      if (latest != null) {
+        final remaining = Map<String, PackDownloadProgress>.from(
+          latest.activeDownloads,
+        )..remove(pack.packId);
+        state = AsyncData<PackManagerState>(
+          latest.copyWith(activeDownloads: remaining),
+        );
+      }
+      return false;
     } on PackIntegrityException {
       _finishWithError(pack.packId, PackActionErrorType.integrityFailed);
       return false;

@@ -100,6 +100,7 @@ class _RoutineEditorSheetState extends ConsumerState<RoutineEditorSheet> {
     setState(() => _saving = true);
 
     final repo = ref.read(routinesRepositoryProvider);
+    final reminderNotifier = ref.read(routineReminderTimesProvider.notifier);
     final notif = ref.read(adhanNotificationServiceProvider);
     final localeCode = Localizations.localeOf(context).languageCode;
     final title = _nameController.text.trim();
@@ -125,9 +126,10 @@ class _RoutineEditorSheetState extends ConsumerState<RoutineEditorSheet> {
         );
       }
 
-      await ref
-          .read(routineReminderTimesProvider.notifier)
-          .setReminder(routineId, _isArchived ? null : _reminderTime);
+      await reminderNotifier.setReminder(
+        routineId,
+        _isArchived ? null : _reminderTime,
+      );
 
       try {
         if (!_isArchived && _reminderTime != null) {
@@ -145,8 +147,9 @@ class _RoutineEditorSheetState extends ConsumerState<RoutineEditorSheet> {
         // Safe no-op on non-mobile platforms / tests.
       }
 
+      if (!mounted) return;
       ref.invalidate(homeIstiqamaControllerProvider);
-      if (mounted) Navigator.of(context).pop();
+      Navigator.of(context).pop();
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -155,19 +158,19 @@ class _RoutineEditorSheetState extends ConsumerState<RoutineEditorSheet> {
   Future<void> _delete() async {
     final existing = widget.existing;
     if (existing == null) return;
+    final repo = ref.read(routinesRepositoryProvider);
+    final reminderNotifier = ref.read(routineReminderTimesProvider.notifier);
+    final notif = ref.read(adhanNotificationServiceProvider);
     setState(() => _saving = true);
     try {
-      await ref.read(routinesRepositoryProvider).deleteRoutine(existing.id);
-      await ref
-          .read(routineReminderTimesProvider.notifier)
-          .setReminder(existing.id, null);
+      await repo.deleteRoutine(existing.id);
+      await reminderNotifier.setReminder(existing.id, null);
       try {
-        await ref
-            .read(adhanNotificationServiceProvider)
-            .cancelRoutineReminder(existing.id);
+        await notif.cancelRoutineReminder(existing.id);
       } catch (_) {}
+      if (!mounted) return;
       ref.invalidate(homeIstiqamaControllerProvider);
-      if (mounted) Navigator.of(context).pop();
+      Navigator.of(context).pop();
     } finally {
       if (mounted) setState(() => _saving = false);
     }

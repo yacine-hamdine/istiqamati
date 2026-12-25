@@ -195,6 +195,14 @@ class PackCatalogSnapshot {
   int get installedCount => items.where((item) => item.isInstalled).length;
 }
 
+/// Raised when a pack download is cancelled by the user.
+class PackDownloadCancelledException implements Exception {
+  const PackDownloadCancelledException();
+
+  @override
+  String toString() => 'PackDownloadCancelledException';
+}
+
 /// Raised when a pack download fails over HTTP or is missing a remote URL.
 class PackDownloadException implements Exception {
   const PackDownloadException(this.message, {this.cause});

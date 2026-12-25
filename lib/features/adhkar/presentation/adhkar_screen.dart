@@ -65,12 +65,11 @@ class _AdhkarScreenState extends ConsumerState<AdhkarScreen> {
   }) async {
     final l10n = AppLocalizations.of(context);
     final repo = ref.read(userSettingsRepositoryProvider);
+    final notif = ref.read(adhanNotificationServiceProvider);
     await repo.updateAdhkarReminders(morning: morning, evening: evening);
     final updated = await repo.getSettings();
     try {
-      await ref
-          .read(adhanNotificationServiceProvider)
-          .scheduleRollingWindow(settings: updated);
+      await notif.scheduleRollingWindow(settings: updated);
     } catch (_) {
       // Safe no-op on unsupported platforms / test hosts.
     }
@@ -99,7 +98,7 @@ class _AdhkarScreenState extends ConsumerState<AdhkarScreen> {
         ],
       ),
     );
-    if (confirmed != true) return;
+    if (confirmed != true || !mounted) return;
     ref
         .read(adhkarProgressProvider.notifier)
         .resetCategory(category.items.map((e) => e.id));
@@ -119,9 +118,15 @@ class _AdhkarScreenState extends ConsumerState<AdhkarScreen> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.routeAdhkar),
+            Text(
+              l10n.routeAdhkar,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
             Text(
               l10n.routeAdhkarSubtitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: Theme.of(
                 context,
               ).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
@@ -170,54 +175,60 @@ class _AdhkarScreenState extends ConsumerState<AdhkarScreen> {
                 ),
               ),
 
-              // Horizontal category selector
+              // Horizontal category selector (unconstrained height to respect font scaling)
               SliverToBoxAdapter(
-                child: SizedBox(
-                  height: 44,
-                  child: ListView.separated(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    scrollDirection: Axis.horizontal,
-                    itemCount: categories.length,
-                    separatorBuilder: (_, _) => const SizedBox(width: 8),
-                    itemBuilder: (context, index) {
-                      final cat = categories[index];
-                      final isSelected = cat.id == activeCategory.id;
-                      final doneCount = cat.items
-                          .where(
-                            (i) => (progressMap[i.id] ?? 0) >= i.targetCount,
-                          )
-                          .length;
-                      final isComplete =
-                          cat.items.isNotEmpty && doneCount == cat.items.length;
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      for (var index = 0; index < categories.length; index++) ...[
+                        if (index > 0) const SizedBox(width: 8),
+                        Builder(
+                          builder: (context) {
+                            final cat = categories[index];
+                            final isSelected = cat.id == activeCategory.id;
+                            final doneCount = cat.items
+                                .where(
+                                  (i) =>
+                                      (progressMap[i.id] ?? 0) >= i.targetCount,
+                                )
+                                .length;
+                            final isComplete =
+                                cat.items.isNotEmpty &&
+                                doneCount == cat.items.length;
 
-                      return ChoiceChip(
-                        avatar: Icon(
-                          isComplete
-                              ? Icons.check_circle_rounded
-                              : _mapCategoryIcon(cat.iconKey),
-                          size: 16,
-                          color: isSelected
-                              ? cs.onPrimary
-                              : (isComplete ? cs.secondary : cs.primary),
+                            return ChoiceChip(
+                              avatar: Icon(
+                                isComplete
+                                    ? Icons.check_circle_rounded
+                                    : _mapCategoryIcon(cat.iconKey),
+                                size: 16,
+                                color: isSelected
+                                    ? cs.onPrimary
+                                    : (isComplete ? cs.secondary : cs.primary),
+                              ),
+                              label: Text(cat.localizedTitle(lang)),
+                              selected: isSelected,
+                              onSelected: (_) =>
+                                  setState(() => _selectedCategoryId = cat.id),
+                              labelStyle: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: isSelected ? cs.onPrimary : cs.onSurface,
+                              ),
+                              selectedColor: cs.primary,
+                              backgroundColor: cs.surface,
+                              side: BorderSide(
+                                color: isSelected
+                                    ? cs.primary
+                                    : cs.outlineVariant,
+                              ),
+                            );
+                          },
                         ),
-                        label: Text(cat.localizedTitle(lang)),
-                        selected: isSelected,
-                        onSelected: (_) =>
-                            setState(() => _selectedCategoryId = cat.id),
-                        labelStyle: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: isSelected
-                              ? cs.onPrimary
-                              : cs.onSurface,
-                        ),
-                        selectedColor: cs.primary,
-                        backgroundColor: cs.surface,
-                        side: BorderSide(
-                          color: isSelected ? cs.primary : cs.outlineVariant,
-                        ),
-                      );
-                    },
+                      ],
+                    ],
                   ),
                 ),
               ),

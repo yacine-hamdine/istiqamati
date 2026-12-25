@@ -46,4 +46,20 @@ void main() {
     final types = events.map((e) => e.type).toSet();
     expect(types, containsAll(IslamicEventType.values));
   });
+
+  test('clamps month navigation within supported 1356..1500 AH bounds', () {
+    expect(service.canShiftMonth(1356, 1, -1), isFalse);
+    expect(service.shiftMonth(1356, 1, -1), (year: 1356, month: 1));
+    expect(service.canShiftMonth(1500, 12, 1), isFalse);
+    expect(service.shiftMonth(1500, 12, 1), (year: 1500, month: 12));
+
+    // Building grids at or beyond extremes never throws ArgumentError.
+    final minGrid = service.buildMonthGrid(year: 1355, month: 12);
+    expect(minGrid.year, 1356);
+    expect(minGrid.month, 1);
+
+    final maxGrid = service.buildMonthGrid(year: 1501, month: 1);
+    expect(maxGrid.year, 1500);
+    expect(maxGrid.month, 12);
+  });
 }

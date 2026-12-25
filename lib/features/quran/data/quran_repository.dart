@@ -478,30 +478,32 @@ class QuranRepository {
     required int ayah,
     required String label,
     String? note,
-  }) async {
+  }) {
     final refKey = '${script.dbValue}:$surah:$ayah';
-    final existing = await (_db.select(_db.bookmarksTable)..where(
-          (t) => t.type.equals('quran') & t.refKey.equals(refKey),
-        ))
-        .getSingleOrNull();
+    return _db.transaction(() async {
+      final existing = await (_db.select(_db.bookmarksTable)..where(
+            (t) => t.type.equals('quran') & t.refKey.equals(refKey),
+          ))
+          .getSingleOrNull();
 
-    if (existing != null) {
-      await (_db.delete(
-        _db.bookmarksTable,
-      )..where((t) => t.id.equals(existing.id))).go();
-      return false;
-    }
+      if (existing != null) {
+        await (_db.delete(
+          _db.bookmarksTable,
+        )..where((t) => t.id.equals(existing.id))).go();
+        return false;
+      }
 
-    await _db.into(_db.bookmarksTable).insert(
-      BookmarksTableCompanion(
-        type: const Value<String>('quran'),
-        refKey: Value<String>(refKey),
-        label: Value<String>(label),
-        note: Value<String?>(note),
-      ),
-      mode: InsertMode.insertOrIgnore,
-    );
-    return true;
+      await _db.into(_db.bookmarksTable).insert(
+        BookmarksTableCompanion(
+          type: const Value<String>('quran'),
+          refKey: Value<String>(refKey),
+          label: Value<String>(label),
+          note: Value<String?>(note),
+        ),
+        mode: InsertMode.insertOrIgnore,
+      );
+      return true;
+    });
   }
 
   Future<void> saveBookmarkNote({
@@ -510,29 +512,27 @@ class QuranRepository {
     required int ayah,
     required String label,
     required String note,
-  }) async {
+  }) {
     final refKey = '${script.dbValue}:$surah:$ayah';
-    final existing = await (_db.select(_db.bookmarksTable)..where(
-          (t) => t.type.equals('quran') & t.refKey.equals(refKey),
-        ))
-        .getSingleOrNull();
-
-    if (existing != null) {
-      await (_db.update(
-        _db.bookmarksTable,
-      )..where((t) => t.id.equals(existing.id))).write(
-        BookmarksTableCompanion(note: Value<String?>(note.trim())),
-      );
-    } else {
-      await _db.into(_db.bookmarksTable).insert(
-        BookmarksTableCompanion(
-          type: const Value<String>('quran'),
-          refKey: Value<String>(refKey),
+    final trimmedNote = note.trim();
+    return _db.into(_db.bookmarksTable).insert(
+      BookmarksTableCompanion(
+        type: const Value<String>('quran'),
+        refKey: Value<String>(refKey),
+        label: Value<String>(label),
+        note: Value<String?>(trimmedNote),
+      ),
+      onConflict: DoUpdate(
+        (_) => BookmarksTableCompanion(
           label: Value<String>(label),
-          note: Value<String?>(note.trim()),
+          note: Value<String?>(trimmedNote),
         ),
-      );
-    }
+        target: <Column<Object>>[
+          _db.bookmarksTable.type,
+          _db.bookmarksTable.refKey,
+        ],
+      ),
+    );
   }
 
   Future<void> deleteBookmarkById(int id) {

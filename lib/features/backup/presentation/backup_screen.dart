@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:istiqamati/core/providers/app_preferences_provider.dart';
 import 'package:istiqamati/core/router/app_router.dart';
 import 'package:istiqamati/core/theme/app_theme.dart';
+import 'package:istiqamati/core/widgets/istiqamati_logo.dart';
 import 'package:istiqamati/features/backup/data/backup_serializer.dart';
 import 'package:istiqamati/features/backup/data/google_drive_backup_service.dart';
 import 'package:istiqamati/features/backup/presentation/backup_providers.dart';
@@ -29,6 +30,7 @@ class BackupScreen extends ConsumerStatefulWidget {
 class _BackupScreenState extends ConsumerState<BackupScreen> {
   DriveAccountSummary? _account;
   DateTime? _lastCloudBackup;
+  bool _initializing = true;
   bool _driveUnavailable = false;
   bool _busy = false;
   List<String> _missingPackIds = const <String>[];
@@ -43,15 +45,28 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     final drive = ref.read(googleDriveBackupServiceProvider);
     _lastCloudBackup = drive.getLastBackupTimestamp();
     if (!drive.isPlatformSupported) {
-      if (mounted) setState(() => _driveUnavailable = true);
+      if (mounted) {
+        setState(() {
+          _driveUnavailable = true;
+          _initializing = false;
+        });
+      }
       return;
     }
-    final restored = await drive.restoreSession();
-    if (mounted) {
-      setState(() {
-        _account = restored;
-        _lastCloudBackup = drive.getLastBackupTimestamp();
-      });
+    try {
+      final restored = await drive.restoreSession();
+      if (mounted) {
+        setState(() {
+          _account = restored;
+          _lastCloudBackup = drive.getLastBackupTimestamp();
+        });
+      }
+    } on DriveSyncException catch (e) {
+      if (mounted && e.isServiceUnavailable) {
+        setState(() => _driveUnavailable = true);
+      }
+    } finally {
+      if (mounted) setState(() => _initializing = false);
     }
   }
 
@@ -97,15 +112,15 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
 
   Future<void> _backupToDrive() async {
     final l10n = AppLocalizations.of(context);
+    final serializer = ref.read(backupSerializerProvider);
+    final drive = ref.read(googleDriveBackupServiceProvider);
     setState(() => _busy = true);
     try {
-      final snapshot = await ref.read(backupSerializerProvider).exportSnapshot();
-      final meta = await ref
-          .read(googleDriveBackupServiceProvider)
-          .uploadBackup(snapshot.toJsonString());
+      final snapshot = await serializer.exportSnapshot();
+      final meta = await drive.uploadBackup(snapshot.toJsonString());
       if (!mounted) return;
       setState(() {
-        _account = ref.read(googleDriveBackupServiceProvider).currentAccount;
+        _account = drive.currentAccount;
         _lastCloudBackup = meta.modifiedTime ?? DateTime.now();
       });
       _showToast(l10n.backupDriveUploadedToast);
@@ -158,12 +173,14 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
 
   Future<void> _exportLocalJson() async {
     final l10n = AppLocalizations.of(context);
+    final serializer = ref.read(backupSerializerProvider);
+    final fileService = ref.read(backupFileServiceProvider);
     setState(() => _busy = true);
     try {
-      final snapshot = await ref.read(backupSerializerProvider).exportSnapshot();
-      final saved = await ref
-          .read(backupFileServiceProvider)
-          .exportToDeviceFile(snapshot.toJsonString());
+      final snapshot = await serializer.exportSnapshot();
+      final saved = await fileService.exportToDeviceFile(
+        snapshot.toJsonString(),
+      );
       if (!mounted || saved == null) return;
       _showToast(l10n.backupExportSuccessToast);
     } catch (_) {
@@ -174,12 +191,15 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   }
 
   Future<void> _shareLocalJson() async {
+    final l10n = AppLocalizations.of(context);
+    final serializer = ref.read(backupSerializerProvider);
+    final fileService = ref.read(backupFileServiceProvider);
     setState(() => _busy = true);
     try {
-      final snapshot = await ref.read(backupSerializerProvider).exportSnapshot();
-      await ref
-          .read(backupFileServiceProvider)
-          .shareBackupFile(snapshot.toJsonString());
+      final snapshot = await serializer.exportSnapshot();
+      await fileService.shareBackupFile(snapshot.toJsonString());
+    } catch (_) {
+      if (mounted) _showToast(l10n.commonRetry);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -241,17 +261,18 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     );
 
     if (mode == null || !mounted) return;
+    final serializer = ref.read(backupSerializerProvider);
+    final prefs = ref.read(sharedPreferencesProvider);
+    final localeNotifier = ref.read(appLocaleProvider.notifier);
+    final themeNotifier = ref.read(appThemeModeProvider.notifier);
     setState(() => _busy = true);
     try {
-      final report = await ref
-          .read(backupSerializerProvider)
-          .restoreSnapshot(snapshot, mode: mode);
+      final report = await serializer.restoreSnapshot(snapshot, mode: mode);
 
       // Sync Riverpod UI state immediately
-      final prefs = ref.read(sharedPreferencesProvider);
       final localeCode = prefs.getString(AppPreferencesKeys.localeCode);
       if (localeCode != null) {
-        ref.read(appLocaleProvider.notifier).setLocale(Locale(localeCode));
+        await localeNotifier.setLocale(Locale(localeCode));
       }
       final themeCode = prefs.getString(AppPreferencesKeys.themeMode);
       if (themeCode != null) {
@@ -260,17 +281,19 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           'dark' => ThemeMode.dark,
           _ => ThemeMode.system,
         };
-        ref.read(appThemeModeProvider.notifier).setThemeMode(nextTheme);
+        await themeNotifier.setThemeMode(nextTheme);
       }
 
+      if (!mounted) return;
       ref.invalidate(userSettingsProvider);
       ref.invalidate(routineDefinitionsProvider);
       ref.invalidate(routineLogsLast28DaysProvider);
       ref.invalidate(homeIstiqamaControllerProvider);
 
-      if (!mounted) return;
       setState(() => _missingPackIds = report.missingPackIds);
       _showToast(l10n.backupRestoreSuccessToast);
+    } catch (_) {
+      if (mounted) _showToast(l10n.backupInvalidFileError);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -300,7 +323,11 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.routeBackup),
+            Text(
+              l10n.routeBackup,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
             Text(
               l10n.routeBackupSubtitle,
               maxLines: 1,
@@ -317,7 +344,25 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         ),
       ),
       body: SafeArea(
-        child: ListView(
+        child: _initializing
+            ? Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const IstiqamatiEmblem(size: 48),
+                    const SizedBox(height: AppSpacing.lg),
+                    SizedBox(
+                      width: 120,
+                      child: LinearProgressIndicator(
+                        minHeight: 2.5,
+                        borderRadius: AppRadii.fullAll,
+                        backgroundColor: colors.surfaceContainer,
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            : ListView(
           padding: const EdgeInsets.all(AppSpacing.lg),
           children: [
             if (_busy) ...[
@@ -437,18 +482,33 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                           color: cs.secondary.withValues(alpha: 0.45),
                         ),
                       ),
-                      child: Column(
+                      child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            l10n.backupDriveUnavailableTitle,
-                            style: Theme.of(context).textTheme.labelLarge,
+                          const Padding(
+                            padding: EdgeInsets.only(top: 2),
+                            child: IstiqamatiEmblem(
+                              size: 24,
+                              excludeFromSemantics: true,
+                            ),
                           ),
-                          const SizedBox(height: 2),
-                          Text(
-                            l10n.backupDriveUnavailableBody,
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(color: cs.onSurfaceVariant),
+                          const SizedBox(width: AppSpacing.md),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l10n.backupDriveUnavailableTitle,
+                                  style: Theme.of(context).textTheme.labelLarge,
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  l10n.backupDriveUnavailableBody,
+                                  style: Theme.of(context).textTheme.bodySmall
+                                      ?.copyWith(color: cs.onSurfaceVariant),
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),
@@ -456,15 +516,17 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                   ] else ...[
                     Row(
                       children: [
-                        Icon(
-                          _account != null
-                              ? Icons.account_circle_rounded
-                              : Icons.account_circle_outlined,
-                          size: 18,
-                          color: _account != null
-                              ? cs.primary
-                              : cs.onSurfaceVariant,
-                        ),
+                        if (_account != null)
+                          Icon(
+                            Icons.account_circle_rounded,
+                            size: 18,
+                            color: cs.primary,
+                          )
+                        else
+                          const IstiqamatiEmblem(
+                            size: 22,
+                            excludeFromSemantics: true,
+                          ),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
                           child: Text(

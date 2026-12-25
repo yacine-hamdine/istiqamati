@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 
 import 'package:istiqamati/core/router/app_router.dart';
 import 'package:istiqamati/core/theme/app_theme.dart';
+import 'package:istiqamati/features/quran/data/screen_awake_service.dart';
 import 'package:istiqamati/features/quran/domain/quran_models.dart';
 import 'package:istiqamati/features/quran/presentation/quran_providers.dart';
 import 'package:istiqamati/features/quran/presentation/quran_settings_sheet.dart';
@@ -35,15 +36,20 @@ class QuranReaderScreen extends ConsumerStatefulWidget {
 class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
   final ScrollController _scrollController = ScrollController();
   final Map<int, GlobalKey> _ayahKeys = <int, GlobalKey>{};
+  final List<TapGestureRecognizer> _mushafRecognizers =
+      <TapGestureRecognizer>[];
 
+  late final ScreenAwakeService _screenAwakeService;
   late QuranScript _script;
   QuranSurahContent? _content;
   bool _isLoading = true;
   bool _didInitialScroll = false;
+  int _loadRequestId = 0;
 
   @override
   void initState() {
     super.initState();
+    _screenAwakeService = ref.read(screenAwakeServiceProvider);
     final prefScript =
         ref.read(userSettingsProvider).value?.preferredQuranScript ?? 'warsh';
     _script = QuranScript.fromDbValue(widget.initialScript ?? prefScript);
@@ -65,9 +71,19 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
     }
   }
 
+  void _disposeMushafRecognizers() {
+    for (final recognizer in _mushafRecognizers) {
+      recognizer.dispose();
+    }
+    _mushafRecognizers.clear();
+  }
+
   @override
   void dispose() {
-    ref.read(screenAwakeServiceProvider).setEnabled(false);
+    // Use the cached service reference; calling `ref.read()` inside `dispose()`
+    // throws a `StateError` in Riverpod 3 because the element is already unmounted.
+    _screenAwakeService.setEnabled(false);
+    _disposeMushafRecognizers();
     _scrollController.dispose();
     super.dispose();
   }
@@ -75,47 +91,60 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
   Future<void> _applyWakelockIfEnabled() async {
     final awake = ref.read(quranReaderPreferencesProvider).keepScreenAwake;
     if (awake) {
-      await ref.read(screenAwakeServiceProvider).setEnabled(true);
+      await _screenAwakeService.setEnabled(true);
     }
   }
 
   Future<void> _loadSurah() async {
+    final requestId = ++_loadRequestId;
+    final scriptForRequest = _script;
+    final initialAyah = widget.initialAyah;
     setState(() => _isLoading = true);
-    final loaded = await ref
-        .read(quranRepositoryProvider)
-        .loadSurah(surahNumber: widget.surahNumber, script: _script);
-    if (!mounted) return;
 
-    setState(() {
-      _content = loaded;
-      _isLoading = false;
-    });
+    try {
+      final loaded = await ref
+          .read(quranRepositoryProvider)
+          .loadSurah(
+            surahNumber: widget.surahNumber,
+            script: scriptForRequest,
+          );
+      if (!mounted || requestId != _loadRequestId) return;
 
-    final targetAyah = widget.initialAyah ?? 1;
-    final ayahObj = loaded.ayahs.isNotEmpty
-        ? loaded.ayahs.firstWhere(
-            (a) => a.ayah == targetAyah,
-            orElse: () => loaded.ayahs.first,
-          )
-        : null;
-
-    await ref
-        .read(quranLastReadProvider.notifier)
-        .save(
-          QuranReadingPosition(
-            surah: loaded.meta.number,
-            ayah: ayahObj?.ayah ?? 1,
-            script: _script,
-            page: ayahObj?.page ?? loaded.meta.startPageFor(_script),
-            hizb: ayahObj?.hizb ?? loaded.meta.hizbStart,
-          ),
-        );
-
-    if (widget.initialAyah != null && !_didInitialScroll) {
-      _didInitialScroll = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _scrollToAyah(widget.initialAyah!);
+      setState(() {
+        _content = loaded;
+        _isLoading = false;
       });
+
+      final targetAyah = initialAyah ?? 1;
+      final ayahObj = loaded.ayahs.isNotEmpty
+          ? loaded.ayahs.firstWhere(
+              (a) => a.ayah == targetAyah,
+              orElse: () => loaded.ayahs.first,
+            )
+          : null;
+
+      await ref
+          .read(quranLastReadProvider.notifier)
+          .save(
+            QuranReadingPosition(
+              surah: loaded.meta.number,
+              ayah: ayahObj?.ayah ?? 1,
+              script: scriptForRequest,
+              page: ayahObj?.page ?? loaded.meta.startPageFor(scriptForRequest),
+              hizb: ayahObj?.hizb ?? loaded.meta.hizbStart,
+            ),
+          );
+
+      if (!mounted || requestId != _loadRequestId) return;
+      if (initialAyah != null && !_didInitialScroll) {
+        _didInitialScroll = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _scrollToAyah(initialAyah);
+        });
+      }
+    } catch (_) {
+      if (!mounted || requestId != _loadRequestId) return;
+      setState(() => _isLoading = false);
     }
   }
 
@@ -159,49 +188,28 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
     final maxAyah = content.ayahs.length;
     if (maxAyah == 0) return;
 
-    final controller = TextEditingController();
     final target = await showDialog<int>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.quranJumpToAyah),
-        content: TextField(
-          controller: controller,
-          keyboardType: TextInputType.number,
-          autofocus: true,
-          decoration: InputDecoration(hintText: '1 – $maxAyah'),
-        ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(l10n.commonCancel),
-          ),
-          FilledButton(
-            onPressed: () {
-              final numVal = int.tryParse(controller.text.trim());
-              if (numVal != null && numVal >= 1 && numVal <= maxAyah) {
-                Navigator.of(dialogContext).pop(numVal);
-              }
-            },
-            child: Text(l10n.commonDone),
-          ),
-        ],
+      builder: (_) => _JumpToAyahDialog(
+        title: l10n.quranJumpToAyah,
+        maxAyah: maxAyah,
+        cancelLabel: l10n.commonCancel,
+        doneLabel: l10n.commonDone,
       ),
     );
-    controller.dispose();
-    if (target != null) {
-      _scrollToAyah(target);
-      await ref
-          .read(quranLastReadProvider.notifier)
-          .save(
-            QuranReadingPosition(
-              surah: content.meta.number,
-              ayah: target,
-              script: _script,
-              page: content.ayahs[target - 1].page,
-              hizb: content.ayahs[target - 1].hizb,
-            ),
-          );
-    }
+    if (target == null || !mounted) return;
+    _scrollToAyah(target);
+    await ref
+        .read(quranLastReadProvider.notifier)
+        .save(
+          QuranReadingPosition(
+            surah: content.meta.number,
+            ayah: target,
+            script: _script,
+            page: content.ayahs[target - 1].page,
+            hizb: content.ayahs[target - 1].hizb,
+          ),
+        );
   }
 
   Future<void> _showAyahActionsSheet(
@@ -307,48 +315,31 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
     String? initialNote,
   ) async {
     final l10n = AppLocalizations.of(context);
-    final controller = TextEditingController(text: initialNote ?? '');
     final savedNote = await showDialog<String>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(
-          '${content.meta.transliteration} ${ayah.surah}:${ayah.ayah}',
-        ),
-        content: TextField(
-          controller: controller,
-          maxLines: 4,
-          decoration: InputDecoration(hintText: l10n.quranNoteHint),
-        ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(l10n.commonCancel),
-          ),
-          FilledButton(
-            onPressed: () =>
-                Navigator.of(dialogContext).pop(controller.text.trim()),
-            child: Text(l10n.commonSave),
-          ),
-        ],
+      builder: (_) => _EditAyahNoteDialog(
+        title: '${content.meta.transliteration} ${ayah.surah}:${ayah.ayah}',
+        initialNote: initialNote ?? '',
+        hintText: l10n.quranNoteHint,
+        cancelLabel: l10n.commonCancel,
+        saveLabel: l10n.commonSave,
       ),
     );
-    controller.dispose();
 
-    if (savedNote != null) {
-      await ref
-          .read(quranRepositoryProvider)
-          .saveBookmarkNote(
-            script: _script,
-            surah: ayah.surah,
-            ayah: ayah.ayah,
-            label: '${content.meta.transliteration} ${ayah.surah}:${ayah.ayah}',
-            note: savedNote,
-          );
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.quranNoteSaved)),
+    if (savedNote == null || !mounted) return;
+    await ref
+        .read(quranRepositoryProvider)
+        .saveBookmarkNote(
+          script: _script,
+          surah: ayah.surah,
+          ayah: ayah.ayah,
+          label: '${content.meta.transliteration} ${ayah.surah}:${ayah.ayah}',
+          note: savedNote,
         );
-      }
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.quranNoteSaved)),
+      );
     }
   }
 
@@ -408,8 +399,13 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
       backgroundColor: context.appColors.readingPaper,
       appBar: AppBar(
         backgroundColor: context.appColors.readingPaper,
+        titleSpacing: 0,
         title: meta == null
-            ? Text(l10n.navQuran)
+            ? Text(
+                l10n.navQuran,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              )
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
@@ -419,21 +415,28 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
                         child: Text(
                           meta.transliteration,
                           style: theme.textTheme.titleMedium,
+                          maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       const SizedBox(width: AppSpacing.xs),
-                      Text(
-                        meta.nameAr,
-                        style: AppTheme.arabicUi(
-                          fontSize: 14,
-                          color: colorScheme.primary,
+                      Flexible(
+                        child: Text(
+                          meta.nameAr,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTheme.arabicUi(
+                            fontSize: 14,
+                            color: colorScheme.primary,
+                          ),
                         ),
                       ),
                     ],
                   ),
                   Text(
                     '${l10n.quranPageLabel(meta.startPageFor(_script))} • $revLabel',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: AppTheme.tabular(theme.textTheme.labelSmall!),
                   ),
                 ],
@@ -453,6 +456,7 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
               backgroundColor: colorScheme.primaryContainer,
               side: BorderSide.none,
               visualDensity: VisualDensity.compact,
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               onPressed: () => _switchScript(
                 _script == QuranScript.warsh
                     ? QuranScript.hafs
@@ -462,11 +466,13 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
           ),
           if (content != null && content.ayahs.isNotEmpty)
             IconButton(
+              visualDensity: VisualDensity.compact,
               tooltip: l10n.quranJumpToAyah,
               onPressed: () => _showJumpToAyahDialog(content),
               icon: const Icon(Icons.pin_outlined, size: 20),
             ),
           IconButton(
+            visualDensity: VisualDensity.compact,
             tooltip: l10n.quranReadingSettings,
             onPressed: () => showQuranSettingsSheet(
               context,
@@ -687,6 +693,7 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
     Map<String, QuranBookmarkItem> bookmarkByKey,
   ) {
     final colorScheme = Theme.of(context).colorScheme;
+    _disposeMushafRecognizers();
     final spans = <InlineSpan>[];
 
     for (final ayah in content.ayahs) {
@@ -694,16 +701,19 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
       final bm = bookmarkByKey[refKey];
       final isBookmarked = bm != null;
 
+      final recognizer = TapGestureRecognizer()
+        ..onTap = () => _showAyahActionsSheet(
+          content,
+          ayah,
+          isBookmarked,
+          bm?.note,
+        );
+      _mushafRecognizers.add(recognizer);
+
       spans.add(
         TextSpan(
           text: '${ayah.text} ',
-          recognizer: TapGestureRecognizer()
-            ..onTap = () => _showAyahActionsSheet(
-              content,
-              ayah,
-              isBookmarked,
-              bm?.note,
-            ),
+          recognizer: recognizer,
         ),
       );
       spans.add(
@@ -714,13 +724,7 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
             isBookmarked ? colorScheme.primary : colorScheme.secondary,
             height: 2.05,
           ),
-          recognizer: TapGestureRecognizer()
-            ..onTap = () => _showAyahActionsSheet(
-              content,
-              ayah,
-              isBookmarked,
-              bm?.note,
-            ),
+          recognizer: recognizer,
         ),
       );
     }
@@ -836,7 +840,11 @@ class _SurahNavigationFooter extends StatelessWidget {
                   )
                 : null,
             icon: const Icon(Icons.arrow_back_rounded, size: 18),
-            label: Text(l10n.quranPreviousSurah),
+            label: Text(
+              l10n.quranPreviousSurah,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
@@ -851,8 +859,120 @@ class _SurahNavigationFooter extends StatelessWidget {
                   )
                 : null,
             icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-            label: Text(l10n.quranNextSurah),
+            label: Text(
+              l10n.quranNextSurah,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
+        ),
+      ],
+    );
+  }
+}
+
+class _JumpToAyahDialog extends StatefulWidget {
+  const _JumpToAyahDialog({
+    required this.title,
+    required this.maxAyah,
+    required this.cancelLabel,
+    required this.doneLabel,
+  });
+
+  final String title;
+  final int maxAyah;
+  final String cancelLabel;
+  final String doneLabel;
+
+  @override
+  State<_JumpToAyahDialog> createState() => _JumpToAyahDialogState();
+}
+
+class _JumpToAyahDialogState extends State<_JumpToAyahDialog> {
+  final TextEditingController _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.title),
+      content: TextField(
+        controller: _controller,
+        keyboardType: TextInputType.number,
+        autofocus: true,
+        decoration: InputDecoration(hintText: '1 – ${widget.maxAyah}'),
+      ),
+      actions: <Widget>[
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(widget.cancelLabel),
+        ),
+        FilledButton(
+          onPressed: () {
+            final numVal = int.tryParse(_controller.text.trim());
+            if (numVal != null && numVal >= 1 && numVal <= widget.maxAyah) {
+              Navigator.of(context).pop(numVal);
+            }
+          },
+          child: Text(widget.doneLabel),
+        ),
+      ],
+    );
+  }
+}
+
+class _EditAyahNoteDialog extends StatefulWidget {
+  const _EditAyahNoteDialog({
+    required this.title,
+    required this.initialNote,
+    required this.hintText,
+    required this.cancelLabel,
+    required this.saveLabel,
+  });
+
+  final String title;
+  final String initialNote;
+  final String hintText;
+  final String cancelLabel;
+  final String saveLabel;
+
+  @override
+  State<_EditAyahNoteDialog> createState() => _EditAyahNoteDialogState();
+}
+
+class _EditAyahNoteDialogState extends State<_EditAyahNoteDialog> {
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initialNote,
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.title),
+      content: TextField(
+        controller: _controller,
+        maxLines: 4,
+        decoration: InputDecoration(hintText: widget.hintText),
+      ),
+      actions: <Widget>[
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(widget.cancelLabel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(_controller.text.trim()),
+          child: Text(widget.saveLabel),
         ),
       ],
     );

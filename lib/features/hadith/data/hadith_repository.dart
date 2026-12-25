@@ -227,39 +227,42 @@ class HadithRepository {
         .map((rows) => rows.map((r) => r.refKey).toSet());
   }
 
-  /// Toggles a bookmark in Drift's `BookmarksTable`. Returns `true` if saved,
-  /// `false` if removed.
+  /// Atomically toggles a bookmark in Drift's `BookmarksTable`. Returns `true`
+  /// if saved, `false` if removed.
   Future<bool> toggleHadithBookmark({
     required String bookKey,
     required String hadithNumber,
     required String label,
     String? note,
-  }) async {
+  }) {
     final refKey = '$bookKey:$hadithNumber';
-    final existing =
-        await (_db.select(_db.bookmarksTable)..where(
-              (t) => t.type.equals('hadith') & t.refKey.equals(refKey),
-            ))
-            .getSingleOrNull();
+    return _db.transaction(() async {
+      final existing =
+          await (_db.select(_db.bookmarksTable)..where(
+                (t) => t.type.equals('hadith') & t.refKey.equals(refKey),
+              ))
+              .getSingleOrNull();
 
-    if (existing != null) {
-      await (_db.delete(
-        _db.bookmarksTable,
-      )..where((t) => t.id.equals(existing.id))).go();
-      return false;
-    }
+      if (existing != null) {
+        await (_db.delete(
+          _db.bookmarksTable,
+        )..where((t) => t.id.equals(existing.id))).go();
+        return false;
+      }
 
-    await _db
-        .into(_db.bookmarksTable)
-        .insert(
-          BookmarksTableCompanion.insert(
-            type: 'hadith',
-            refKey: refKey,
-            label: label,
-            note: Value<String?>(note),
-          ),
-        );
-    return true;
+      await _db
+          .into(_db.bookmarksTable)
+          .insert(
+            BookmarksTableCompanion.insert(
+              type: 'hadith',
+              refKey: refKey,
+              label: label,
+              note: Value<String?>(note),
+            ),
+            mode: InsertMode.insertOrReplace,
+          );
+      return true;
+    });
   }
 
   HadithBookStatus? _findBookStatus(

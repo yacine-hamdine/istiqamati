@@ -14,9 +14,119 @@ import 'package:istiqamati/features/prayer/domain/prayer_models.dart';
 import 'package:istiqamati/features/prayer/presentation/prayer_providers.dart';
 import 'package:istiqamati/features/qibla_map/domain/qibla_map_models.dart';
 import 'package:istiqamati/features/qibla_map/presentation/qibla_map_providers.dart';
+import 'package:istiqamati/features/quran/data/quran_repository.dart';
+import 'package:istiqamati/features/quran/domain/quran_models.dart';
+import 'package:istiqamati/features/quran/presentation/quran_providers.dart';
+import 'package:istiqamati/features/quran/presentation/quran_reader_screen.dart';
 import 'package:istiqamati/features/routines/presentation/routines_providers.dart';
 import 'package:istiqamati/features/settings/presentation/user_settings_provider.dart';
 import 'package:istiqamati/main.dart';
+
+class _FakeQuranRepository implements QuranRepository {
+  _FakeQuranRepository();
+
+  static const SurahMeta _fatihaMeta = SurahMeta(
+    number: 1,
+    nameAr: 'الفاتحة',
+    transliteration: 'Al-Fatihah',
+    meaningEn: 'The Opener',
+    meaningFr: "L'Ouverture",
+    revelationType: 'makki',
+    hafsAyahCount: 7,
+    warshAyahCount: 7,
+    juzStart: 1,
+    juzEnd: 1,
+    hizbStart: 1,
+    hizbEnd: 1,
+    pageStartHafs: 1,
+    pageStartWarsh: 1,
+  );
+
+  @override
+  Future<QuranSurahContent> loadSurah({
+    required int surahNumber,
+    required QuranScript script,
+  }) async {
+    return const QuranSurahContent(
+      meta: _fatihaMeta,
+      script: QuranScript.warsh,
+      ayahs: <QuranAyah>[
+        QuranAyah(
+          surah: 1,
+          ayah: 1,
+          text: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',
+          page: 1,
+          juz: 1,
+          hizb: 1,
+          translationFr: "Louange à Allah, Seigneur de l'univers.",
+          translationEn: 'All praise is due to Allah, Lord of the worlds.',
+        ),
+      ],
+      isFromFullPack: false,
+      isFullPackRequired: false,
+      hasFrTranslationPack: false,
+      hasEnTranslationPack: false,
+    );
+  }
+
+  @override
+  Future<List<SurahMeta>> loadSurahs() async => const <SurahMeta>[_fatihaMeta];
+
+  @override
+  Future<List<JuzMeta>> loadJuzIndex() async => const <JuzMeta>[];
+
+  @override
+  Future<SurahMeta> getSurahMeta(int surahNumber) async => _fatihaMeta;
+
+  @override
+  QuranReadingPosition loadLastReadingPosition() => QuranReadingPosition.initial;
+
+  @override
+  Future<void> saveLastReadingPosition(QuranReadingPosition pos) async {}
+
+  @override
+  QuranReaderPreferences loadReaderPreferences() =>
+      const QuranReaderPreferences();
+
+  @override
+  Future<void> saveReaderPreferences(QuranReaderPreferences prefs) async {}
+
+  @override
+  Stream<Set<String>> watchInstalledQuranPackIds() =>
+      Stream<Set<String>>.value(const <String>{});
+
+  @override
+  Stream<List<QuranBookmarkItem>> watchQuranBookmarks() =>
+      Stream<List<QuranBookmarkItem>>.value(const <QuranBookmarkItem>[]);
+
+  @override
+  Future<List<QuranSearchHit>> searchAyahs({
+    required String query,
+    required QuranScript script,
+    int limit = 25,
+  }) async => const <QuranSearchHit>[];
+
+  @override
+  Future<bool> toggleBookmark({
+    required QuranScript script,
+    required int surah,
+    required int ayah,
+    required String label,
+    String? note,
+  }) async => true;
+
+  @override
+  Future<void> saveBookmarkNote({
+    required QuranScript script,
+    required int surah,
+    required int ayah,
+    required String label,
+    required String note,
+  }) async {}
+
+  @override
+  Future<void> deleteBookmarkById(int id) async {}
+}
 
 class _FakeHomeIstiqamaController extends HomeIstiqamaController {
   @override
@@ -152,6 +262,7 @@ void main() {
           isReflectionBookmarkedProvider.overrideWith(
             (ref, refKey) => Stream<bool>.value(false),
           ),
+          quranRepositoryProvider.overrideWithValue(_FakeQuranRepository()),
           notificationReliabilityProvider.overrideWith(
             (ref) async => const NotificationReliabilityStatus(
               notificationsEnabled: true,
@@ -276,4 +387,67 @@ void main() {
       AppColors.deepObsidian,
     );
   });
+
+  testWidgets(
+    '360x640 French layout: QuranReader exit, Jump dialog, Calendar & Names have zero crashes or overflows',
+    (tester) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await pumpIstiqamati(
+        tester,
+        initialPrefs: const <String, Object>{
+          AppPreferencesKeys.localeCode: 'fr',
+          AppPreferencesKeys.themeMode: 'light',
+        },
+      );
+
+      // 1. Open Settings on 360x640 FR screen
+      await tester.tap(find.byIcon(Icons.tune_rounded));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+
+      // 2. Open Quran tab -> open Surah 1 reader -> open & dismiss Jump dialog -> exit cleanly
+      await tester.tap(find.text('Coran'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Al-Fatihah').first);
+      await tester.pumpAndSettle();
+      expect(find.byType(QuranReaderScreen), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.pin_outlined));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Annuler'));
+      await tester.pumpAndSettle();
+
+      // Exit QuranReaderScreen (previously crashed with Riverpod StateError in dispose())
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.byType(QuranReaderScreen), findsNothing);
+
+      // 3. Open Library -> Names of Allah (open detail sheet & dismiss cleanly)
+      await tester.tap(find.text('Bibliothèque'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text("99 Noms d'Allah"));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('01'));
+      await tester.pumpAndSettle();
+      Navigator.of(tester.element(find.byType(BottomSheet))).pop();
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+
+      // 4. Open Tools -> Hijri Calendar (previously overflowed AppBar & legend in FR)
+      await tester.tap(find.text('Outils'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Calendrier hégirien'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Calendrier hégirien'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+    },
+  );
 }

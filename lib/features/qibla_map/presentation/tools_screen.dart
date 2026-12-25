@@ -67,34 +67,45 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
                         Expanded(
                           child: Text(
                             l10n.navTools,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: Theme.of(context).textTheme.headlineMedium,
                           ),
                         ),
-                        InkWell(
-                          onTap: () => showCityPickerSheet(context),
-                          borderRadius: AppRadii.fullAll,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.sm,
-                              vertical: AppSpacing.xs,
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.location_on_outlined,
-                                  size: 14,
-                                  color: cs.primary,
-                                ),
-                                const SizedBox(width: 3),
-                                Text(
-                                  '$cityName • $latBadge',
-                                  style: AppTheme.tabular(
-                                    Theme.of(context).textTheme.labelSmall!
-                                        .copyWith(color: cs.onSurfaceVariant),
+                        const SizedBox(width: AppSpacing.sm),
+                        Flexible(
+                          child: InkWell(
+                            onTap: () => showCityPickerSheet(context),
+                            borderRadius: AppRadii.fullAll,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppSpacing.sm,
+                                vertical: AppSpacing.xs,
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.location_on_outlined,
+                                    size: 14,
+                                    color: cs.primary,
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(width: 3),
+                                  Flexible(
+                                    child: Text(
+                                      '$cityName • $latBadge',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: AppTheme.tabular(
+                                        Theme.of(context).textTheme.labelSmall!
+                                            .copyWith(
+                                              color: cs.onSurfaceVariant,
+                                            ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
@@ -396,7 +407,13 @@ class _NearbyPreviewCard extends StatelessWidget {
             onTap: onOpenMapTab,
             borderRadius: AppRadii.mdAll,
             child: Container(
-              height: 112,
+              constraints: const BoxConstraints(minHeight: 116),
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                AppSpacing.md,
+                AppSpacing.md,
+                AppSpacing.xl + AppSpacing.sm,
+              ),
               decoration: BoxDecoration(
                 color: colors.surfaceContainer,
                 borderRadius: AppRadii.mdAll,
@@ -427,8 +444,8 @@ class _NearbyPreviewCard extends StatelessWidget {
                     ),
                   ),
                   PositionedDirectional(
-                    bottom: AppSpacing.sm,
-                    end: AppSpacing.sm,
+                    bottom: -AppSpacing.lg,
+                    end: 0,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: AppSpacing.sm,

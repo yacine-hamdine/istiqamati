@@ -65,9 +65,15 @@ class _HadithBookScreenState extends ConsumerState<HadithBookScreen> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(entry.localizedName(lang)),
+            Text(
+              entry.localizedName(lang),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
             Text(
               entry.nameAr,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: AppTheme.arabicUi(
                 fontSize: 12,
                 color: cs.onSurfaceVariant,

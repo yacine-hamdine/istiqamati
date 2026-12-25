@@ -338,10 +338,10 @@ class BackupSerializer {
               ? Value<String>(s['madhab']! as String)
               : const Value<String>.absent(),
           customFajrAngle: s.containsKey('customFajrAngle')
-              ? Value<double?>((s['customFajrAngle'] as num?)?.toDouble())
+              ? Value<double?>(_asDouble(s['customFajrAngle']))
               : const Value<double?>.absent(),
           customIshaAngle: s.containsKey('customIshaAngle')
-              ? Value<double?>((s['customIshaAngle'] as num?)?.toDouble())
+              ? Value<double?>(_asDouble(s['customIshaAngle']))
               : const Value<double?>.absent(),
           hijriOffset: s['hijriOffset'] is num
               ? Value<int>((s['hijriOffset']! as num).toInt().clamp(-2, 2))
@@ -353,10 +353,10 @@ class BackupSerializer {
               ? Value<String>(s['translationLang']! as String)
               : const Value<String>.absent(),
           latitude: s.containsKey('latitude')
-              ? Value<double?>((s['latitude'] as num?)?.toDouble())
+              ? Value<double?>(_asDouble(s['latitude']))
               : const Value<double?>.absent(),
           longitude: s.containsKey('longitude')
-              ? Value<double?>((s['longitude'] as num?)?.toDouble())
+              ? Value<double?>(_asDouble(s['longitude']))
               : const Value<double?>.absent(),
           cityName: s.containsKey('cityName')
               ? Value<String?>(s['cityName']?.toString())
@@ -419,12 +419,11 @@ class BackupSerializer {
         if (title.isEmpty) continue;
         final category = (raw['category'] ?? 'custom').toString();
         final scheduleType = (raw['scheduleType'] ?? 'daily').toString();
-        final targetCount = ((raw['targetCount'] as num?)?.toInt() ?? 1).clamp(
-          1,
-          500,
-        );
-        final isArchived = raw['isArchived'] as bool? ?? false;
-        final sortOrder = (raw['sortOrder'] as num?)?.toInt() ?? 0;
+        final targetCount = (_asInt(raw['targetCount']) ?? 1).clamp(1, 500);
+        final isArchived = raw['isArchived'] is bool
+            ? raw['isArchived']! as bool
+            : false;
+        final sortOrder = _asInt(raw['sortOrder']) ?? 0;
         final stableRef = _stableRoutineRef(key, title, category);
 
         final existingId = (key != null ? idByKey[key] : null) ??
@@ -475,7 +474,10 @@ class BackupSerializer {
             (key != null ? idByKey[key] : null);
         if (routineId == null) continue;
 
-        final completedCount = (raw['completedCount'] as num?)?.toInt() ?? 0;
+        final completedCount = (_asInt(raw['completedCount']) ?? 0).clamp(
+          0,
+          10000,
+        );
         final note = raw['note']?.toString();
         final existingLog =
             await (_db.select(_db.routineLogsTable)..where(
@@ -581,5 +583,17 @@ class BackupSerializer {
   static String _stableRoutineRef(String? key, String title, String category) {
     if (key != null && key.trim().isNotEmpty) return 'key:$key';
     return 'custom:${category.toLowerCase()}:${title.trim().toLowerCase()}';
+  }
+
+  static double? _asDouble(Object? value) {
+    if (value is num) return value.toDouble();
+    if (value is String) return double.tryParse(value);
+    return null;
+  }
+
+  static int? _asInt(Object? value) {
+    if (value is num) return value.toInt();
+    if (value is String) return int.tryParse(value);
+    return null;
   }
 }

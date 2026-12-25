@@ -167,6 +167,8 @@ class _HadithChapterScreenState extends ConsumerState<HadithChapterScreen> {
             if (book != null)
               Text(
                 book.localizedName(localeCode),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: Theme.of(
                   context,
                 ).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
@@ -176,7 +178,8 @@ class _HadithChapterScreenState extends ConsumerState<HadithChapterScreen> {
       ),
       body: Column(
         children: [
-          Padding(
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
             child: Row(
               children: [
