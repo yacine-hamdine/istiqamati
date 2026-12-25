@@ -1113,4 +1113,122 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get routineHeatmapSteady => 'Régulier';
+
+  @override
+  String get toolsChangeLocation => 'Changer de ville';
+
+  @override
+  String get qiblaSensorCalibrated => 'Capteur magnétique calibré';
+
+  @override
+  String get qiblaSensorNeedsCalibration => 'Calibration recommandée';
+
+  @override
+  String get qiblaSensorUnavailable => 'Boussole indisponible';
+
+  @override
+  String get qiblaCalibrationTip =>
+      'Déplacez doucement votre téléphone en forme de 8 loin de tout métal pour améliorer la précision.';
+
+  @override
+  String get qiblaUnavailableTip =>
+      'Cap Qibla affiché par rapport au nord vrai. Alignez le haut du téléphone vers le nord.';
+
+  @override
+  String qiblaDistanceToMakkah(String distance) {
+    return '$distance km vers La Mecque • Cap Kaaba';
+  }
+
+  @override
+  String get qiblaAlignedBadge => 'Aligné avec la Qibla';
+
+  @override
+  String qiblaTurnRight(int deg) {
+    return 'Tournez à droite de $deg°';
+  }
+
+  @override
+  String qiblaTurnLeft(int deg) {
+    return 'Tournez à gauche de $deg°';
+  }
+
+  @override
+  String get mapFilterAll => 'Tout';
+
+  @override
+  String get mapFilterMosques => 'Mosquées';
+
+  @override
+  String get mapFilterHalalFood => 'Halal';
+
+  @override
+  String get mapFilterHalalShops => 'Boucheries / Épiceries';
+
+  @override
+  String get mapOfflineCachedArea => 'Zone en cache hors ligne';
+
+  @override
+  String get mapRefreshArea => 'Actualiser la zone';
+
+  @override
+  String get mapRefreshingArea => 'Recherche à proximité...';
+
+  @override
+  String mapRadiusKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String mapPlacesFoundCount(int count) {
+    return '$count lieux en cache';
+  }
+
+  @override
+  String get mapEmptyAreaHint =>
+      'Appuyez sur Actualiser la zone pour rechercher mosquées et lieux halal via OpenStreetMap.';
+
+  @override
+  String get mapOfflineFallbackNotice =>
+      'Hors ligne — affichage des lieux en cache.';
+
+  @override
+  String get mapOverpassErrorNotice =>
+      'Overpass OpenStreetMap inaccessible. Affichage du cache local.';
+
+  @override
+  String get mapAttribution => '© OpenStreetMap';
+
+  @override
+  String get mapOpenInExternalMaps => 'Ouvrir dans Cartes / Navigation';
+
+  @override
+  String get mapAddressLabel => 'Adresse';
+
+  @override
+  String get mapOpeningHoursLabel => 'Horaires';
+
+  @override
+  String mapDistanceAwayMeters(int meters) {
+    return 'à $meters m';
+  }
+
+  @override
+  String mapDistanceAwayKm(String km) {
+    return 'à $km km';
+  }
+
+  @override
+  String get mapPlaceTypeMosque => 'Mosquée';
+
+  @override
+  String get mapPlaceTypeHalalFood => 'Restauration Halal';
+
+  @override
+  String get mapPlaceTypeHalalShop => 'Commerce Halal';
+
+  @override
+  String get mapFullScreenButton => 'Plein écran';
+
+  @override
+  String get mapRecenterTooltip => 'Recentrer sur ma position';
 }

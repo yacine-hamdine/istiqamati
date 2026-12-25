@@ -1108,4 +1108,122 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routineHeatmapSteady => 'Steady';
+
+  @override
+  String get toolsChangeLocation => 'Change location';
+
+  @override
+  String get qiblaSensorCalibrated => 'Magnetic Sensor Calibrated';
+
+  @override
+  String get qiblaSensorNeedsCalibration => 'Calibration Recommended';
+
+  @override
+  String get qiblaSensorUnavailable => 'Compass Sensor Unavailable';
+
+  @override
+  String get qiblaCalibrationTip =>
+      'Move your phone gently in a figure-8 motion away from metal or magnets to improve accuracy.';
+
+  @override
+  String get qiblaUnavailableTip =>
+      'Showing true-North Qibla bearing from your saved location. Align the top of your phone with North.';
+
+  @override
+  String qiblaDistanceToMakkah(String distance) {
+    return '$distance km to Makkah • Kaaba Bearing';
+  }
+
+  @override
+  String get qiblaAlignedBadge => 'Aligned with Qibla';
+
+  @override
+  String qiblaTurnRight(int deg) {
+    return 'Turn right $deg°';
+  }
+
+  @override
+  String qiblaTurnLeft(int deg) {
+    return 'Turn left $deg°';
+  }
+
+  @override
+  String get mapFilterAll => 'All';
+
+  @override
+  String get mapFilterMosques => 'Mosques';
+
+  @override
+  String get mapFilterHalalFood => 'Halal Food';
+
+  @override
+  String get mapFilterHalalShops => 'Halal Shops';
+
+  @override
+  String get mapOfflineCachedArea => 'Offline Cached Area';
+
+  @override
+  String get mapRefreshArea => 'Refresh Area';
+
+  @override
+  String get mapRefreshingArea => 'Searching nearby...';
+
+  @override
+  String mapRadiusKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String mapPlacesFoundCount(int count) {
+    return '$count places cached';
+  }
+
+  @override
+  String get mapEmptyAreaHint =>
+      'Tap Refresh Area to fetch nearby mosques and halal places from OpenStreetMap.';
+
+  @override
+  String get mapOfflineFallbackNotice =>
+      'Offline — showing locally cached places.';
+
+  @override
+  String get mapOverpassErrorNotice =>
+      'Could not reach OpenStreetMap Overpass right now. Showing cached places.';
+
+  @override
+  String get mapAttribution => '© OpenStreetMap';
+
+  @override
+  String get mapOpenInExternalMaps => 'Open in Maps / Navigation';
+
+  @override
+  String get mapAddressLabel => 'Address';
+
+  @override
+  String get mapOpeningHoursLabel => 'Opening hours';
+
+  @override
+  String mapDistanceAwayMeters(int meters) {
+    return '$meters m away';
+  }
+
+  @override
+  String mapDistanceAwayKm(String km) {
+    return '$km km away';
+  }
+
+  @override
+  String get mapPlaceTypeMosque => 'Mosque';
+
+  @override
+  String get mapPlaceTypeHalalFood => 'Halal Food';
+
+  @override
+  String get mapPlaceTypeHalalShop => 'Halal Shop';
+
+  @override
+  String get mapFullScreenButton => 'Full map';
+
+  @override
+  String get mapRecenterTooltip => 'Center on my location';
 }

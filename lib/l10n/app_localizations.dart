@@ -2136,6 +2136,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Steady'**
   String get routineHeatmapSteady;
+
+  /// No description provided for @toolsChangeLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Change location'**
+  String get toolsChangeLocation;
+
+  /// No description provided for @qiblaSensorCalibrated.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnetic Sensor Calibrated'**
+  String get qiblaSensorCalibrated;
+
+  /// No description provided for @qiblaSensorNeedsCalibration.
+  ///
+  /// In en, this message translates to:
+  /// **'Calibration Recommended'**
+  String get qiblaSensorNeedsCalibration;
+
+  /// No description provided for @qiblaSensorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass Sensor Unavailable'**
+  String get qiblaSensorUnavailable;
+
+  /// No description provided for @qiblaCalibrationTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Move your phone gently in a figure-8 motion away from metal or magnets to improve accuracy.'**
+  String get qiblaCalibrationTip;
+
+  /// No description provided for @qiblaUnavailableTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing true-North Qibla bearing from your saved location. Align the top of your phone with North.'**
+  String get qiblaUnavailableTip;
+
+  /// No description provided for @qiblaDistanceToMakkah.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} km to Makkah • Kaaba Bearing'**
+  String qiblaDistanceToMakkah(String distance);
+
+  /// No description provided for @qiblaAlignedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Aligned with Qibla'**
+  String get qiblaAlignedBadge;
+
+  /// No description provided for @qiblaTurnRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn right {deg}°'**
+  String qiblaTurnRight(int deg);
+
+  /// No description provided for @qiblaTurnLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn left {deg}°'**
+  String qiblaTurnLeft(int deg);
+
+  /// No description provided for @mapFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get mapFilterAll;
+
+  /// No description provided for @mapFilterMosques.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosques'**
+  String get mapFilterMosques;
+
+  /// No description provided for @mapFilterHalalFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Halal Food'**
+  String get mapFilterHalalFood;
+
+  /// No description provided for @mapFilterHalalShops.
+  ///
+  /// In en, this message translates to:
+  /// **'Halal Shops'**
+  String get mapFilterHalalShops;
+
+  /// No description provided for @mapOfflineCachedArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline Cached Area'**
+  String get mapOfflineCachedArea;
+
+  /// No description provided for @mapRefreshArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh Area'**
+  String get mapRefreshArea;
+
+  /// No description provided for @mapRefreshingArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching nearby...'**
+  String get mapRefreshingArea;
+
+  /// No description provided for @mapRadiusKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String mapRadiusKm(int km);
+
+  /// No description provided for @mapPlacesFoundCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} places cached'**
+  String mapPlacesFoundCount(int count);
+
+  /// No description provided for @mapEmptyAreaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Refresh Area to fetch nearby mosques and halal places from OpenStreetMap.'**
+  String get mapEmptyAreaHint;
+
+  /// No description provided for @mapOfflineFallbackNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline — showing locally cached places.'**
+  String get mapOfflineFallbackNotice;
+
+  /// No description provided for @mapOverpassErrorNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach OpenStreetMap Overpass right now. Showing cached places.'**
+  String get mapOverpassErrorNotice;
+
+  /// No description provided for @mapAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'© OpenStreetMap'**
+  String get mapAttribution;
+
+  /// No description provided for @mapOpenInExternalMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Maps / Navigation'**
+  String get mapOpenInExternalMaps;
+
+  /// No description provided for @mapAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get mapAddressLabel;
+
+  /// No description provided for @mapOpeningHoursLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours'**
+  String get mapOpeningHoursLabel;
+
+  /// No description provided for @mapDistanceAwayMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'{meters} m away'**
+  String mapDistanceAwayMeters(int meters);
+
+  /// No description provided for @mapDistanceAwayKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String mapDistanceAwayKm(String km);
+
+  /// No description provided for @mapPlaceTypeMosque.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosque'**
+  String get mapPlaceTypeMosque;
+
+  /// No description provided for @mapPlaceTypeHalalFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Halal Food'**
+  String get mapPlaceTypeHalalFood;
+
+  /// No description provided for @mapPlaceTypeHalalShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Halal Shop'**
+  String get mapPlaceTypeHalalShop;
+
+  /// No description provided for @mapFullScreenButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Full map'**
+  String get mapFullScreenButton;
+
+  /// No description provided for @mapRecenterTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Center on my location'**
+  String get mapRecenterTooltip;
 }
 
 class _AppLocalizationsDelegate

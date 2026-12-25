@@ -1101,4 +1101,122 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get routineHeatmapSteady => 'ثابت';
+
+  @override
+  String get toolsChangeLocation => 'تغيير الموقع';
+
+  @override
+  String get qiblaSensorCalibrated => 'المستشعر المغناطيسي مُعايَر';
+
+  @override
+  String get qiblaSensorNeedsCalibration => 'يُنصح بمعايرة البوصلة';
+
+  @override
+  String get qiblaSensorUnavailable => 'مستشعر البوصلة غير متاح';
+
+  @override
+  String get qiblaCalibrationTip =>
+      'حرّك هاتفك بلطف على شكل رقم 8 بعيداً عن المعادن والمغناطيس لتحسين الدقة.';
+
+  @override
+  String get qiblaUnavailableTip =>
+      'يتم عرض اتجاه القبلة من الشمال الحقيقي لموقعك المحفوظ. وجّه أعلى الهاتف نحو الشمال.';
+
+  @override
+  String qiblaDistanceToMakkah(String distance) {
+    return '$distance كم إلى مكة • اتجاه الكعبة';
+  }
+
+  @override
+  String get qiblaAlignedBadge => 'أنت بمحاذاة القبلة';
+
+  @override
+  String qiblaTurnRight(int deg) {
+    return 'استدر يميناً $deg°';
+  }
+
+  @override
+  String qiblaTurnLeft(int deg) {
+    return 'استدر يساراً $deg°';
+  }
+
+  @override
+  String get mapFilterAll => 'الكل';
+
+  @override
+  String get mapFilterMosques => 'المساجد';
+
+  @override
+  String get mapFilterHalalFood => 'مطاعم حلال';
+
+  @override
+  String get mapFilterHalalShops => 'متاجر وملاحم حلال';
+
+  @override
+  String get mapOfflineCachedArea => 'منطقة محفوظة محلياً';
+
+  @override
+  String get mapRefreshArea => 'تحديث المنطقة';
+
+  @override
+  String get mapRefreshingArea => 'جارٍ البحث بالقرب منك...';
+
+  @override
+  String mapRadiusKm(int km) {
+    return '$km كم';
+  }
+
+  @override
+  String mapPlacesFoundCount(int count) {
+    return '$count موقع محفوظ';
+  }
+
+  @override
+  String get mapEmptyAreaHint =>
+      'اضغط على تحديث المنطقة لجلب المساجد والأماكن الحلال القريبة من OpenStreetMap.';
+
+  @override
+  String get mapOfflineFallbackNotice =>
+      'دون اتصال — يتم عرض المواقع المحفوظة محلياً.';
+
+  @override
+  String get mapOverpassErrorNotice =>
+      'تعذّر الوصول إلى OpenStreetMap Overpass حالياً. يتم عرض المحفوظ محلياً.';
+
+  @override
+  String get mapAttribution => '© OpenStreetMap';
+
+  @override
+  String get mapOpenInExternalMaps => 'فتح في تطبيق الخرائط / الملاحة';
+
+  @override
+  String get mapAddressLabel => 'العنوان';
+
+  @override
+  String get mapOpeningHoursLabel => 'ساعات العمل';
+
+  @override
+  String mapDistanceAwayMeters(int meters) {
+    return 'على بُعد $meters م';
+  }
+
+  @override
+  String mapDistanceAwayKm(String km) {
+    return 'على بُعد $km كم';
+  }
+
+  @override
+  String get mapPlaceTypeMosque => 'مسجد';
+
+  @override
+  String get mapPlaceTypeHalalFood => 'مطعم حلال';
+
+  @override
+  String get mapPlaceTypeHalalShop => 'متجر حلال';
+
+  @override
+  String get mapFullScreenButton => 'خريطة كاملة';
+
+  @override
+  String get mapRecenterTooltip => 'التمركز على موقعي';
 }

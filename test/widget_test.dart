@@ -1,3 +1,4 @@
+import 'package:flutter_compass/flutter_compass.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,6 +12,8 @@ import 'package:istiqamati/features/home/presentation/home_dashboard_providers.d
 import 'package:istiqamati/features/home/presentation/home_screen.dart';
 import 'package:istiqamati/features/prayer/domain/prayer_models.dart';
 import 'package:istiqamati/features/prayer/presentation/prayer_providers.dart';
+import 'package:istiqamati/features/qibla_map/domain/qibla_map_models.dart';
+import 'package:istiqamati/features/qibla_map/presentation/qibla_map_providers.dart';
 import 'package:istiqamati/features/routines/presentation/routines_providers.dart';
 import 'package:istiqamati/features/settings/presentation/user_settings_provider.dart';
 import 'package:istiqamati/main.dart';
@@ -135,6 +138,12 @@ void main() {
           routineLogsLast28DaysProvider.overrideWith(
             (ref) => Stream<List<RoutineLogRow>>.value(const <RoutineLogRow>[]),
           ),
+          compassEventsProvider.overrideWith(
+            (ref) => const Stream<CompassEvent?>.empty(),
+          ),
+          cachedPlacesProvider.overrideWith(
+            (ref) => Stream<List<NearbyPlace>>.value(const <NearbyPlace>[]),
+          ),
           isReflectionBookmarkedProvider.overrideWith(
             (ref, refKey) => Stream<bool>.value(false),
           ),
@@ -197,11 +206,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Daily supplications and Hisn al-Muslim'), findsWidgets);
 
-    // Tools -> Qibla Compass
+    // Tools -> Qibla Compass (rendered directly on Screen 4B)
     await tester.tap(find.text('Tools'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Qibla Compass'));
-    await tester.pumpAndSettle();
+    expect(find.text('Qibla Compass'), findsOneWidget);
     expect(
       find.text('Find the direction of the Kaaba offline'),
       findsWidgets,

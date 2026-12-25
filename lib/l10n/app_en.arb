@@ -578,5 +578,89 @@
     }
   },
   "routineHeatmapQuiet": "Quiet",
-  "routineHeatmapSteady": "Steady"
+  "routineHeatmapSteady": "Steady",
+
+  "toolsChangeLocation": "Change location",
+  "qiblaSensorCalibrated": "Magnetic Sensor Calibrated",
+  "qiblaSensorNeedsCalibration": "Calibration Recommended",
+  "qiblaSensorUnavailable": "Compass Sensor Unavailable",
+  "qiblaCalibrationTip": "Move your phone gently in a figure-8 motion away from metal or magnets to improve accuracy.",
+  "qiblaUnavailableTip": "Showing true-North Qibla bearing from your saved location. Align the top of your phone with North.",
+  "qiblaDistanceToMakkah": "{distance} km to Makkah • Kaaba Bearing",
+  "@qiblaDistanceToMakkah": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaAlignedBadge": "Aligned with Qibla",
+  "qiblaTurnRight": "Turn right {deg}°",
+  "@qiblaTurnRight": {
+    "placeholders": {
+      "deg": {
+        "type": "int"
+      }
+    }
+  },
+  "qiblaTurnLeft": "Turn left {deg}°",
+  "@qiblaTurnLeft": {
+    "placeholders": {
+      "deg": {
+        "type": "int"
+      }
+    }
+  },
+
+  "mapFilterAll": "All",
+  "mapFilterMosques": "Mosques",
+  "mapFilterHalalFood": "Halal Food",
+  "mapFilterHalalShops": "Halal Shops",
+  "mapOfflineCachedArea": "Offline Cached Area",
+  "mapRefreshArea": "Refresh Area",
+  "mapRefreshingArea": "Searching nearby...",
+  "mapRadiusKm": "{km} km",
+  "@mapRadiusKm": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "mapPlacesFoundCount": "{count} places cached",
+  "@mapPlacesFoundCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapEmptyAreaHint": "Tap Refresh Area to fetch nearby mosques and halal places from OpenStreetMap.",
+  "mapOfflineFallbackNotice": "Offline — showing locally cached places.",
+  "mapOverpassErrorNotice": "Could not reach OpenStreetMap Overpass right now. Showing cached places.",
+  "mapAttribution": "© OpenStreetMap",
+  "mapOpenInExternalMaps": "Open in Maps / Navigation",
+  "mapAddressLabel": "Address",
+  "mapOpeningHoursLabel": "Opening hours",
+  "mapDistanceAwayMeters": "{meters} m away",
+  "@mapDistanceAwayMeters": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "mapDistanceAwayKm": "{km} km away",
+  "@mapDistanceAwayKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "mapPlaceTypeMosque": "Mosque",
+  "mapPlaceTypeHalalFood": "Halal Food",
+  "mapPlaceTypeHalalShop": "Halal Shop",
+  "mapFullScreenButton": "Full map",
+  "mapRecenterTooltip": "Center on my location"
 }
