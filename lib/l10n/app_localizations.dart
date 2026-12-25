@@ -2334,6 +2334,287 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Center on my location'**
   String get mapRecenterTooltip;
+
+  /// No description provided for @backupDriveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive AppData Sync'**
+  String get backupDriveTitle;
+
+  /// No description provided for @backupDriveSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden private app folder. Istiqamati can only access its own backup file — never your personal Drive files.'**
+  String get backupDriveSubtitle;
+
+  /// No description provided for @backupDriveScopeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Scope: drive.appdata only'**
+  String get backupDriveScopeNote;
+
+  /// No description provided for @backupDriveConnectedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected as {email}'**
+  String backupDriveConnectedAs(String email);
+
+  /// No description provided for @backupDriveNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get backupDriveNotConnected;
+
+  /// No description provided for @backupDriveLastSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Last cloud backup: {date}'**
+  String backupDriveLastSynced(String date);
+
+  /// No description provided for @backupDriveNeverSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'No cloud backup yet'**
+  String get backupDriveNeverSynced;
+
+  /// No description provided for @backupDriveConnectButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Google Account'**
+  String get backupDriveConnectButton;
+
+  /// No description provided for @backupDriveBackupNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup Now'**
+  String get backupDriveBackupNow;
+
+  /// No description provided for @backupDriveRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from Drive'**
+  String get backupDriveRestore;
+
+  /// No description provided for @backupDriveDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out & Disconnect'**
+  String get backupDriveDisconnect;
+
+  /// No description provided for @backupDriveUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play Services unavailable'**
+  String get backupDriveUnavailableTitle;
+
+  /// No description provided for @backupDriveUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive sync is unavailable on this device. Use Local File Backup below — it works 100% offline.'**
+  String get backupDriveUnavailableBody;
+
+  /// No description provided for @backupDriveNoSnapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup file found in your private Drive AppData folder.'**
+  String get backupDriveNoSnapshot;
+
+  /// No description provided for @backupDriveUploadedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Backed up to private Google Drive AppData'**
+  String get backupDriveUploadedToast;
+
+  /// No description provided for @backupDriveDisconnectedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnected Google account'**
+  String get backupDriveDisconnectedToast;
+
+  /// No description provided for @backupDriveErrorToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive sync could not complete. Your local data is safe.'**
+  String get backupDriveErrorToast;
+
+  /// No description provided for @backupLocalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Local File Backup'**
+  String get backupLocalTitle;
+
+  /// No description provided for @backupLocalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export or import your settings, routines, logs, and bookmarks as a portable JSON file. Downloaded Quran/Hadith packs are referenced by ID only.'**
+  String get backupLocalSubtitle;
+
+  /// No description provided for @backupExportJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Export JSON'**
+  String get backupExportJson;
+
+  /// No description provided for @backupShareJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Share File'**
+  String get backupShareJson;
+
+  /// No description provided for @backupImportJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Import JSON'**
+  String get backupImportJson;
+
+  /// No description provided for @backupExportSuccessToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup exported successfully'**
+  String get backupExportSuccessToast;
+
+  /// No description provided for @backupRestoreDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Backup?'**
+  String get backupRestoreDialogTitle;
+
+  /// No description provided for @backupRestoreDialogSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup from {date} • {routines} routines, {logs} logs, {bookmarks} bookmarks.'**
+  String backupRestoreDialogSummary(
+    String date,
+    int routines,
+    int logs,
+    int bookmarks,
+  );
+
+  /// No description provided for @backupRestoreMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get backupRestoreMerge;
+
+  /// No description provided for @backupRestoreReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace All'**
+  String get backupRestoreReplace;
+
+  /// No description provided for @backupRestoreSuccessToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored successfully'**
+  String get backupRestoreSuccessToast;
+
+  /// No description provided for @backupInvalidFileError.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected file is not a valid Istiqamati backup.'**
+  String get backupInvalidFileError;
+
+  /// No description provided for @backupMissingPacksBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} offline pack(s) from this backup are not downloaded yet.'**
+  String backupMissingPacksBanner(int count);
+
+  /// No description provided for @backupRedownloadPacksAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-download'**
+  String get backupRedownloadPacksAction;
+
+  /// No description provided for @settingsStorageTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} total'**
+  String settingsStorageTotal(String size);
+
+  /// No description provided for @settingsStorageQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran {size}'**
+  String settingsStorageQuran(String size);
+
+  /// No description provided for @settingsStorageHadith.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith {size}'**
+  String settingsStorageHadith(String size);
+
+  /// No description provided for @settingsVersionLicense.
+  ///
+  /// In en, this message translates to:
+  /// **'Istiqamati v{version} • {license}'**
+  String settingsVersionLicense(String version, String license);
+
+  /// No description provided for @supportPhilosophyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free, Open-Source & Private Forever'**
+  String get supportPhilosophyTitle;
+
+  /// No description provided for @supportPhilosophyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Istiqamati is built as a quiet, dignified Islamic companion with zero ads, zero trackers, zero analytics, and zero backend servers. All worship data stays strictly on your device.'**
+  String get supportPhilosophyBody;
+
+  /// No description provided for @supportLinksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Project & Transparency'**
+  String get supportLinksTitle;
+
+  /// No description provided for @supportGithubLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Source Code on GitHub'**
+  String get supportGithubLabel;
+
+  /// No description provided for @supportWebsiteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Project Website'**
+  String get supportWebsiteLabel;
+
+  /// No description provided for @supportLicensesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-Source Licenses'**
+  String get supportLicensesLabel;
+
+  /// No description provided for @supportVoluntaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voluntary Support (Sadaqah Jariyah)'**
+  String get supportVoluntaryTitle;
+
+  /// No description provided for @supportVoluntaryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If Istiqamati benefits your daily worship, voluntary contributions help cover build tooling and offline pack hosting. Every feature remains 100% free for everyone.'**
+  String get supportVoluntaryBody;
+
+  /// No description provided for @supportStoreSafeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for using Istiqamati. You can support this open-source project by making du\'a, sharing the app with family, or contributing code and verified translations on GitHub.'**
+  String get supportStoreSafeNote;
+
+  /// No description provided for @supportAddressCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Address copied to clipboard'**
+  String get supportAddressCopied;
+
+  /// No description provided for @supportExternalLinkButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Support Page'**
+  String get supportExternalLinkButton;
 }
 
 class _AppLocalizationsDelegate

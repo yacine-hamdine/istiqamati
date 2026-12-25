@@ -144,6 +144,11 @@ void main() {
           cachedPlacesProvider.overrideWith(
             (ref) => Stream<List<NearbyPlace>>.value(const <NearbyPlace>[]),
           ),
+          installedPacksSummaryProvider.overrideWith(
+            (ref) => Stream<InstalledPacksSummary>.value(
+              (totalBytes: 0, quranBytes: 0, hadithBytes: 0, count: 0),
+            ),
+          ),
           isReflectionBookmarkedProvider.overrideWith(
             (ref, refKey) => Stream<bool>.value(false),
           ),

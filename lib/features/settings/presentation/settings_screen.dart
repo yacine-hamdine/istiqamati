@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:istiqamati/core/config/support_config.dart';
 import 'package:istiqamati/core/providers/app_preferences_provider.dart';
 import 'package:istiqamati/core/router/app_router.dart';
 import 'package:istiqamati/core/theme/app_theme.dart';
@@ -32,6 +34,9 @@ class SettingsScreen extends ConsumerWidget {
     );
     final activeMadhab = PrayerMadhab.fromDbValue(settings?.madhab ?? 'shafi');
     final hijriOffset = settings?.hijriOffset ?? 0;
+    final packsSummary =
+        ref.watch(installedPacksSummaryProvider).value ??
+        (totalBytes: 0, quranBytes: 0, hadithBytes: 0, count: 0);
 
     Future<void> reschedule() async {
       final updated = await ref
@@ -51,6 +56,39 @@ class SettingsScreen extends ConsumerWidget {
             Text(l10n.routeSettingsSubtitle, style: theme.textTheme.bodySmall),
           ],
         ),
+        actions: <Widget>[
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm,
+                vertical: AppSpacing.xs,
+              ),
+              decoration: BoxDecoration(
+                color: colorScheme.primaryContainer,
+                borderRadius: AppRadii.fullAll,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Icon(
+                    Icons.lock_rounded,
+                    size: 13,
+                    color: colorScheme.onPrimaryContainer,
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    l10n.offlineBadge,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: colorScheme.onPrimaryContainer,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
           child: Divider(height: 1, color: colorScheme.outlineVariant),
@@ -573,8 +611,59 @@ class SettingsScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.xl),
 
-            // Nested Settings Links
-            _SectionLabel(text: l10n.commonManage),
+            // Offline Data Packs Storage Breakdown (Screen 5)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                _SectionLabel(text: l10n.settingsOfflinePacks),
+                Text(
+                  l10n.settingsStorageTotal(_formatMb(packsSummary.totalBytes)),
+                  style: AppTheme.tabular(theme.textTheme.labelSmall!),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Card(
+              child: Padding(
+                padding: const EdgeInsetsDirectional.all(AppSpacing.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    _PacksStorageBar(summary: packsSummary),
+                    const SizedBox(height: AppSpacing.sm),
+                    Row(
+                      children: <Widget>[
+                        _LegendDot(
+                          color: colorScheme.primary,
+                          label: l10n.settingsStorageQuran(
+                            _formatMb(packsSummary.quranBytes),
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.md),
+                        _LegendDot(
+                          color: colorScheme.secondary,
+                          label: l10n.settingsStorageHadith(
+                            _formatMb(packsSummary.hadithBytes),
+                          ),
+                        ),
+                        const Spacer(),
+                        TextButton(
+                          style: TextButton.styleFrom(
+                            visualDensity: VisualDensity.compact,
+                          ),
+                          onPressed: () => context.push(AppRoutes.packManager),
+                          child: Text(l10n.commonManage),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xl),
+
+            // Backup & Sync Link
+            _SectionLabel(text: l10n.settingsBackupAndSync),
             const SizedBox(height: AppSpacing.sm),
             FeatureLinkCard(
               link: FeatureQuickLink(
@@ -584,28 +673,129 @@ class SettingsScreen extends ConsumerWidget {
                 route: AppRoutes.backup,
               ),
             ),
+            const SizedBox(height: AppSpacing.xl),
+
+            // About & Voluntary Support Card (Screen 5)
+            _SectionLabel(text: l10n.settingsAboutAndSupport),
             const SizedBox(height: AppSpacing.sm),
-            FeatureLinkCard(
-              link: FeatureQuickLink(
-                icon: Icons.download_for_offline_outlined,
-                title: l10n.routePackManager,
-                subtitle: l10n.routePackManagerSubtitle,
-                route: AppRoutes.packManager,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            FeatureLinkCard(
-              link: FeatureQuickLink(
-                icon: Icons.volunteer_activism_outlined,
-                title: l10n.routeSupport,
-                subtitle: l10n.routeSupportSubtitle,
-                route: AppRoutes.support,
-                accentColor: colorScheme.secondary,
+            Card(
+              child: Column(
+                children: <Widget>[
+                  ListTile(
+                    leading: Icon(Icons.code_rounded, color: colorScheme.primary),
+                    title: Text(
+                      l10n.settingsOpenSourceLicenses,
+                      style: theme.textTheme.titleSmall,
+                    ),
+                    subtitle: Text(
+                      l10n.settingsVersionLicense(
+                        SupportConfig.appVersion,
+                        SupportConfig.licenseName,
+                      ),
+                      style: AppTheme.tabular(theme.textTheme.bodySmall!),
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => showLicensePage(
+                      context: context,
+                      applicationName: l10n.appTitle,
+                      applicationVersion: SupportConfig.appVersion,
+                    ),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: Icon(
+                      Icons.volunteer_activism_outlined,
+                      color: colorScheme.secondary,
+                    ),
+                    title: Text(
+                      l10n.settingsSupportDevelopment,
+                      style: theme.textTheme.titleSmall,
+                    ),
+                    subtitle: Text(
+                      l10n.routeSupportSubtitle,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => context.push(AppRoutes.support),
+                  ),
+                ],
               ),
             ),
           ],
         ),
       ),
+    );
+  }
+
+  String _formatMb(int bytes) {
+    final mb = bytes / (1024 * 1024);
+    return '${mb.toStringAsFixed(1)} MB';
+  }
+}
+
+class _PacksStorageBar extends StatelessWidget {
+  const _PacksStorageBar({required this.summary});
+
+  final InstalledPacksSummary summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final total = summary.totalBytes;
+    final quranFlex = total > 0 ? ((summary.quranBytes / total) * 100).round() : 0;
+    final hadithFlex = total > 0 ? 100 - quranFlex : 0;
+
+    return ClipRRect(
+      borderRadius: AppRadii.fullAll,
+      child: Container(
+        height: 10,
+        color: context.appColors.surfaceContainer,
+        child: total <= 0
+            ? null
+            : Row(
+                children: <Widget>[
+                  if (quranFlex > 0)
+                    Expanded(
+                      flex: quranFlex,
+                      child: Container(color: colorScheme.primary),
+                    ),
+                  if (hadithFlex > 0)
+                    Expanded(
+                      flex: hadithFlex,
+                      child: Container(color: colorScheme.secondary),
+                    ),
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+class _LegendDot extends StatelessWidget {
+  const _LegendDot({
+    required this.color,
+    required this.label,
+  });
+
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: AppSpacing.xs),
+        Text(
+          label,
+          style: AppTheme.tabular(Theme.of(context).textTheme.labelSmall!),
+        ),
+      ],
     );
   }
 }

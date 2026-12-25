@@ -19,3 +19,35 @@ final StreamProvider<UserSettingsRow> userSettingsProvider =
     StreamProvider<UserSettingsRow>((ref) {
       return ref.watch(userSettingsRepositoryProvider).watchSettings();
     });
+
+/// Compact storage summary displayed on the Settings Offline Data Packs card.
+typedef InstalledPacksSummary = ({
+  int totalBytes,
+  int quranBytes,
+  int hadithBytes,
+  int count,
+});
+
+/// Watches installed data packs for Settings storage breakdown. Overridable in
+/// widget tests so opening Settings never instantiates a native Drift DB.
+final StreamProvider<InstalledPacksSummary> installedPacksSummaryProvider =
+    StreamProvider<InstalledPacksSummary>((ref) {
+      final db = ref.watch(appDatabaseProvider);
+      return db.select(db.installedPacksTable).watch().map((rows) {
+        var quran = 0;
+        var hadith = 0;
+        for (final r in rows) {
+          if (r.category == 'hadith') {
+            hadith += r.sizeBytes;
+          } else {
+            quran += r.sizeBytes;
+          }
+        }
+        return (
+          totalBytes: quran + hadith,
+          quranBytes: quran,
+          hadithBytes: hadith,
+          count: rows.length,
+        );
+      });
+    });

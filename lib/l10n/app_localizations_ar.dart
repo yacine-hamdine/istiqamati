@@ -1219,4 +1219,173 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapRecenterTooltip => 'التمركز على موقعي';
+
+  @override
+  String get backupDriveTitle => 'مزامنة Google Drive AppData';
+
+  @override
+  String get backupDriveSubtitle =>
+      'مجلد خاص ومخفي. لا يصل تطبيق استقامتي إلا إلى ملف النسخ الاحتياطي الخاص به فقط — دون الوصول لملفاتك الشخصية.';
+
+  @override
+  String get backupDriveScopeNote => 'النطاق: drive.appdata فقط';
+
+  @override
+  String backupDriveConnectedAs(String email) {
+    return 'متصل بحساب $email';
+  }
+
+  @override
+  String get backupDriveNotConnected => 'غير متصل';
+
+  @override
+  String backupDriveLastSynced(String date) {
+    return 'آخر نسخة سحابية: $date';
+  }
+
+  @override
+  String get backupDriveNeverSynced => 'لا توجد نسخة سحابية بعد';
+
+  @override
+  String get backupDriveConnectButton => 'ربط حساب Google';
+
+  @override
+  String get backupDriveBackupNow => 'نسخ الآن';
+
+  @override
+  String get backupDriveRestore => 'استعادة من Drive';
+
+  @override
+  String get backupDriveDisconnect => 'تسجيل الخروج وفصل الحساب';
+
+  @override
+  String get backupDriveUnavailableTitle => 'خدمات Google Play غير متاحة';
+
+  @override
+  String get backupDriveUnavailableBody =>
+      'المزامنة مع Google Drive غير متاحة على هذا الجهاز. استخدم النسخ الاحتياطي المحلي أدناه (يعمل دون إنترنت).';
+
+  @override
+  String get backupDriveNoSnapshot =>
+      'لم يتم العثور على نسخة احتياطية داخل مجلد AppData الخاص بك.';
+
+  @override
+  String get backupDriveUploadedToast =>
+      'تم الحفظ في مجلد Google Drive AppData الخاص';
+
+  @override
+  String get backupDriveDisconnectedToast => 'تم فصل حساب Google';
+
+  @override
+  String get backupDriveErrorToast =>
+      'تعذرت المزامنة مع Google Drive. بياناتك المحلية آمنة.';
+
+  @override
+  String get backupLocalTitle => 'النسخ الاحتياطي المحلي (JSON)';
+
+  @override
+  String get backupLocalSubtitle =>
+      'صدّر أو استورد إعداداتك وأورادك وسجلاتك ومحفوظاتك كملف JSON. تُحفظ معرّفات حزم القرآن والحديث فقط دون نسخ الملفات الكبيرة.';
+
+  @override
+  String get backupExportJson => 'تصدير JSON';
+
+  @override
+  String get backupShareJson => 'مشاركة الملف';
+
+  @override
+  String get backupImportJson => 'استيراد JSON';
+
+  @override
+  String get backupExportSuccessToast => 'تم تصدير النسخة الاحتياطية بنجاح';
+
+  @override
+  String get backupRestoreDialogTitle => 'استعادة النسخة الاحتياطية؟';
+
+  @override
+  String backupRestoreDialogSummary(
+    String date,
+    int routines,
+    int logs,
+    int bookmarks,
+  ) {
+    return 'نسخة بتاريخ $date • $routines ورداً، $logs سجلاً، $bookmarks محفوظة.';
+  }
+
+  @override
+  String get backupRestoreMerge => 'دمج';
+
+  @override
+  String get backupRestoreReplace => 'استبدال الكل';
+
+  @override
+  String get backupRestoreSuccessToast => 'تمت استعادة النسخة الاحتياطية بنجاح';
+
+  @override
+  String get backupInvalidFileError =>
+      'الملف المختار ليس نسخة احتياطية صالحة لتطبيق استقامتي.';
+
+  @override
+  String backupMissingPacksBanner(int count) {
+    return 'توجد $count حزمة محلية من هذه النسخة غير محمّلة بعد.';
+  }
+
+  @override
+  String get backupRedownloadPacksAction => 'إعادة التحميل';
+
+  @override
+  String settingsStorageTotal(String size) {
+    return '$size الإجمالي';
+  }
+
+  @override
+  String settingsStorageQuran(String size) {
+    return 'القرآن $size';
+  }
+
+  @override
+  String settingsStorageHadith(String size) {
+    return 'الحديث $size';
+  }
+
+  @override
+  String settingsVersionLicense(String version, String license) {
+    return 'استقامتي v$version • $license';
+  }
+
+  @override
+  String get supportPhilosophyTitle => 'مجاني ومفتوح المصدر وخاص دائماً';
+
+  @override
+  String get supportPhilosophyBody =>
+      'صُمم استقامتي ليكون رفيقاً إسلامياً هادئاً دون إعلانات أو تتبع أو تحليلات أو خوادم. جميع بيانات عبادتك تبقى على جهازك فقط.';
+
+  @override
+  String get supportLinksTitle => 'المشروع والشفافية';
+
+  @override
+  String get supportGithubLabel => 'الشيفرة المصدرية على GitHub';
+
+  @override
+  String get supportWebsiteLabel => 'موقع المشروع';
+
+  @override
+  String get supportLicensesLabel => 'تراخيص المصدر المفتوح';
+
+  @override
+  String get supportVoluntaryTitle => 'الدعم الطوعي (صدقة جارية)';
+
+  @override
+  String get supportVoluntaryBody =>
+      'إذا نفعك تطبيق استقامتي، فإن المساهمات الطوعية تساعد في استمرار تطويره واستضافة الحزم المحلية. تبقى جميع الميزات مجانية ١٠٠٪ للجميع.';
+
+  @override
+  String get supportStoreSafeNote =>
+      'شكراً لاستخدامك استقامتي. يمكنك دعم هذا المشروع مفتوح المصدر بالدعاء ومشاركته مع أحبائك أو المساهمة عبر GitHub.';
+
+  @override
+  String get supportAddressCopied => 'تم نسخ العنوان';
+
+  @override
+  String get supportExternalLinkButton => 'صفحة الدعم';
 }

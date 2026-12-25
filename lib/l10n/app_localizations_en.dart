@@ -1226,4 +1226,173 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapRecenterTooltip => 'Center on my location';
+
+  @override
+  String get backupDriveTitle => 'Google Drive AppData Sync';
+
+  @override
+  String get backupDriveSubtitle =>
+      'Hidden private app folder. Istiqamati can only access its own backup file — never your personal Drive files.';
+
+  @override
+  String get backupDriveScopeNote => 'Scope: drive.appdata only';
+
+  @override
+  String backupDriveConnectedAs(String email) {
+    return 'Connected as $email';
+  }
+
+  @override
+  String get backupDriveNotConnected => 'Not connected';
+
+  @override
+  String backupDriveLastSynced(String date) {
+    return 'Last cloud backup: $date';
+  }
+
+  @override
+  String get backupDriveNeverSynced => 'No cloud backup yet';
+
+  @override
+  String get backupDriveConnectButton => 'Connect Google Account';
+
+  @override
+  String get backupDriveBackupNow => 'Backup Now';
+
+  @override
+  String get backupDriveRestore => 'Restore from Drive';
+
+  @override
+  String get backupDriveDisconnect => 'Sign Out & Disconnect';
+
+  @override
+  String get backupDriveUnavailableTitle => 'Google Play Services unavailable';
+
+  @override
+  String get backupDriveUnavailableBody =>
+      'Google Drive sync is unavailable on this device. Use Local File Backup below — it works 100% offline.';
+
+  @override
+  String get backupDriveNoSnapshot =>
+      'No backup file found in your private Drive AppData folder.';
+
+  @override
+  String get backupDriveUploadedToast =>
+      'Backed up to private Google Drive AppData';
+
+  @override
+  String get backupDriveDisconnectedToast => 'Disconnected Google account';
+
+  @override
+  String get backupDriveErrorToast =>
+      'Google Drive sync could not complete. Your local data is safe.';
+
+  @override
+  String get backupLocalTitle => 'Local File Backup';
+
+  @override
+  String get backupLocalSubtitle =>
+      'Export or import your settings, routines, logs, and bookmarks as a portable JSON file. Downloaded Quran/Hadith packs are referenced by ID only.';
+
+  @override
+  String get backupExportJson => 'Export JSON';
+
+  @override
+  String get backupShareJson => 'Share File';
+
+  @override
+  String get backupImportJson => 'Import JSON';
+
+  @override
+  String get backupExportSuccessToast => 'Backup exported successfully';
+
+  @override
+  String get backupRestoreDialogTitle => 'Restore Backup?';
+
+  @override
+  String backupRestoreDialogSummary(
+    String date,
+    int routines,
+    int logs,
+    int bookmarks,
+  ) {
+    return 'Backup from $date • $routines routines, $logs logs, $bookmarks bookmarks.';
+  }
+
+  @override
+  String get backupRestoreMerge => 'Merge';
+
+  @override
+  String get backupRestoreReplace => 'Replace All';
+
+  @override
+  String get backupRestoreSuccessToast => 'Backup restored successfully';
+
+  @override
+  String get backupInvalidFileError =>
+      'Selected file is not a valid Istiqamati backup.';
+
+  @override
+  String backupMissingPacksBanner(int count) {
+    return '$count offline pack(s) from this backup are not downloaded yet.';
+  }
+
+  @override
+  String get backupRedownloadPacksAction => 'Re-download';
+
+  @override
+  String settingsStorageTotal(String size) {
+    return '$size total';
+  }
+
+  @override
+  String settingsStorageQuran(String size) {
+    return 'Quran $size';
+  }
+
+  @override
+  String settingsStorageHadith(String size) {
+    return 'Hadith $size';
+  }
+
+  @override
+  String settingsVersionLicense(String version, String license) {
+    return 'Istiqamati v$version • $license';
+  }
+
+  @override
+  String get supportPhilosophyTitle => 'Free, Open-Source & Private Forever';
+
+  @override
+  String get supportPhilosophyBody =>
+      'Istiqamati is built as a quiet, dignified Islamic companion with zero ads, zero trackers, zero analytics, and zero backend servers. All worship data stays strictly on your device.';
+
+  @override
+  String get supportLinksTitle => 'Project & Transparency';
+
+  @override
+  String get supportGithubLabel => 'Source Code on GitHub';
+
+  @override
+  String get supportWebsiteLabel => 'Project Website';
+
+  @override
+  String get supportLicensesLabel => 'Open-Source Licenses';
+
+  @override
+  String get supportVoluntaryTitle => 'Voluntary Support (Sadaqah Jariyah)';
+
+  @override
+  String get supportVoluntaryBody =>
+      'If Istiqamati benefits your daily worship, voluntary contributions help cover build tooling and offline pack hosting. Every feature remains 100% free for everyone.';
+
+  @override
+  String get supportStoreSafeNote =>
+      'Thank you for using Istiqamati. You can support this open-source project by making du\'a, sharing the app with family, or contributing code and verified translations on GitHub.';
+
+  @override
+  String get supportAddressCopied => 'Address copied to clipboard';
+
+  @override
+  String get supportExternalLinkButton => 'Support Page';
 }

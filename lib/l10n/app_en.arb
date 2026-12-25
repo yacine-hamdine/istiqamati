@@ -662,5 +662,123 @@
   "mapPlaceTypeHalalFood": "Halal Food",
   "mapPlaceTypeHalalShop": "Halal Shop",
   "mapFullScreenButton": "Full map",
-  "mapRecenterTooltip": "Center on my location"
+  "mapRecenterTooltip": "Center on my location",
+
+  "backupDriveTitle": "Google Drive AppData Sync",
+  "backupDriveSubtitle": "Hidden private app folder. Istiqamati can only access its own backup file — never your personal Drive files.",
+  "backupDriveScopeNote": "Scope: drive.appdata only",
+  "backupDriveConnectedAs": "Connected as {email}",
+  "@backupDriveConnectedAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "backupDriveNotConnected": "Not connected",
+  "backupDriveLastSynced": "Last cloud backup: {date}",
+  "@backupDriveLastSynced": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupDriveNeverSynced": "No cloud backup yet",
+  "backupDriveConnectButton": "Connect Google Account",
+  "backupDriveBackupNow": "Backup Now",
+  "backupDriveRestore": "Restore from Drive",
+  "backupDriveDisconnect": "Sign Out & Disconnect",
+  "backupDriveUnavailableTitle": "Google Play Services unavailable",
+  "backupDriveUnavailableBody": "Google Drive sync is unavailable on this device. Use Local File Backup below — it works 100% offline.",
+  "backupDriveNoSnapshot": "No backup file found in your private Drive AppData folder.",
+  "backupDriveUploadedToast": "Backed up to private Google Drive AppData",
+  "backupDriveDisconnectedToast": "Disconnected Google account",
+  "backupDriveErrorToast": "Google Drive sync could not complete. Your local data is safe.",
+
+  "backupLocalTitle": "Local File Backup",
+  "backupLocalSubtitle": "Export or import your settings, routines, logs, and bookmarks as a portable JSON file. Downloaded Quran/Hadith packs are referenced by ID only.",
+  "backupExportJson": "Export JSON",
+  "backupShareJson": "Share File",
+  "backupImportJson": "Import JSON",
+  "backupExportSuccessToast": "Backup exported successfully",
+  "backupRestoreDialogTitle": "Restore Backup?",
+  "backupRestoreDialogSummary": "Backup from {date} • {routines} routines, {logs} logs, {bookmarks} bookmarks.",
+  "@backupRestoreDialogSummary": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "routines": {
+        "type": "int"
+      },
+      "logs": {
+        "type": "int"
+      },
+      "bookmarks": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreMerge": "Merge",
+  "backupRestoreReplace": "Replace All",
+  "backupRestoreSuccessToast": "Backup restored successfully",
+  "backupInvalidFileError": "Selected file is not a valid Istiqamati backup.",
+  "backupMissingPacksBanner": "{count} offline pack(s) from this backup are not downloaded yet.",
+  "@backupMissingPacksBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRedownloadPacksAction": "Re-download",
+
+  "settingsStorageTotal": "{size} total",
+  "@settingsStorageTotal": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsStorageQuran": "Quran {size}",
+  "@settingsStorageQuran": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsStorageHadith": "Hadith {size}",
+  "@settingsStorageHadith": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsVersionLicense": "Istiqamati v{version} • {license}",
+  "@settingsVersionLicense": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "license": {
+        "type": "String"
+      }
+    }
+  },
+
+  "supportPhilosophyTitle": "Free, Open-Source & Private Forever",
+  "supportPhilosophyBody": "Istiqamati is built as a quiet, dignified Islamic companion with zero ads, zero trackers, zero analytics, and zero backend servers. All worship data stays strictly on your device.",
+  "supportLinksTitle": "Project & Transparency",
+  "supportGithubLabel": "Source Code on GitHub",
+  "supportWebsiteLabel": "Project Website",
+  "supportLicensesLabel": "Open-Source Licenses",
+  "supportVoluntaryTitle": "Voluntary Support (Sadaqah Jariyah)",
+  "supportVoluntaryBody": "If Istiqamati benefits your daily worship, voluntary contributions help cover build tooling and offline pack hosting. Every feature remains 100% free for everyone.",
+  "supportStoreSafeNote": "Thank you for using Istiqamati. You can support this open-source project by making du'a, sharing the app with family, or contributing code and verified translations on GitHub.",
+  "supportAddressCopied": "Address copied to clipboard",
+  "supportExternalLinkButton": "Support Page"
 }
