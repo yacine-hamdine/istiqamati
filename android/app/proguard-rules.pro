@@ -2,14 +2,13 @@
 # Istiqamati Android Release R8 / ProGuard Keep Rules
 # =============================================================================
 
-# Flutter embedding & app MainActivity (keeps MethodChannel handlers intact)
--keep class io.flutter.app.** { *; }
--keep class io.flutter.plugin.** { *; }
--keep class io.flutter.util.** { *; }
--keep class io.flutter.view.** { *; }
--keep class io.flutter.** { *; }
+# Flutter plugins & app MainActivity (keeps MethodChannel handlers intact).
+# Flutter's embedding AAR supplies its own consumer ProGuard rules; avoid a
+# blanket `-keep class io.flutter.**` which would force R8 to retain optional
+# Play Store deferred-components classes (`PlayStoreDeferredComponentManager`).
 -keep class io.flutter.plugins.** { *; }
 -keep class dev.istiqamati.istiqamati.MainActivity { *; }
+-dontwarn com.google.android.play.core.**
 
 # Keep generic signatures, annotations, and inner-class metadata required by
 # reflection / Gson / AndroidX / Play Services in R8 full mode.
