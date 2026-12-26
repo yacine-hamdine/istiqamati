@@ -11,6 +11,7 @@ import 'package:istiqamati/l10n/app_localizations.dart';
 Future<void> showCityPickerSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     showDragHandle: true,
     builder: (_) => const _CityPickerSheet(),

@@ -59,62 +59,59 @@ class _IslamicHistoryScreenState extends ConsumerState<IslamicHistoryScreen> {
               final isExpanded = _expandedEraIds.contains(era.id);
               final isLast = index == eras.length - 1;
 
-              return IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // Vertical chronological rail
-                    SizedBox(
-                      width: 28,
-                      child: Column(
-                        children: [
-                          Container(
-                            width: 14,
-                            height: 14,
-                            margin: const EdgeInsets.only(top: 18),
-                            decoration: BoxDecoration(
-                              color: isExpanded
-                                  ? cs.primary
-                                  : cs.surface,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: isExpanded ? cs.secondary : cs.primary,
-                                width: 2.5,
-                              ),
-                            ),
-                          ),
-                          if (!isLast)
-                            Expanded(
-                              child: Container(
-                                width: 2,
-                                color: cs.outlineVariant,
-                              ),
-                            ),
-                        ],
-                      ),
+              return Stack(
+                children: [
+                  // Vertical chronological rail sized directly to the card's
+                  // laid-out bounds without IntrinsicHeight (which conflicts
+                  // with AnimatedCrossFade's AnimatedSize during collapse).
+                  if (!isLast)
+                    PositionedDirectional(
+                      start: 13,
+                      top: 25,
+                      bottom: 0,
+                      width: 2,
+                      child: ColoredBox(color: cs.outlineVariant),
                     ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(bottom: 14),
-                        child: _EraTimelineCard(
-                          era: era,
-                          lang: lang,
-                          isExpanded: isExpanded,
-                          onToggle: () {
-                            setState(() {
-                              if (isExpanded) {
-                                _expandedEraIds.remove(era.id);
-                              } else {
-                                _expandedEraIds.add(era.id);
-                              }
-                            });
-                          },
+                  PositionedDirectional(
+                    start: 7,
+                    top: 18,
+                    child: Container(
+                      width: 14,
+                      height: 14,
+                      decoration: BoxDecoration(
+                        color: isExpanded ? cs.primary : cs.surface,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: isExpanded ? cs.secondary : cs.primary,
+                          width: 2.5,
                         ),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      start: 36,
+                      bottom: 14,
+                    ),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: _EraTimelineCard(
+                        era: era,
+                        lang: lang,
+                        isExpanded: isExpanded,
+                        onToggle: () {
+                          setState(() {
+                            if (isExpanded) {
+                              _expandedEraIds.remove(era.id);
+                            } else {
+                              _expandedEraIds.add(era.id);
+                            }
+                          });
+                        },
+                      ),
+                    ),
+                  ),
+                ],
               );
             },
           );

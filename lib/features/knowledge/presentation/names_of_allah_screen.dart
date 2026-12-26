@@ -61,6 +61,7 @@ class _NamesOfAllahScreenState extends ConsumerState<NamesOfAllahScreen> {
 
     showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,

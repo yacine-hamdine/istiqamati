@@ -158,11 +158,12 @@ class SupportScreen extends StatelessWidget {
                 ).textTheme.labelSmall?.copyWith(color: cs.onSurfaceVariant),
               ),
             ),
-            Container(
-              decoration: BoxDecoration(
-                color: cs.surface,
+            Material(
+              color: cs.surface,
+              clipBehavior: Clip.antiAlias,
+              shape: RoundedRectangleBorder(
                 borderRadius: AppRadii.lgAll,
-                border: Border.all(color: cs.outlineVariant),
+                side: BorderSide(color: cs.outlineVariant),
               ),
               child: Column(
                 children: [
